@@ -2,3 +2,5 @@ torch>=2.4.0
 transformers>=4.46.0
 peft>=0.13.0
 accelerate>=1.0.0
+matplotlib>=3.8.0
+# mlx-lm  # Optional: required only for Apple Silicon MLX backend in src/eval_baseline.py

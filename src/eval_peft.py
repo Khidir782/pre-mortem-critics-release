@@ -91,7 +91,7 @@ def main():
 
         ok, pred = parse_critic_output(text)
         gt = sample["label"]
-        sr = score_rollout(text, gt)
+        _, _, info = score_rollout(text, gt)
 
         is_defect = (gt.get("verdict") == "DEFECT")
         if is_defect:
@@ -114,13 +114,7 @@ def main():
             else:
                 tn += 1
 
-        # Localization exact match check (handles bool/float/dict return)
-        if isinstance(sr, dict):
-            loc_hit = bool(sr.get("loc_em", sr.get("loc_match", False)))
-        elif hasattr(sr, "loc_em"):
-            loc_hit = bool(sr.loc_em)
-        else:
-            loc_hit = False
+        loc_hit = bool(info.get("loc_ok", False))
         if is_defect and loc_hit:
             loc_em_count += 1
 

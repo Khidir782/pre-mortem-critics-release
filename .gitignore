@@ -23,3 +23,7 @@ paper/*.toc
 # Jupyter / IDE
 .ipynb_checkpoints/
 .vscode/
+
+# arXiv upload bundle
+arxiv_upload/
+arxiv_upload.tar.gz

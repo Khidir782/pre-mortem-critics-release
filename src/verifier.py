@@ -8,13 +8,11 @@ Implements Equations (1)-(3) and (5) from paper/main.tex:
   - Decoupled group-wise advantage standardization (Constrained GRPO)
   - Dual Lagrange multiplier update with optional lam_max cap for Clean FPR <= tau
 """
-from typing import Any, Dict, List, Mapping, Optional, Tuple
-
 import json
 import math
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 
 THINK_PATTERN = re.compile(r"<think>(.*?)</think>", re.DOTALL)
@@ -34,7 +32,7 @@ def norm_loc(loc: Optional[object]) -> Optional[str]:
     """Normalize JSONPath location so 'max_rps' and '$.max_rps' match identically."""
     if loc is None or not isinstance(loc, str):
         return None
-    s = loc.strip()
+    s = loc.strip().lower()
     if not s:
         return None
     if s.startswith("$."):

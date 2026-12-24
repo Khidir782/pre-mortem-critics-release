@@ -123,7 +123,7 @@ def build_stratified_sft(
 
 def main() -> None:
     build_stratified_sft(
-        src_path=Path("data/synth_train_3000.jsonl"),
+        src_path=Path("data/synth_train_3000_v2.jsonl"),
         out_path=Path("data/sft_coldstart_300.jsonl"),
         n_total=300,
         clean_ratio=0.30,

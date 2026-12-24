@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Small language models trained solely with supervised fine-tuning (SFT) to serve as structured JSON critics frequently exhibit severe false-positive inflation (flagging valid payloads as defective) and degrade sharply under out-of-distribution (OOD) schema renaming. In this work, we formulate structured JSON defect localization as a constrained reinforcement learning with verifiable rewards (RLVR) problem and introduce \textbf{Constrained Scaf-GRPO}. Our approach pairs on-demand fault-type scaffolding (to escape zero-gradient stalls when all sampled rollouts fail) with decoupled Lagrangian advantage normalization governed by a dual multiplier $\lambda$ targeting an explicit false-positive rate (FPR) ceiling of $\tau \le 5\%$. Applied to \texttt{Llama-3.2-3B-Instruct} via LoRA (0.28\% trainable parameters) on a single T4 GPU, 400 steps of Constrained Scaf-GRPO (v1) increase mean task reward more than fivefold ($0.112 \to 0.596$), achieve a 100.0\% in-distribution (ID) parse rate, raise F1 from 69.6\% to 72.3\%, and reduce clean-input FPR by 42.3 percentage points ($54.5\% \to 12.2\%$) relative to SFT. Under OOD key renaming, clean FPR drops by 47.8 percentage points ($100.0\% \to 52.2\%$), while fault-type recognition remains stable ($39.5\%$ ID vs.\ $38.6\%$ OOD). Error analysis reveals that strict string matching under-reports ID localization due to systematic omission of the leading \texttt{\$.} JSONPath prefix, which upon normalization recovers 29.0\% ID accuracy. Finally, our v2 ablation adding in-verifier prefix normalization, 35\% key renaming, and a frozen-reference KL anchor holds Clean FPR below 5\% at step 100 (3.3\% ID, 0.0\% OOD), peaks at 35.7\% normalized ID localization at step 400 on an NVIDIA A10G, and when extended to 1,200 steps ($\lambda = 1.272$, $\mathrm{KL} = 0.0212$), achieves our strongest ID F1 (74.9\%, $P=91.7\%$, $R=63.3\%$) with 13.3\% ID FPR and cuts OOD FPR to 26.7\% (67.4\% F1). Code, evaluation splits, and training logs are available at \texttt{[TODO: Insert public GitHub/Zenodo repository URL and DOI]}.
+Small language models trained solely with supervised fine-tuning (SFT) to serve as structured JSON critics frequently exhibit severe false-positive inflation (flagging valid payloads as defective) and degrade sharply under out-of-distribution (OOD) schema renaming. In this work, we formulate structured JSON defect localization as a constrained reinforcement learning with verifiable rewards (RLVR) problem and introduce \textbf{Constrained Scaf-GRPO}. Our approach pairs on-demand fault-type scaffolding (to escape zero-gradient stalls when all sampled rollouts fail) with decoupled Lagrangian advantage normalization governed by a dual multiplier $\lambda$ targeting an explicit false-positive rate (FPR) ceiling of $\tau \le 5\%$. Applied to \texttt{Llama-3.2-3B-Instruct} via LoRA (0.28\% trainable parameters) on a single T4 GPU, 400 steps of Constrained Scaf-GRPO (v1) increase mean task reward more than fivefold ($0.112 \to 0.596$), achieve a 100.0\% in-distribution (ID) parse rate, raise F1 from 69.6\% to 72.3\%, and reduce clean-input FPR by 42.3 percentage points ($54.5\% \to 12.2\%$) relative to SFT. Under OOD key renaming, clean FPR drops by 47.8 percentage points ($100.0\% \to 52.2\%$), while fault-type recognition remains stable ($39.5\%$ ID vs.\ $38.6\%$ OOD). Error analysis reveals that strict string matching under-reports ID localization due to systematic omission of the leading \texttt{\$.} JSONPath prefix, which upon normalization recovers 29.0\% ID accuracy. Finally, our v2 ablation adding in-verifier prefix normalization, 35\% key renaming, and a frozen-reference KL anchor holds Clean FPR below 5\% at step 100 (3.3\% ID, 0.0\% OOD), reaches 25.7\% type-gated normalized ID localization (35.7\% verdict-gated) at step 400 on an NVIDIA A10G, and when extended to 1,200 steps ($\lambda = 1.272$, $\mathrm{KL} = 0.0212$), achieves our strongest ID F1 (74.9\%, $P=91.7\%$, $R=63.3\%$) and type-gated normalized ID localization (30.0\%) with 13.3\% ID FPR and cuts OOD FPR to 26.7\% (67.4\% F1). Code, evaluation splits, and training logs are available at \texttt{[TODO: Insert public GitHub/Zenodo repository URL and DOI]}.
 \end{abstract}
 
 % ============================================================================
@@ -221,7 +221,7 @@ Table~\ref{tab:main_results} summarizes held-out evaluation across the SFT basel
 
 \begin{table}[t]
 \centering
-\caption{Held-out evaluation of the SFT baseline versus Constrained Scaf-GRPO (\texttt{Llama-3.2-3B-Instruct}, target $\tau \le 5\%$ FPR) across v1 (400 steps, T4) and v2 (\texttt{step\_100} T4, \texttt{step\_400}/\texttt{step\_1200} A10G) on ID and OOD renamed-key splits ($n=300$ each). \emph{Loc.\ EM (norm)} normalizes leading \texttt{\$.} JSONPath prefixes.}
+\caption{Held-out evaluation of the SFT baseline ($n=50$) versus Constrained Scaf-GRPO (\texttt{Llama-3.2-3B-Instruct}, target $\tau \le 5\%$ FPR) across v1 (400 steps, T4) and v2 (\texttt{step\_100} T4, \texttt{step\_400}/\texttt{step\_1200} A10G) on ID and OOD renamed-key splits ($n=300$ each). \emph{Loc.\ EM (norm)} reports type-gated normalized JSONPath matching (\texttt{loc\_ok}).}
 \label{tab:main_results}
 \small
 \setlength{\tabcolsep}{3.5pt}
@@ -230,17 +230,17 @@ Table~\ref{tab:main_results} summarizes held-out evaluation across the SFT basel
 \toprule
 \textbf{Split} & \textbf{Method} & \textbf{Parse} & \textbf{F1} & \textbf{FPR}$\downarrow$ & \textbf{Type EM} & \textbf{Loc.\ EM (str / norm)} \\
 \midrule
-ID  & SFT Baseline (v2)                & 96.0\%           & 69.6\%          & 54.5\%          & --              & 33.3\% / -- \\
+ID  & SFT Baseline (v2, $n=50$)        & 96.0\%           & 69.6\%          & 54.5\%          & --              & 33.3\% / -- \\
 ID  & Scaf-GRPO v1 (ours)              & \textbf{100.0\%} & 72.3\%          & 12.2\%          & 39.5\%          & 0.0\% / 29.0\% \\
 ID  & Scaf-GRPO v2 (\texttt{step\_100}) & 24.0\%           & 24.7\%          & \textbf{3.3\%}  & 8.6\%           & 0.0\% / 7.6\% \\
-ID  & Scaf-GRPO v2 (\texttt{step\_400}) & 99.0\%           & 68.2\%          & 28.9\%          & --              & -- / \textbf{35.7\%} \\
-ID  & Scaf-GRPO v2 (\texttt{step\_1200}) & 98.7\%          & \textbf{74.9\%} & 13.3\%          & \textbf{41.0\%} & 0.0\% / 30.5\% \\
+ID  & Scaf-GRPO v2 (\texttt{step\_400}) & 99.0\%           & 68.2\%          & 28.9\%          & 34.3\%          & 0.0\% / 25.7\% \\
+ID  & Scaf-GRPO v2 (\texttt{step\_1200}) & 98.7\%          & \textbf{74.9\%} & 13.3\%          & \textbf{41.0\%} & 0.0\% / \textbf{30.0\%} \\
 \midrule
-OOD & SFT Baseline (v2)                & --               & --              & 100.0\%         & --              & 9.1\% / -- \\
-OOD & Scaf-GRPO v1 (ours)              & \textbf{98.7\%}  & \textbf{77.3\%} & 52.2\%          & \textbf{38.6\%} & 4.3\% / \textbf{6.2\%} \\
+OOD & SFT Baseline (v2, $n=50$)        & \textbf{100.0\%} & \textbf{79.5\%} & 100.0\%         & --              & 9.1\% / -- \\
+OOD & Scaf-GRPO v1 (ours)              & 98.7\%           & 77.3\%          & 52.2\%          & \textbf{38.6\%} & 4.3\% / \textbf{6.2\%} \\
 OOD & Scaf-GRPO v2 (\texttt{step\_100}) &  9.0\%           & 10.8\%          & \textbf{0.0\%}  & 5.2\%           & 0.0\% / 0.5\% \\
-OOD & Scaf-GRPO v2 (\texttt{step\_400}) & 80.0\%           & 71.1\%          & 58.9\%          & --              & -- / 2.9\% \\
-OOD & Scaf-GRPO v2 (\texttt{step\_1200}) & 72.7\%          & 67.4\%          & 26.7\%          & 28.6\%          & 0.0\% / 1.9\% \\
+OOD & Scaf-GRPO v2 (\texttt{step\_400}) & 80.0\%           & 71.1\%          & 58.9\%          & 30.0\%          & 1.0\% / 2.9\% \\
+OOD & Scaf-GRPO v2 (\texttt{step\_1200}) & 72.7\%          & 67.4\%          & 26.7\%          & 28.6\%          & 0.0\% / 2.9\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -256,7 +256,7 @@ Under systematic key renaming, SFT flags 100.0\% of valid payloads as defective.
 Comparing the three v2 checkpoints highlights how the constrained dual loop trades off formatting compliance, recall, and false-positive control across training:
 \begin{itemize}
     \item \textbf{Step 100 (Early Conservative Regime):} Clean FPR stays strictly below $\tau \le 5\%$ on both splits (3.3\% ID, 0.0\% OOD) with low KL drift ($0.0098$), but structured JSON formatting has not converged (24.0\% ID / 9.0\% OOD parse rate), suppressing recall and F1.
-    \item \textbf{Step 400 (Format Recovery and Peak Localization):} Moving to 400 steps on an A10G resolves the ID formatting bottleneck ($24.0\% \to 99.0\%$ parse rate) and reaches our highest normalized ID localization accuracy at \textbf{35.7\%} ($75/210$). As defect recall recovers, Clean FPR rebounds to 28.9\% ID and 58.9\% OOD while $\lambda$ climbs to $0.730$ ($\mathrm{KL} = 0.0183$).
+    \item \textbf{Step 400 (Format Recovery):} Moving to 400 steps on an A10G resolves the ID formatting bottleneck ($24.0\% \to 99.0\%$ parse rate) and reaches 25.7\% type-gated normalized ID localization ($54/210$; 35.7\% verdict-gated). As defect recall recovers, Clean FPR rebounds to 28.9\% ID and 58.9\% OOD while $\lambda$ climbs to $0.730$ ($\mathrm{KL} = 0.0183$).
     \item \textbf{Step 1,200 (Dual Stabilization):} Continuing to step 1,200 pushes $\lambda$ to $1.272$ ($\mathrm{KL} = 0.0212$), lowering Clean FPR substantially on both ID ($28.9\% \to 13.3\%$) and OOD ($58.9\% \to 26.7\%$) while reaching a best ID F1 of \textbf{74.9\%} and Type EM of \textbf{41.0\%}.
 \end{itemize}
 
@@ -264,7 +264,7 @@ Comparing the three v2 checkpoints highlights how the constrained dual loop trad
 \label{sec:error_analysis}
 
 \paragraph{JSONPath Prefix Mismatch.}
-In v1, strict string matching initially reported 0.0\% ID \texttt{Loc.\ EM}. Inspection of representative outputs (Table~\ref{tab:qualitative}) reveals a consistent two-character formatting discrepancy: the critic frequently identifies the exact defective field (e.g., predicting \texttt{max\_rps} for \texttt{\$.max\_rps}) while omitting the leading \texttt{\$.} prefix. Normalizing this prefix recovers 29.0\% ID \texttt{Loc.\ EM} in v1 and 30.5\% ($64/210$) in v2 \texttt{step\_1200}.
+In v1, strict string matching initially reported 0.0\% ID \texttt{Loc.\ EM}. Inspection of representative outputs (Table~\ref{tab:qualitative}) reveals a consistent two-character formatting discrepancy: the critic frequently identifies the exact defective field (e.g., predicting \texttt{max\_rps} for \texttt{\$.max\_rps}) while omitting the leading \texttt{\$.} prefix. Normalizing this prefix recovers 29.0\% ID \texttt{Loc.\ EM} in v1 and 30.0\% ($63/210$) in v2 \texttt{step\_1200}.
 
 \begin{table}[t]
 \centering
@@ -297,7 +297,7 @@ Post-hoc inspection of the unparsed outputs from v2 \texttt{step\_1200} shows th
 Consistent with token-limit truncation under schema shift, average inference latency rises by 50\% on OOD relative to ID ($5017.1\,\text{ms} \to 7519.3\,\text{ms}$ per sample).
 
 \paragraph{Key Memorization and Localization Collapse Under OOD Shift.}
-While binary defect detection generalizes robustly under key renaming at \texttt{step\_1200} ($74.9\% \to 67.4\%$ F1), normalized localization collapses from 30.5\% ID to 1.9\% OOD (and from 35.7\% to 2.9\% at \texttt{step\_400}). Sample inspection confirms that when uncertain, the model occasionally defaults to frequent training-set keys such as \texttt{tax\_exempt}. Stronger schema-key randomization during both SFT and RLVR remains the most direct lever for closing this gap.
+While binary defect detection generalizes robustly under key renaming at \texttt{step\_1200} ($74.9\% \to 67.4\%$ F1), type-gated normalized localization collapses from 30.0\% ID to 2.9\% OOD (and from 25.7\% to 2.9\% at \texttt{step\_400}). Sample inspection confirms that when uncertain, the model occasionally defaults to frequent training-set keys such as \texttt{tax\_exempt}. Stronger schema-key randomization during both SFT and RLVR remains the most direct lever for closing this gap.
 
 % ============================================================================
 \section{Limitations and Conclusion}
