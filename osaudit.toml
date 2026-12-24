@@ -1,0 +1,9 @@
+[project]
+name = "pre-mortem-critics-release"
+description = "Constrained Scaf-GRPO for low-false-positive structured JSON defect localization."
+authors = ["Muhammad Khidir Bin Mansor"]
+license = "Apache-2.0"
+
+[files]
+readme = "README.md"
+license = "LICENSE"
