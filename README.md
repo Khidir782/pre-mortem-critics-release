@@ -3,7 +3,7 @@
 Official code, evaluation splits, raw logs, and paper for **Pre-Mortem Critics: Enforcing Low False-Positive JSON Defect Localization via Constrained Scaf-GRPO**.
 
 **Author:** Muhammad Khidir Bin Mansor (`muhammadkhidir.m17@gmail.com`)  
-**Zenodo DOI:** `[Insert Zenodo DOI once minted]`
+**Code & Data:** [github.com/khidir782/pre-mortem-critics-release](https://github.com/khidir782/pre-mortem-critics-release)
 
 ## Overview
 
