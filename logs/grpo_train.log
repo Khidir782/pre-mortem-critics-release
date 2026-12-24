@@ -1,0 +1,48 @@
+Using device: cuda
+trainable params: 9,175,040 || all params: 3,221,924,864 || trainable%: 0.2848
+step    1/400 | loss=-0.0002 | R=0.112 | loc_em=0.0% | lam=0.500 | scaf=False
+step   10/400 | loss=-0.0002 | R=0.113 | loc_em=0.0% | lam=0.490 | scaf=False
+step   20/400 | loss=-0.0002 | R=0.046 | loc_em=0.0% | lam=0.500 | scaf=True
+step   30/400 | loss=-0.0002 | R=0.159 | loc_em=5.0% | lam=0.490 | scaf=True
+step   40/400 | loss=-0.0002 | R=0.082 | loc_em=5.0% | lam=0.497 | scaf=False
+step   50/400 | loss=-0.0002 | R=0.160 | loc_em=5.0% | lam=0.487 | scaf=False
+step   60/400 | loss=-0.0002 | R=0.125 | loc_em=2.5% | lam=0.502 | scaf=True
+step   70/400 | loss=-0.0002 | R=0.090 | loc_em=5.0% | lam=0.492 | scaf=False
+step   80/400 | loss=-0.0002 | R=0.076 | loc_em=5.0% | lam=0.482 | scaf=False
+step   90/400 | loss=+0.0000 | R=0.154 | loc_em=5.0% | lam=0.472 | scaf=False
+step  100/400 | loss=+0.0001 | R=0.172 | loc_em=12.5% | lam=0.470 | scaf=True
+Saved checkpoint -> outputs/grpo_critic_3b/step_100
+step  110/400 | loss=+0.0000 | R=0.114 | loc_em=2.5% | lam=0.485 | scaf=False
+step  120/400 | loss=-0.0002 | R=0.119 | loc_em=5.0% | lam=0.475 | scaf=False
+step  130/400 | loss=-0.0002 | R=0.187 | loc_em=5.0% | lam=0.465 | scaf=False
+step  140/400 | loss=+0.0000 | R=0.209 | loc_em=10.0% | lam=0.488 | scaf=False
+step  150/400 | loss=+0.0000 | R=0.241 | loc_em=7.5% | lam=0.478 | scaf=False
+step  160/400 | loss=-0.0002 | R=0.190 | loc_em=7.5% | lam=0.468 | scaf=False
+step  170/400 | loss=-0.0002 | R=0.281 | loc_em=5.0% | lam=0.492 | scaf=False
+step  180/400 | loss=-0.0002 | R=0.234 | loc_em=7.5% | lam=0.532 | scaf=True
+step  190/400 | loss=+0.0000 | R=0.249 | loc_em=12.5% | lam=0.555 | scaf=False
+step  200/400 | loss=+0.0001 | R=0.354 | loc_em=20.0% | lam=0.545 | scaf=False
+Saved checkpoint -> outputs/grpo_critic_3b/step_200
+step  210/400 | loss=+0.0002 | R=0.304 | loc_em=5.0% | lam=0.585 | scaf=True
+step  220/400 | loss=+0.0001 | R=0.254 | loc_em=5.0% | lam=0.592 | scaf=False
+step  230/400 | loss=+0.0000 | R=0.394 | loc_em=5.0% | lam=0.648 | scaf=False
+step  240/400 | loss=+0.0002 | R=0.241 | loc_em=2.5% | lam=0.713 | scaf=False
+step  250/400 | loss=+0.0000 | R=0.359 | loc_em=2.5% | lam=0.803 | scaf=False
+step  260/400 | loss=-0.0002 | R=0.401 | loc_em=22.5% | lam=0.853 | scaf=False
+step  270/400 | loss=+0.0000 | R=0.444 | loc_em=10.0% | lam=0.893 | scaf=False
+step  280/400 | loss=+0.0002 | R=0.487 | loc_em=17.5% | lam=0.908 | scaf=False
+step  290/400 | loss=+0.0000 | R=0.490 | loc_em=27.5% | lam=0.957 | scaf=False
+step  300/400 | loss=+0.0002 | R=0.524 | loc_em=30.0% | lam=0.997 | scaf=False
+Saved checkpoint -> outputs/grpo_critic_3b/step_300
+step  310/400 | loss=+0.0002 | R=0.352 | loc_em=7.5% | lam=1.062 | scaf=False
+step  320/400 | loss=+0.0002 | R=0.395 | loc_em=10.0% | lam=1.152 | scaf=False
+step  330/400 | loss=+0.0000 | R=0.400 | loc_em=22.5% | lam=1.192 | scaf=False
+step  340/400 | loss=+0.0000 | R=0.395 | loc_em=12.5% | lam=1.232 | scaf=False
+step  350/400 | loss=+0.0000 | R=0.441 | loc_em=15.0% | lam=1.247 | scaf=False
+step  360/400 | loss=+0.0000 | R=0.443 | loc_em=17.5% | lam=1.320 | scaf=False
+step  370/400 | loss=+0.0000 | R=0.547 | loc_em=35.0% | lam=1.340 | scaf=False
+step  380/400 | loss=-0.0002 | R=0.410 | loc_em=22.5% | lam=1.363 | scaf=False
+step  390/400 | loss=+0.0002 | R=0.444 | loc_em=15.0% | lam=1.378 | scaf=False
+step  400/400 | loss=+0.0005 | R=0.596 | loc_em=32.5% | lam=1.438 | scaf=False
+Saved checkpoint -> outputs/grpo_critic_3b/step_400
+Training complete. Saved final LoRA adapter -> outputs/grpo_critic_3b/final

@@ -1,0 +1,61 @@
+Using device: cuda
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:05<00:05,  5.49s/it]Fetching 2 files: 100%|██████████| 2/2 [00:12<00:00,  6.33s/it]Fetching 2 files: 100%|██████████| 2/2 [00:12<00:00,  6.21s/it]
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:08<34:11,  8.11s/it]Loading weights:  12%|█▏        | 31/254 [00:08<00:41,  5.31it/s]Loading weights:  32%|███▏      | 81/254 [00:08<00:10, 17.24it/s]Loading weights:  44%|████▍     | 113/254 [00:08<00:05, 26.58it/s]Loading weights:  55%|█████▌    | 140/254 [00:08<00:03, 36.45it/s]Loading weights:  72%|███████▏  | 183/254 [00:09<00:01, 43.67it/s]Loading weights:  79%|███████▉  | 201/254 [00:12<00:02, 20.21it/s]Loading weights:  84%|████████▍ | 213/254 [00:15<00:03, 11.57it/s]Loading weights:  87%|████████▋ | 222/254 [00:16<00:02, 11.57it/s]Loading weights:  98%|█████████▊| 248/254 [00:16<00:00, 18.05it/s]Loading weights: 100%|██████████| 254/254 [00:16<00:00, 15.46it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 59.01it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 26.68it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 37.52it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 37.39it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  52%|█████▏    | 11/21 [00:00<00:00, 104.59it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 133.97it/s]
+trainable params: 9,175,040 || all params: 3,221,924,864 || trainable%: 0.2848
+/opt/conda/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+step    1/400 | loss=+0.0000 | R=0.000 | loc_em=0.0% | fpr=0.0% | lam=0.500 | kl=0.0000 | scaf=False
+step   10/400 | loss=+0.0000 | R=0.054 | loc_em=2.5% | fpr=0.0% | lam=0.490 | kl=0.0001 | scaf=True
+step   20/400 | loss=+0.0000 | R=0.079 | loc_em=2.5% | fpr=0.0% | lam=0.490 | kl=0.0009 | scaf=True
+step   30/400 | loss=+0.0000 | R=0.069 | loc_em=2.5% | fpr=5.0% | lam=0.490 | kl=0.0007 | scaf=True
+step   40/400 | loss=+0.0000 | R=0.125 | loc_em=7.5% | fpr=0.0% | lam=0.480 | kl=0.0041 | scaf=False
+step   50/400 | loss=-0.0293 | R=0.096 | loc_em=5.0% | fpr=8.3% | lam=0.487 | kl=0.0046 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_50
+step   60/400 | loss=-0.0068 | R=0.144 | loc_em=7.5% | fpr=0.0% | lam=0.477 | kl=0.0133 | scaf=False
+step   70/400 | loss=-0.0352 | R=0.075 | loc_em=2.5% | fpr=0.0% | lam=0.467 | kl=0.0025 | scaf=True
+step   80/400 | loss=+0.0000 | R=0.139 | loc_em=7.5% | fpr=0.0% | lam=0.457 | kl=0.0027 | scaf=True
+step   90/400 | loss=+0.0303 | R=0.181 | loc_em=7.5% | fpr=16.7% | lam=0.480 | kl=0.0088 | scaf=True
+step  100/400 | loss=+0.0000 | R=0.144 | loc_em=7.5% | fpr=0.0% | lam=0.470 | kl=0.0048 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_100
+step  110/400 | loss=+0.0107 | R=0.085 | loc_em=0.0% | fpr=12.5% | lam=0.485 | kl=0.0081 | scaf=True
+step  120/400 | loss=-0.0059 | R=0.163 | loc_em=10.0% | fpr=12.5% | lam=0.500 | kl=0.0062 | scaf=False
+step  130/400 | loss=-0.0137 | R=0.109 | loc_em=5.0% | fpr=12.5% | lam=0.500 | kl=0.0048 | scaf=False
+step  140/400 | loss=+0.0000 | R=0.080 | loc_em=2.5% | fpr=8.3% | lam=0.507 | kl=0.0023 | scaf=False
+step  150/400 | loss=-0.0225 | R=0.186 | loc_em=12.5% | fpr=50.0% | lam=0.597 | kl=0.0057 | scaf=True
+Saved checkpoint -> outputs_v2_a10g/step_150
+step  160/400 | loss=-0.0381 | R=0.145 | loc_em=10.0% | fpr=0.0% | lam=0.587 | kl=0.0043 | scaf=True
+step  170/400 | loss=+0.0000 | R=0.096 | loc_em=7.5% | fpr=5.0% | lam=0.587 | kl=0.0056 | scaf=True
+step  180/400 | loss=-0.0166 | R=0.062 | loc_em=2.5% | fpr=0.0% | lam=0.577 | kl=0.0113 | scaf=True
+step  190/400 | loss=+0.0000 | R=0.152 | loc_em=7.5% | fpr=16.7% | lam=0.600 | kl=0.0050 | scaf=True
+step  200/400 | loss=-0.0068 | R=0.146 | loc_em=7.5% | fpr=12.5% | lam=0.615 | kl=0.0046 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_200
+step  210/400 | loss=+0.0000 | R=0.133 | loc_em=10.0% | fpr=0.0% | lam=0.605 | kl=0.0051 | scaf=False
+step  220/400 | loss=+0.0000 | R=0.090 | loc_em=7.5% | fpr=5.0% | lam=0.605 | kl=0.0049 | scaf=False
+step  230/400 | loss=-0.0122 | R=0.111 | loc_em=2.5% | fpr=0.0% | lam=0.595 | kl=0.0063 | scaf=True
+step  240/400 | loss=-0.0205 | R=0.179 | loc_em=15.0% | fpr=5.0% | lam=0.595 | kl=0.0043 | scaf=False
+step  250/400 | loss=+0.0000 | R=0.258 | loc_em=15.0% | fpr=0.0% | lam=0.585 | kl=0.0054 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_250
+step  260/400 | loss=+0.0000 | R=0.125 | loc_em=2.5% | fpr=6.2% | lam=0.587 | kl=0.0061 | scaf=False
+step  270/400 | loss=-0.0234 | R=0.123 | loc_em=10.0% | fpr=10.0% | lam=0.597 | kl=0.0226 | scaf=False
+step  280/400 | loss=-0.0076 | R=0.149 | loc_em=7.5% | fpr=6.2% | lam=0.600 | kl=0.0085 | scaf=False
+step  290/400 | loss=-0.0176 | R=0.144 | loc_em=7.5% | fpr=0.0% | lam=0.590 | kl=0.0098 | scaf=False
+step  300/400 | loss=-0.0049 | R=0.101 | loc_em=7.5% | fpr=12.5% | lam=0.605 | kl=0.0101 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_300
+step  310/400 | loss=+0.0000 | R=0.172 | loc_em=10.0% | fpr=37.5% | lam=0.670 | kl=0.0085 | scaf=True
+step  320/400 | loss=-0.0146 | R=0.102 | loc_em=2.5% | fpr=8.3% | lam=0.677 | kl=0.0057 | scaf=False
+step  330/400 | loss=+0.0000 | R=0.115 | loc_em=2.5% | fpr=0.0% | lam=0.667 | kl=0.0137 | scaf=False
+step  340/400 | loss=-0.0088 | R=0.104 | loc_em=5.0% | fpr=6.2% | lam=0.669 | kl=0.0075 | scaf=True
+step  350/400 | loss=+0.0098 | R=0.118 | loc_em=5.0% | fpr=16.7% | lam=0.692 | kl=0.0054 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_350
+step  360/400 | loss=-0.0078 | R=0.101 | loc_em=2.5% | fpr=0.0% | lam=0.682 | kl=0.0152 | scaf=False
+step  370/400 | loss=+0.0000 | R=0.116 | loc_em=2.5% | fpr=12.5% | lam=0.697 | kl=0.0213 | scaf=False
+step  380/400 | loss=-0.0117 | R=0.109 | loc_em=7.5% | fpr=31.2% | lam=0.750 | kl=0.0116 | scaf=False
+step  390/400 | loss=+0.0000 | R=0.122 | loc_em=7.5% | fpr=0.0% | lam=0.740 | kl=0.0046 | scaf=False
+step  400/400 | loss=+0.0000 | R=0.186 | loc_em=10.0% | fpr=0.0% | lam=0.730 | kl=0.0183 | scaf=False
+Saved checkpoint -> outputs_v2_a10g/step_400
+Training complete. Saved final LoRA adapter -> outputs_v2_a10g/final

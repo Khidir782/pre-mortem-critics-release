@@ -1,0 +1,159 @@
+nohup: ignoring input
+Using device: cuda
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:06<25:58,  6.16s/it]Loading weights:   3%|▎         | 8/254 [00:06<02:23,  1.71it/s]Loading weights:   4%|▍         | 11/254 [00:06<01:36,  2.51it/s]Loading weights:   5%|▌         | 13/254 [00:07<01:35,  2.53it/s]Loading weights:   6%|▌         | 15/254 [00:07<01:21,  2.94it/s]Loading weights:   7%|▋         | 17/254 [00:07<01:04,  3.67it/s]Loading weights:   7%|▋         | 19/254 [00:08<00:52,  4.45it/s]Loading weights:   8%|▊         | 21/254 [00:08<00:49,  4.68it/s]Loading weights:   9%|▊         | 22/254 [00:08<00:56,  4.10it/s]Loading weights:   9%|▉         | 23/254 [00:09<01:02,  3.70it/s]Loading weights:  10%|█         | 26/254 [00:09<00:40,  5.70it/s]Loading weights:  11%|█         | 27/254 [00:09<00:38,  5.87it/s]Loading weights:  12%|█▏        | 30/254 [00:09<00:35,  6.28it/s]Loading weights:  12%|█▏        | 31/254 [00:10<00:44,  5.02it/s]Loading weights:  13%|█▎        | 32/254 [00:10<00:52,  4.27it/s]Loading weights:  14%|█▍        | 35/254 [00:10<00:34,  6.42it/s]Loading weights:  14%|█▍        | 36/254 [00:11<00:33,  6.49it/s]Loading weights:  15%|█▌        | 39/254 [00:11<00:32,  6.71it/s]Loading weights:  16%|█▌        | 40/254 [00:11<00:40,  5.24it/s]Loading weights:  16%|█▌        | 41/254 [00:12<00:48,  4.39it/s]Loading weights:  17%|█▋        | 44/254 [00:12<00:36,  5.73it/s]Loading weights:  19%|█▉        | 48/254 [00:13<00:29,  6.99it/s]Loading weights:  19%|█▉        | 49/254 [00:13<00:36,  5.62it/s]Loading weights:  20%|█▉        | 50/254 [00:13<00:43,  4.68it/s]Loading weights:  21%|██        | 53/254 [00:14<00:30,  6.70it/s]Loading weights:  21%|██▏       | 54/254 [00:14<00:29,  6.71it/s]Loading weights:  22%|██▏       | 57/254 [00:14<00:28,  6.83it/s]Loading weights:  23%|██▎       | 58/254 [00:14<00:36,  5.37it/s]Loading weights:  23%|██▎       | 59/254 [00:15<00:43,  4.44it/s]Loading weights:  24%|██▍       | 62/254 [00:15<00:29,  6.62it/s]Loading weights:  25%|██▍       | 63/254 [00:15<00:30,  6.25it/s]Loading weights:  26%|██▌       | 66/254 [00:16<00:27,  6.91it/s]Loading weights:  26%|██▋       | 67/254 [00:16<00:34,  5.35it/s]Loading weights:  27%|██▋       | 68/254 [00:16<00:41,  4.45it/s]Loading weights:  28%|██▊       | 71/254 [00:17<00:31,  5.78it/s]Loading weights:  30%|██▉       | 75/254 [00:17<00:25,  7.03it/s]Loading weights:  30%|██▉       | 76/254 [00:18<00:31,  5.62it/s]Loading weights:  30%|███       | 77/254 [00:18<00:37,  4.72it/s]Loading weights:  31%|███▏      | 80/254 [00:18<00:29,  5.90it/s]Loading weights:  33%|███▎      | 84/254 [00:19<00:24,  7.05it/s]Loading weights:  33%|███▎      | 85/254 [00:19<00:29,  5.70it/s]Loading weights:  34%|███▍      | 86/254 [00:19<00:35,  4.75it/s]Loading weights:  35%|███▌      | 89/254 [00:20<00:24,  6.74it/s]Loading weights:  35%|███▌      | 90/254 [00:20<00:24,  6.75it/s]Loading weights:  37%|███▋      | 93/254 [00:20<00:23,  6.86it/s]Loading weights:  37%|███▋      | 94/254 [00:21<00:29,  5.40it/s]Loading weights:  37%|███▋      | 95/254 [00:21<00:35,  4.46it/s]Loading weights:  39%|███▊      | 98/254 [00:21<00:23,  6.63it/s]Loading weights:  39%|███▉      | 99/254 [00:21<00:24,  6.26it/s]Loading weights:  40%|████      | 102/254 [00:22<00:21,  6.91it/s]Loading weights:  41%|████      | 103/254 [00:22<00:28,  5.38it/s]Loading weights:  41%|████      | 104/254 [00:23<00:33,  4.43it/s]Loading weights:  42%|████▏     | 107/254 [00:23<00:22,  6.65it/s]Loading weights:  43%|████▎     | 108/254 [00:23<00:23,  6.27it/s]Loading weights:  44%|████▎     | 111/254 [00:23<00:20,  6.93it/s]Loading weights:  44%|████▍     | 112/254 [00:24<00:26,  5.35it/s]Loading weights:  44%|████▍     | 113/254 [00:24<00:31,  4.45it/s]Loading weights:  46%|████▌     | 116/254 [00:24<00:20,  6.65it/s]Loading weights:  46%|████▌     | 117/254 [00:24<00:20,  6.67it/s]Loading weights:  47%|████▋     | 120/254 [00:25<00:19,  6.81it/s]Loading weights:  48%|████▊     | 121/254 [00:25<00:24,  5.32it/s]Loading weights:  48%|████▊     | 122/254 [00:26<00:30,  4.40it/s]Loading weights:  49%|████▉     | 125/254 [00:26<00:19,  6.62it/s]Loading weights:  50%|████▉     | 126/254 [00:26<00:19,  6.64it/s]Loading weights:  51%|█████     | 129/254 [00:26<00:18,  6.80it/s]Loading weights:  51%|█████     | 130/254 [00:27<00:23,  5.32it/s]Loading weights:  52%|█████▏    | 131/254 [00:27<00:27,  4.40it/s]Loading weights:  53%|█████▎    | 134/254 [00:27<00:18,  6.60it/s]Loading weights:  53%|█████▎    | 135/254 [00:28<00:19,  6.23it/s]Loading weights:  54%|█████▍    | 138/254 [00:28<00:16,  6.90it/s]Loading weights:  55%|█████▍    | 139/254 [00:28<00:21,  5.34it/s]Loading weights:  55%|█████▌    | 140/254 [00:29<00:25,  4.44it/s]Loading weights:  56%|█████▋    | 143/254 [00:29<00:19,  5.78it/s]Loading weights:  58%|█████▊    | 147/254 [00:29<00:15,  7.03it/s]Loading weights:  58%|█████▊    | 148/254 [00:30<00:18,  5.65it/s]Loading weights:  59%|█████▊    | 149/254 [00:30<00:22,  4.69it/s]Loading weights:  60%|█████▉    | 152/254 [00:30<00:15,  6.71it/s]Loading weights:  60%|██████    | 153/254 [00:31<00:15,  6.33it/s]Loading weights:  61%|██████▏   | 156/254 [00:31<00:14,  6.94it/s]Loading weights:  62%|██████▏   | 157/254 [00:31<00:17,  5.43it/s]Loading weights:  62%|██████▏   | 158/254 [00:32<00:21,  4.47it/s]Loading weights:  63%|██████▎   | 161/254 [00:32<00:13,  6.67it/s]Loading weights:  64%|██████▍   | 162/254 [00:32<00:13,  6.69it/s]Loading weights:  65%|██████▍   | 165/254 [00:32<00:13,  6.82it/s]Loading weights:  65%|██████▌   | 166/254 [00:33<00:16,  5.30it/s]Loading weights:  66%|██████▌   | 167/254 [00:33<00:19,  4.43it/s]Loading weights:  67%|██████▋   | 170/254 [00:33<00:12,  6.62it/s]Loading weights:  67%|██████▋   | 171/254 [00:34<00:12,  6.64it/s]Loading weights:  69%|██████▊   | 174/254 [00:34<00:11,  6.80it/s]Loading weights:  69%|██████▉   | 175/254 [00:34<00:14,  5.29it/s]Loading weights:  69%|██████▉   | 176/254 [00:35<00:17,  4.42it/s]Loading weights:  70%|███████   | 179/254 [00:35<00:12,  5.78it/s]Loading weights:  72%|███████▏  | 183/254 [00:36<00:10,  6.97it/s]Loading weights:  72%|███████▏  | 184/254 [00:36<00:12,  5.65it/s]Loading weights:  73%|███████▎  | 185/254 [00:36<00:14,  4.72it/s]Loading weights:  74%|███████▍  | 188/254 [00:37<00:09,  6.71it/s]Loading weights:  74%|███████▍  | 189/254 [00:37<00:09,  6.72it/s]Loading weights:  76%|███████▌  | 192/254 [00:37<00:09,  6.85it/s]Loading weights:  76%|███████▌  | 193/254 [00:37<00:11,  5.38it/s]Loading weights:  76%|███████▋  | 194/254 [00:38<00:13,  4.45it/s]Loading weights:  78%|███████▊  | 197/254 [00:38<00:08,  6.63it/s]Loading weights:  78%|███████▊  | 198/254 [00:38<00:08,  6.26it/s]Loading weights:  79%|███████▉  | 201/254 [00:39<00:07,  6.91it/s]Loading weights:  80%|███████▉  | 202/254 [00:39<00:09,  5.38it/s]Loading weights:  80%|███████▉  | 203/254 [00:39<00:11,  4.45it/s]Loading weights:  81%|████████  | 206/254 [00:40<00:07,  6.64it/s]Loading weights:  81%|████████▏ | 207/254 [00:40<00:07,  6.67it/s]Loading weights:  83%|████████▎ | 210/254 [00:40<00:06,  6.81it/s]Loading weights:  83%|████████▎ | 211/254 [00:41<00:08,  5.32it/s]Loading weights:  83%|████████▎ | 212/254 [00:41<00:09,  4.41it/s]Loading weights:  85%|████████▍ | 215/254 [00:41<00:05,  6.61it/s]Loading weights:  85%|████████▌ | 216/254 [00:41<00:06,  6.24it/s]Loading weights:  86%|████████▌ | 219/254 [00:42<00:05,  6.89it/s]Loading weights:  87%|████████▋ | 220/254 [00:42<00:06,  5.37it/s]Loading weights:  87%|████████▋ | 221/254 [00:42<00:07,  4.42it/s]Loading weights:  88%|████████▊ | 224/254 [00:43<00:04,  6.64it/s]Loading weights:  89%|████████▊ | 225/254 [00:43<00:04,  6.67it/s]Loading weights:  90%|████████▉ | 228/254 [00:43<00:03,  6.81it/s]Loading weights:  90%|█████████ | 229/254 [00:44<00:04,  5.29it/s]Loading weights:  91%|█████████ | 230/254 [00:44<00:05,  4.42it/s]Loading weights:  92%|█████████▏| 233/254 [00:44<00:03,  6.61it/s]Loading weights:  92%|█████████▏| 234/254 [00:44<00:03,  6.64it/s]Loading weights:  93%|█████████▎| 237/254 [00:45<00:02,  6.80it/s]Loading weights:  94%|█████████▎| 238/254 [00:45<00:03,  5.31it/s]Loading weights:  94%|█████████▍| 239/254 [00:46<00:03,  4.41it/s]Loading weights:  95%|█████████▌| 242/254 [00:46<00:01,  6.60it/s]Loading weights:  96%|█████████▌| 243/254 [00:46<00:01,  6.63it/s]Loading weights:  97%|█████████▋| 246/254 [00:46<00:01,  6.79it/s]Loading weights:  97%|█████████▋| 247/254 [00:47<00:01,  5.31it/s]Loading weights:  98%|█████████▊| 248/254 [00:47<00:01,  4.40it/s]Loading weights:  99%|█████████▉| 251/254 [00:47<00:00,  6.60it/s]Loading weights:  99%|█████████▉| 252/254 [00:47<00:00,  6.68it/s]Loading weights: 100%|██████████| 254/254 [00:47<00:00,  5.30it/s]
+trainable params: 9,175,040 || all params: 3,221,924,864 || trainable%: 0.2848
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+step    1/1200 | loss=+0.0000 | R=0.000 | loc_em=0.0% | fpr=0.0% | lam=0.500 | kl=0.0000 | scaf=False
+step   10/1200 | loss=-0.0029 | R=0.086 | loc_em=7.5% | fpr=0.0% | lam=0.487 | kl=0.0002 | scaf=False
+step   20/1200 | loss=+0.0000 | R=0.116 | loc_em=7.5% | fpr=0.0% | lam=0.487 | kl=0.0016 | scaf=True
+step   30/1200 | loss=+0.0000 | R=0.149 | loc_em=7.5% | fpr=5.0% | lam=0.487 | kl=0.0077 | scaf=True
+step   40/1200 | loss=+0.0000 | R=0.086 | loc_em=7.5% | fpr=0.0% | lam=0.475 | kl=0.0027 | scaf=True
+step   50/1200 | loss=-0.0264 | R=0.094 | loc_em=7.5% | fpr=16.7% | lam=0.504 | kl=0.0164 | scaf=False
+step   60/1200 | loss=-0.0029 | R=0.146 | loc_em=10.0% | fpr=0.0% | lam=0.492 | kl=0.0101 | scaf=False
+step   70/1200 | loss=+0.0000 | R=0.100 | loc_em=5.0% | fpr=0.0% | lam=0.479 | kl=0.0056 | scaf=True
+step   80/1200 | loss=-0.0220 | R=0.119 | loc_em=7.5% | fpr=0.0% | lam=0.467 | kl=0.0044 | scaf=True
+step   90/1200 | loss=+0.0000 | R=0.039 | loc_em=0.0% | fpr=0.0% | lam=0.454 | kl=0.0013 | scaf=True
+step  100/1200 | loss=+0.0000 | R=0.076 | loc_em=5.0% | fpr=0.0% | lam=0.442 | kl=0.0025 | scaf=False
+step  110/1200 | loss=-0.0342 | R=0.119 | loc_em=5.0% | fpr=12.5% | lam=0.460 | kl=0.0074 | scaf=True
+step  120/1200 | loss=+0.0000 | R=0.110 | loc_em=7.5% | fpr=0.0% | lam=0.448 | kl=0.0070 | scaf=True
+step  130/1200 | loss=-0.0186 | R=0.161 | loc_em=12.5% | fpr=0.0% | lam=0.448 | kl=0.0100 | scaf=False
+step  140/1200 | loss=+0.0000 | R=0.158 | loc_em=10.0% | fpr=0.0% | lam=0.435 | kl=0.0123 | scaf=False
+step  150/1200 | loss=-0.0029 | R=0.115 | loc_em=7.5% | fpr=25.0% | lam=0.485 | kl=0.0066 | scaf=True
+step  160/1200 | loss=-0.0283 | R=0.186 | loc_em=12.5% | fpr=0.0% | lam=0.473 | kl=0.0043 | scaf=True
+step  170/1200 | loss=-0.0098 | R=0.090 | loc_em=5.0% | fpr=0.0% | lam=0.460 | kl=0.0025 | scaf=True
+step  180/1200 | loss=+0.0049 | R=0.075 | loc_em=5.0% | fpr=6.2% | lam=0.464 | kl=0.0057 | scaf=False
+step  190/1200 | loss=-0.0098 | R=0.233 | loc_em=17.5% | fpr=8.3% | lam=0.472 | kl=0.0052 | scaf=False
+step  200/1200 | loss=-0.0076 | R=0.224 | loc_em=12.5% | fpr=6.2% | lam=0.475 | kl=0.0072 | scaf=False
+step  210/1200 | loss=+0.0000 | R=0.077 | loc_em=2.5% | fpr=0.0% | lam=0.462 | kl=0.0020 | scaf=False
+step  220/1200 | loss=-0.0083 | R=0.143 | loc_em=7.5% | fpr=10.0% | lam=0.475 | kl=0.0101 | scaf=False
+step  230/1200 | loss=-0.0320 | R=0.220 | loc_em=15.0% | fpr=16.7% | lam=0.504 | kl=0.0153 | scaf=False
+step  240/1200 | loss=-0.0176 | R=0.090 | loc_em=7.5% | fpr=10.0% | lam=0.517 | kl=0.0061 | scaf=False
+step  250/1200 | loss=-0.0010 | R=0.261 | loc_em=17.5% | fpr=12.5% | lam=0.535 | kl=0.0110 | scaf=False
+step  260/1200 | loss=-0.0098 | R=0.186 | loc_em=15.0% | fpr=0.0% | lam=0.523 | kl=0.0109 | scaf=False
+step  270/1200 | loss=-0.0518 | R=0.279 | loc_em=20.0% | fpr=5.0% | lam=0.523 | kl=0.0202 | scaf=True
+step  280/1200 | loss=+0.0000 | R=0.101 | loc_em=7.5% | fpr=0.0% | lam=0.510 | kl=0.0066 | scaf=False
+step  290/1200 | loss=-0.0088 | R=0.123 | loc_em=10.0% | fpr=0.0% | lam=0.498 | kl=0.0078 | scaf=False
+step  300/1200 | loss=+0.0049 | R=0.125 | loc_em=10.0% | fpr=6.2% | lam=0.501 | kl=0.0092 | scaf=False
+/opt/conda/lib/python3.13/site-packages/peft/utils/other.py:1419: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b2c7f19-04f5da14629c466d4d7d1db3;0187d515-ac47-4615-bc12-63c77f7a069d)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.2-3B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.2-3B-Instruct.
+  warnings.warn(
+/opt/conda/lib/python3.13/site-packages/peft/utils/save_and_load.py:372: UserWarning: Could not find a config file in meta-llama/Llama-3.2-3B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+Saved checkpoint -> outputs_v2_1200_a10g/step_300
+step  310/1200 | loss=+0.0000 | R=0.261 | loc_em=25.0% | fpr=12.5% | lam=0.520 | kl=0.0176 | scaf=True
+step  320/1200 | loss=-0.0264 | R=0.193 | loc_em=15.0% | fpr=0.0% | lam=0.507 | kl=0.0089 | scaf=False
+step  330/1200 | loss=-0.0190 | R=0.254 | loc_em=12.5% | fpr=25.0% | lam=0.557 | kl=0.0169 | scaf=False
+step  340/1200 | loss=-0.0127 | R=0.111 | loc_em=5.0% | fpr=0.0% | lam=0.545 | kl=0.0108 | scaf=False
+step  350/1200 | loss=-0.0186 | R=0.177 | loc_em=12.5% | fpr=25.0% | lam=0.595 | kl=0.0088 | scaf=False
+step  360/1200 | loss=+0.0000 | R=0.105 | loc_em=5.0% | fpr=12.5% | lam=0.614 | kl=0.0039 | scaf=True
+step  370/1200 | loss=+0.0278 | R=0.209 | loc_em=12.5% | fpr=25.0% | lam=0.664 | kl=0.0255 | scaf=False
+step  380/1200 | loss=-0.0439 | R=0.144 | loc_em=7.5% | fpr=31.2% | lam=0.729 | kl=0.0073 | scaf=False
+step  390/1200 | loss=-0.0088 | R=0.216 | loc_em=17.5% | fpr=12.5% | lam=0.748 | kl=0.0089 | scaf=False
+step  400/1200 | loss=-0.0264 | R=0.184 | loc_em=12.5% | fpr=0.0% | lam=0.735 | kl=0.0140 | scaf=False
+step  410/1200 | loss=-0.0354 | R=0.188 | loc_em=12.5% | fpr=12.5% | lam=0.754 | kl=0.0137 | scaf=True
+step  420/1200 | loss=-0.0020 | R=0.179 | loc_em=17.5% | fpr=6.2% | lam=0.757 | kl=0.0128 | scaf=False
+step  430/1200 | loss=-0.0176 | R=0.236 | loc_em=20.0% | fpr=12.5% | lam=0.776 | kl=0.0146 | scaf=False
+step  440/1200 | loss=+0.0039 | R=0.146 | loc_em=12.5% | fpr=0.0% | lam=0.764 | kl=0.0076 | scaf=False
+step  450/1200 | loss=-0.0146 | R=0.231 | loc_em=17.5% | fpr=0.0% | lam=0.751 | kl=0.0214 | scaf=False
+step  460/1200 | loss=-0.0127 | R=0.136 | loc_em=12.5% | fpr=4.2% | lam=0.749 | kl=0.0084 | scaf=False
+step  470/1200 | loss=-0.0225 | R=0.107 | loc_em=5.0% | fpr=0.0% | lam=0.736 | kl=0.0170 | scaf=False
+step  480/1200 | loss=-0.0186 | R=0.148 | loc_em=12.5% | fpr=16.7% | lam=0.766 | kl=0.0105 | scaf=False
+step  490/1200 | loss=+0.0000 | R=0.109 | loc_em=7.5% | fpr=12.5% | lam=0.784 | kl=0.0135 | scaf=False
+step  500/1200 | loss=-0.0703 | R=0.261 | loc_em=15.0% | fpr=12.5% | lam=0.803 | kl=0.0217 | scaf=False
+step  510/1200 | loss=-0.0635 | R=0.181 | loc_em=10.0% | fpr=0.0% | lam=0.791 | kl=0.0145 | scaf=True
+step  520/1200 | loss=+0.0000 | R=0.125 | loc_em=7.5% | fpr=0.0% | lam=0.778 | kl=0.0104 | scaf=True
+step  530/1200 | loss=-0.0178 | R=0.261 | loc_em=22.5% | fpr=12.5% | lam=0.797 | kl=0.0089 | scaf=False
+step  540/1200 | loss=+0.0000 | R=0.160 | loc_em=7.5% | fpr=25.0% | lam=0.847 | kl=0.0057 | scaf=True
+step  550/1200 | loss=-0.0264 | R=0.253 | loc_em=17.5% | fpr=6.2% | lam=0.850 | kl=0.0161 | scaf=False
+step  560/1200 | loss=+0.0000 | R=0.147 | loc_em=12.5% | fpr=6.2% | lam=0.853 | kl=0.0085 | scaf=False
+step  570/1200 | loss=+0.0000 | R=0.034 | loc_em=0.0% | fpr=8.3% | lam=0.861 | kl=0.0053 | scaf=False
+step  580/1200 | loss=-0.0156 | R=0.133 | loc_em=2.5% | fpr=15.0% | lam=0.886 | kl=0.0099 | scaf=True
+step  590/1200 | loss=-0.0068 | R=0.048 | loc_em=0.0% | fpr=15.0% | lam=0.911 | kl=0.0132 | scaf=True
+step  600/1200 | loss=-0.0015 | R=0.091 | loc_em=0.0% | fpr=12.5% | lam=0.930 | kl=0.0144 | scaf=False
+/opt/conda/lib/python3.13/site-packages/peft/utils/other.py:1419: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b2c883d-775edf4d7864f54d489434c1;3a57561e-d5c7-4b46-864a-dc7c52653e2b)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.2-3B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.2-3B-Instruct.
+  warnings.warn(
+Saved checkpoint -> outputs_v2_1200_a10g/step_600
+step  610/1200 | loss=-0.0371 | R=0.264 | loc_em=20.0% | fpr=8.3% | lam=0.939 | kl=0.0318 | scaf=True
+step  620/1200 | loss=-0.0293 | R=0.128 | loc_em=7.5% | fpr=12.5% | lam=0.957 | kl=0.0096 | scaf=False
+step  630/1200 | loss=+0.0000 | R=0.059 | loc_em=0.0% | fpr=12.5% | lam=0.976 | kl=0.0062 | scaf=True
+step  640/1200 | loss=-0.0322 | R=0.087 | loc_em=0.0% | fpr=12.5% | lam=0.995 | kl=0.0135 | scaf=False
+step  650/1200 | loss=-0.0400 | R=0.204 | loc_em=10.0% | fpr=0.0% | lam=0.982 | kl=0.0359 | scaf=True
+step  660/1200 | loss=-0.0278 | R=0.155 | loc_em=12.5% | fpr=12.5% | lam=1.001 | kl=0.0256 | scaf=False
+step  670/1200 | loss=+0.0000 | R=0.208 | loc_em=20.0% | fpr=5.0% | lam=1.001 | kl=0.0349 | scaf=False
+step  680/1200 | loss=+0.0000 | R=0.154 | loc_em=5.0% | fpr=0.0% | lam=0.989 | kl=0.0119 | scaf=False
+step  690/1200 | loss=+0.0000 | R=0.131 | loc_em=5.0% | fpr=8.3% | lam=0.997 | kl=0.0099 | scaf=False
+step  700/1200 | loss=-0.0371 | R=0.193 | loc_em=12.5% | fpr=0.0% | lam=0.984 | kl=0.0282 | scaf=False
+step  710/1200 | loss=-0.0264 | R=0.136 | loc_em=10.0% | fpr=0.0% | lam=0.972 | kl=0.0096 | scaf=False
+step  720/1200 | loss=+0.0000 | R=0.122 | loc_em=7.5% | fpr=5.0% | lam=0.972 | kl=0.0073 | scaf=False
+step  730/1200 | loss=-0.0273 | R=0.184 | loc_em=15.0% | fpr=12.5% | lam=0.991 | kl=0.0181 | scaf=False
+step  740/1200 | loss=+0.0004 | R=0.223 | loc_em=12.5% | fpr=25.0% | lam=1.041 | kl=0.0158 | scaf=False
+step  750/1200 | loss=+0.0000 | R=0.182 | loc_em=10.0% | fpr=0.0% | lam=1.028 | kl=0.0192 | scaf=False
+step  760/1200 | loss=-0.0049 | R=0.061 | loc_em=0.0% | fpr=0.0% | lam=1.016 | kl=0.0038 | scaf=False
+step  770/1200 | loss=-0.0254 | R=0.140 | loc_em=10.0% | fpr=12.5% | lam=1.034 | kl=0.0284 | scaf=False
+step  780/1200 | loss=-0.0400 | R=0.154 | loc_em=2.5% | fpr=50.0% | lam=1.147 | kl=0.0112 | scaf=True
+step  790/1200 | loss=-0.0254 | R=0.326 | loc_em=27.5% | fpr=12.5% | lam=1.166 | kl=0.0131 | scaf=False
+step  800/1200 | loss=+0.0073 | R=0.240 | loc_em=20.0% | fpr=0.0% | lam=1.153 | kl=0.0208 | scaf=False
+step  810/1200 | loss=-0.0146 | R=0.070 | loc_em=0.0% | fpr=8.3% | lam=1.161 | kl=0.0125 | scaf=False
+step  820/1200 | loss=-0.0342 | R=0.233 | loc_em=20.0% | fpr=8.3% | lam=1.161 | kl=0.0201 | scaf=False
+step  830/1200 | loss=+0.0000 | R=0.181 | loc_em=7.5% | fpr=0.0% | lam=1.149 | kl=0.0134 | scaf=False
+step  840/1200 | loss=-0.0459 | R=0.072 | loc_em=2.5% | fpr=5.0% | lam=1.149 | kl=0.0309 | scaf=False
+step  850/1200 | loss=-0.0605 | R=0.212 | loc_em=15.0% | fpr=16.7% | lam=1.178 | kl=0.0105 | scaf=True
+step  860/1200 | loss=+0.0000 | R=0.135 | loc_em=5.0% | fpr=0.0% | lam=1.166 | kl=0.0094 | scaf=True
+step  870/1200 | loss=-0.0156 | R=0.285 | loc_em=20.0% | fpr=0.0% | lam=1.153 | kl=0.0293 | scaf=False
+step  880/1200 | loss=-0.0615 | R=0.146 | loc_em=10.0% | fpr=0.0% | lam=1.141 | kl=0.0306 | scaf=True
+step  890/1200 | loss=-0.0176 | R=0.180 | loc_em=15.0% | fpr=8.3% | lam=1.149 | kl=0.0213 | scaf=False
+step  900/1200 | loss=+0.0713 | R=0.229 | loc_em=12.5% | fpr=0.0% | lam=1.136 | kl=0.0399 | scaf=True
+/opt/conda/lib/python3.13/site-packages/peft/utils/other.py:1419: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b2c914c-721da94c5ac92e421804d443;7313fa27-1156-498a-8427-b82636e6ca9d)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.2-3B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.2-3B-Instruct.
+  warnings.warn(
+Saved checkpoint -> outputs_v2_1200_a10g/step_900
+step  910/1200 | loss=-0.0498 | R=0.148 | loc_em=10.0% | fpr=12.5% | lam=1.155 | kl=0.0237 | scaf=True
+step  920/1200 | loss=-0.0811 | R=0.261 | loc_em=17.5% | fpr=25.0% | lam=1.205 | kl=0.0393 | scaf=True
+step  930/1200 | loss=+0.0000 | R=0.250 | loc_em=20.0% | fpr=0.0% | lam=1.193 | kl=0.0412 | scaf=True
+step  940/1200 | loss=+0.0000 | R=0.146 | loc_em=0.0% | fpr=0.0% | lam=1.180 | kl=0.0182 | scaf=False
+step  950/1200 | loss=-0.0312 | R=0.255 | loc_em=17.5% | fpr=8.3% | lam=1.189 | kl=0.0280 | scaf=False
+step  960/1200 | loss=-0.0029 | R=0.195 | loc_em=10.0% | fpr=8.3% | lam=1.197 | kl=0.0170 | scaf=True
+step  970/1200 | loss=-0.0156 | R=0.126 | loc_em=7.5% | fpr=0.0% | lam=1.184 | kl=0.0054 | scaf=False
+step  980/1200 | loss=-0.0146 | R=0.232 | loc_em=12.5% | fpr=25.0% | lam=1.234 | kl=0.0140 | scaf=False
+step  990/1200 | loss=+0.0022 | R=0.105 | loc_em=7.5% | fpr=10.0% | lam=1.247 | kl=0.0154 | scaf=False
+step 1000/1200 | loss=+0.0161 | R=0.102 | loc_em=2.5% | fpr=6.2% | lam=1.250 | kl=0.0112 | scaf=False
+step 1010/1200 | loss=-0.0293 | R=0.179 | loc_em=7.5% | fpr=12.5% | lam=1.269 | kl=0.0222 | scaf=False
+step 1020/1200 | loss=+0.0000 | R=0.208 | loc_em=17.5% | fpr=10.0% | lam=1.281 | kl=0.0328 | scaf=False
+step 1030/1200 | loss=-0.0039 | R=0.194 | loc_em=15.0% | fpr=12.5% | lam=1.300 | kl=0.0129 | scaf=False
+step 1040/1200 | loss=-0.0244 | R=0.194 | loc_em=17.5% | fpr=12.5% | lam=1.319 | kl=0.0265 | scaf=False
+step 1050/1200 | loss=-0.0576 | R=0.185 | loc_em=7.5% | fpr=12.5% | lam=1.338 | kl=0.0447 | scaf=True
+step 1060/1200 | loss=+0.0020 | R=0.082 | loc_em=5.0% | fpr=5.0% | lam=1.338 | kl=0.0210 | scaf=True
+step 1070/1200 | loss=+0.0000 | R=0.116 | loc_em=2.5% | fpr=0.0% | lam=1.325 | kl=0.0179 | scaf=True
+step 1080/1200 | loss=-0.0273 | R=0.200 | loc_em=12.5% | fpr=0.0% | lam=1.313 | kl=0.0263 | scaf=False
+step 1090/1200 | loss=-0.0322 | R=0.196 | loc_em=10.0% | fpr=12.5% | lam=1.331 | kl=0.0207 | scaf=True
+step 1100/1200 | loss=-0.0508 | R=0.206 | loc_em=10.0% | fpr=0.0% | lam=1.319 | kl=0.0152 | scaf=False
+step 1110/1200 | loss=-0.0732 | R=0.233 | loc_em=20.0% | fpr=0.0% | lam=1.306 | kl=0.0221 | scaf=False
+step 1120/1200 | loss=-0.0273 | R=0.179 | loc_em=12.5% | fpr=6.2% | lam=1.309 | kl=0.0234 | scaf=False
+step 1130/1200 | loss=-0.0371 | R=0.224 | loc_em=12.5% | fpr=0.0% | lam=1.297 | kl=0.0105 | scaf=False
+step 1140/1200 | loss=-0.0068 | R=0.189 | loc_em=12.5% | fpr=0.0% | lam=1.284 | kl=0.0336 | scaf=False
+step 1150/1200 | loss=-0.0029 | R=0.216 | loc_em=10.0% | fpr=12.5% | lam=1.303 | kl=0.0167 | scaf=False
+step 1160/1200 | loss=-0.0176 | R=0.286 | loc_em=20.0% | fpr=0.0% | lam=1.291 | kl=0.0132 | scaf=True
+step 1170/1200 | loss=-0.0500 | R=0.219 | loc_em=12.5% | fpr=0.0% | lam=1.278 | kl=0.0173 | scaf=False
+step 1180/1200 | loss=-0.0078 | R=0.133 | loc_em=10.0% | fpr=0.0% | lam=1.266 | kl=0.0174 | scaf=False
+step 1190/1200 | loss=+0.0020 | R=0.215 | loc_em=17.5% | fpr=12.5% | lam=1.284 | kl=0.0430 | scaf=False
+step 1200/1200 | loss=-0.0410 | R=0.233 | loc_em=17.5% | fpr=0.0% | lam=1.272 | kl=0.0212 | scaf=True
+/opt/conda/lib/python3.13/site-packages/peft/utils/other.py:1419: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b2c9a81-5427948a15b66daf00400a63;90430e31-869a-4ebd-894a-e6e0a2492fe5)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.2-3B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.2-3B-Instruct.
+  warnings.warn(
+Saved checkpoint -> outputs_v2_1200_a10g/step_1200
+/opt/conda/lib/python3.13/site-packages/peft/utils/other.py:1419: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b2c9a81-6f9a46520123ebb27a2a53da;8b3c5475-348c-4855-8a39-dee248e043f7)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.2-3B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.2-3B-Instruct.
+  warnings.warn(
+Training complete. Saved final LoRA adapter -> outputs_v2_1200_a10g/final

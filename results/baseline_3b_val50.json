@@ -1,0 +1,917 @@
+{
+  "summary": {
+    "data_path": "data/synth_val_300.jsonl",
+    "backend": "mlx",
+    "model": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+    "n_samples": 50,
+    "parse_rate": 0.16,
+    "detection_f1": 0.2174,
+    "precision": 0.7143,
+    "recall": 0.1282,
+    "loc_em_defect": 0.0256,
+    "clean_fpr": 0.1818,
+    "avg_latency_ms": 6935.16
+  },
+  "records": [
+    {
+      "sample_id": "defect_00141",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fragile"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 4817.69,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, but economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\nVERDICT: DEFECT\nFAULT_TYPE: ConstraintDrop\nLOCATION: $.fragile"
+    },
+    {
+      "sample_id": "defect_00193",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.amount"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3792.66,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Valid\n2. Check if the amount is a positive number: Defect (amount is negative)\n3. Check if the currency is one of the allowed values: Valid\n4. Check if the quantity is within the allowed range: Valid\n5. Check if the discount_pct is within the allowed range: Valid\n6. Check if the tax_exempt is a boolean: Valid\n7. Check if USD orders are not tax_exempt=true: Defect (USD order is tax_exempt=true)\n</think>\n\nVerdict: DEFECT\nFault_type: BoundaryTrap\nLocation: $.amount"
+    },
+    {
+      "sample_id": "defect_00124",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 4374.3,
+      "raw_output": "<think>\n1. Check if the payload contains a tenant_id (str): Valid\n2. Check if the tier is valid (free|pro|enterprise): Valid\n3. Check if the max_rps is within the allowed range (1..10000): Invalid (0 is out of range)\n4. Check if the burst_limit is within the allowed range (>= max_rps): Valid\n5. Check if the timeout_ms is within the allowed range (100..30000): Valid\n6. Check if the enabled is a boolean: Valid\n7. Check if the free tier max_rps <= 100: Invalid (0 is not <= 100)\n</think>\n\nVerdict: DEFECT\nFault_type: BoundaryTrap\nLocation: $.max_rps"
+    },
+    {
+      "sample_id": "defect_00278",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.order_id"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 5335.64,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"order_id\". It does not, so this is not a constraint drop.\n2. Check if the \"amount\" field is a valid number. It is, but it's negative, so this is a boundary trap.\n3. Check if the \"currency\" field is one of the allowed values. It is, so this is not a schema drift.\n4. Check if the \"quantity\" field is within the allowed range. It is, so this is not a boundary trap.\n5. Check if the \"discount_pct\" field is within the allowed range. It is, so this is not a boundary trap.\n6. Check if the \"tax_exempt\" field is a boolean. It is, so this is not a schema drift.\n7. Check if the USD currency is not tax_exempt=true. It is not, so this is not a boundary trap.\n</think>\n\nVerdict: DEFECT\nFault_type: BoundaryTrap\nLocation: $.amount"
+    },
+    {
+      "sample_id": "defect_00118",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6453.05,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"free\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 33, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 0, which is not greater than or equal to 33.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 10000, which is within the range.\n11. Check if the \"enabled\" field is a boolean. It is true, which is a valid boolean value"
+    },
+    {
+      "sample_id": "defect_00191",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.burst_limit"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6414.1,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does not.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"pro\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 1294, which is within the allowed range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 1294, which is greater than or equal to 1294.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 2500, which is within the allowed range.\n11. Check if the \"enabled\" field is a boolean. It is true, which"
+    },
+    {
+      "sample_id": "defect_00262",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6430.97,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"free\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 1037, which is greater than 10000.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 136, which is less than 1037.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 1000, which is within the range.\n11. Check if the \"enabled\" field is a boolean value. It is false, which is a valid boolean"
+    },
+    {
+      "sample_id": "defect_00238",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3053.35,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, but economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\nVERDICT: DEFECT\nFAULT_TYPE: ConstraintDrop\nLOCATION: $.fragile"
+    },
+    {
+      "sample_id": "clean_00022",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6405.88,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"pro\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 267, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 375, which is greater than 267.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 2500, which is within the range.\n11. Check if the \"enabled\" field is a boolean value. It is false, which is a valid boolean value.\n12."
+    },
+    {
+      "sample_id": "defect_00215",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.discount_pct"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 4129.03,
+      "raw_output": "<think>\n1. Check if the payload contains the required \"order_id\" field: VALID\n2. Check if the \"amount\" field is within the valid range (>0 num): VALID\n3. Check if the \"currency\" field is one of the allowed values (MYR|USD|SGD): VALID\n4. Check if the \"quantity\" field is within the valid range (1..100): VALID\n5. Check if the \"discount_pct\" field is within the valid range (0..50): VALID\n6. Check if the \"tax_exempt\" field is a boolean value: VALID\n7. Check if the USD currency is not set to tax_exempt=true: VALID\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "defect_00299",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.insured"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3292.62,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, but economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: not present, but it's a required field in the schema\n</think>\n\nVerdict: DEFECT\nfault_type: ConstraintDrop\nlocation: $.insured"
+    },
+    {
+      "sample_id": "clean_00042",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6405.66,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"pro\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 1680, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 2102, which is greater than 1680.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 500, which is within the range.\n11. Check if the \"enabled\" field is a boolean. It is true, which is a valid boolean value.\n12"
+    },
+    {
+      "sample_id": "clean_00073",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6005.28,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tx_id\". It does.\n2. Check if the payload contains the required field \"amount\". It does.\n3. Check if the payload contains the required field \"fee_bps\". It does.\n4. Check if the payload contains the required field \"currency\". It does.\n5. Check if the payload contains the required field \"kyc_verified\". It does.\n6. Check if the payload contains the required field \"retries\". It does.\n7. Check if the \"amount\" field is within the allowed range (1..50000). It is.\n8. Check if the \"fee_bps\" field is within the allowed range (0..500). It is.\n9. Check if the \"currency\" field is one of the allowed values (MYR|USD|EUR). It is.\n10. Check if the \"kyc_verified\" field is set to true when \"amount\" is greater than 1000. It is.\n11. Check if the \"retries\" field is within the allowed range (0..5). It is.\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "defect_00165",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.max_rps"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6416.05,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. The tier can be \"free\", \"pro\", or \"enterprise\". It is \"free\", so it's valid.\n8. Check if the \"max_rps\" field is valid. It should be an integer between 1 and 10000. It's \"62\", which is not an integer, so it's invalid. This is a SchemaDrift.\n9. Check if the \"burst_limit\" field is valid. It should be greater than or equal to the \"max_rps\". Since \"max_rps\" is invalid, this rule is not applicable.\n10. Check if the \"timeout_ms\" field is valid. It should be an integer between 100 and 300"
+    },
+    {
+      "sample_id": "clean_00000",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 4743.6,
+      "raw_output": "<think>\n1. Check if the payload contains the required \"order_id\" field: VALID\n2. Check if the \"amount\" field is within the valid range (>0): VALID\n3. Check if the \"currency\" field is one of the allowed values (MYR|USD|SGD): VALID\n4. Check if the \"quantity\" field is within the valid range (1..100): VALID\n5. Check if the \"discount_pct\" field is within the valid range (0..50): VALID\n6. Check if the \"tax_exempt\" field is a boolean value: VALID\n7. Check if the USD currency has a valid \"tax_exempt\" value: DEFECT (USD orders cannot be tax_exempt=true)\n</think>\n\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"tax_exempt\"}"
+    },
+    {
+      "sample_id": "clean_00026",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6415.19,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"enterprise\", which is allowed.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 959, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 1407, which is greater than 959.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 10000, which is within the range.\n11. Check if the \"enabled\" field is a boolean. It is false, which is allowed.\n12. Check if the \"tier"
+    },
+    {
+      "sample_id": "defect_00229",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6434.65,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"pro\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 1687, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 1749, which is greater than 1687.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is -500, which is outside the range.\n11. Check if the \"enabled\" field is a boolean. It is true, which is a valid boolean value.\n12"
+    },
+    {
+      "sample_id": "defect_00272",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.enabled"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6453.41,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the \"tier\" field is valid. The tier is \"free\", which is valid.\n7. Check if the \"max_rps\" field is within the allowed range (1..10000). It is not, as it is 21.\n8. Check if the \"burst_limit\" field is within the allowed range (>= max_rps). It is not, as max_rps is 21 and burst_limit is 205.\n9. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is not, as it is 500.\n10. Check if the \"max_rps\" field is less than or equal to 100. It is not, as it is 21.\n</think>\n\nVerdict: DEFECT\nFault_type: BoundaryTrap"
+    },
+    {
+      "sample_id": "defect_00219",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 4451.58,
+      "raw_output": "<think>\n1. Check if the tx_id is a string: Verified\n2. Check if the amount is within the range 1..50000: Verified\n3. Check if the amount is greater than 1000: Verified\n4. Check if the amount requires kyc_verified=true: Verified\n5. Check if the fee_bps is within the range 0..500: Verified\n6. Check if the fee_bps is an integer: Verified\n7. Check if the currency is one of the allowed values: Verified\n8. Check if the kyc_verified is a boolean: Verified\n9. Check if the retries is within the range 0..5: Verified\n10. Check if the retries is an integer: Verified\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "defect_00182",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.shipment_id"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3604.49,
+      "raw_output": "<think>\n1. Check shipment_id: present and valid\n2. Check weight_kg: valid range (0.1..500)\n3. Check pieces: valid range (1..50)\n4. Check priority: valid value (standard, economy, or express)\n5. Check fragile: valid boolean value\n6. Check insured: valid boolean value\n7. Check cross-field rule: fragile=true cannot use economy priority\n8. Check for missing required fields: none\n9. Check for violated cross-field rules: none\n</think>\n\nVERDICT: VALID\nFAULT_TYPE: NONE\nLOCATION: null"
+    },
+    {
+      "sample_id": "defect_00202",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6486.78,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"free\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 44, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is -132, which is less than 44, so this rule is violated.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 500, which is within the range.\n11. Check if the \"enabled\" field is a boolean. It is true, which is a valid boolean"
+    },
+    {
+      "sample_id": "defect_00100",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3114.86,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\nVERDICT: VALID\nFAULT_TYPE: NONE\nLOCATION: null"
+    },
+    {
+      "sample_id": "clean_00047",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3130.45,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\nVERDICT: VALID\nFAULT_TYPE: NONE\nLOCATION: null"
+    },
+    {
+      "sample_id": "clean_00020",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 4452.52,
+      "raw_output": "<think>\n1. Check if the payload contains the required \"order_id\" field: VALID\n2. Check if the \"amount\" field is within the valid range (>0): VALID\n3. Check if the \"currency\" field is one of the allowed values (MYR|USD|SGD): VALID\n4. Check if the \"quantity\" field is within the valid range (1..100): VALID\n5. Check if the \"discount_pct\" field is within the valid range (0..50): VALID\n6. Check if the \"tax_exempt\" field is a boolean value: VALID\n7. Check if the USD currency is not set to tax_exempt=true: VALID\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "clean_00034",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6810.82,
+      "raw_output": "<think>\n1. Check if the tenant_id is a string: Verified, it's a string.\n2. Check if the tier is valid: Verified, it's \"enterprise\".\n3. Check if the max_rps is an integer: Verified, it's an integer.\n4. Check if the max_rps is within the 1..10000 range: Verified, it's 1524.\n5. Check if the burst_limit is an integer: Verified, it's an integer.\n6. Check if the burst_limit is greater than or equal to the max_rps: Verified, it's 1885.\n7. Check if the timeout_ms is an integer: Verified, it's an integer.\n8. Check if the timeout_ms is within the 100..30000 range: Verified, it's 2500.\n9. Check if the enabled is a boolean: Verified, it's a boolean.\n10. Check if the free tier max_rps <= 100: Verified, it's 100.\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "defect_00107",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.weight_kg"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 3449.59,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float value (6.0)\n3. Check pieces: valid integer value (6)\n4. Check priority: valid string, but economy priority is not allowed when fragile=true\n5. Check fragile: valid boolean value (false)\n6. Check insured: valid boolean value (true)\n</think>\n\nVerdict: DEFECT\nFault_type: ConstraintDrop\nLocation: $.priority"
+    },
+    {
+      "sample_id": "defect_00234",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.weight_kg"
+      },
+      "reward": 1.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": true
+      },
+      "latency_ms": 5383.27,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: stringified number, should be a float, not a string\n3. Check pieces: valid integer, but out of range (9 > 50)\n4. Check priority: valid string, but economy priority is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "sample_id": "defect_00294",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6504.52,
+      "raw_output": "<think>\n1. Check if the payload contains a tx_id: Yes, it does.\n2. Check if the amount is within the allowed range (1..50000): Yes, it is.\n3. Check if the fee_bps is within the allowed range (0..500): Yes, it is.\n4. Check if the currency is valid: Yes, it is.\n5. Check if the kyc_verified field is a boolean: Yes, it is.\n6. Check if the kyc_verified field is set to true when amount > 1000: Yes, it is.\n7. Check if the retries field is within the allowed range (0..5): Yes, it is.\n</think>\n\nVERDICT: VALID"
+    },
+    {
+      "sample_id": "defect_00237",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.timeout_ms"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 11557.96,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"pro\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 531, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 679, which is greater than 531.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is \"5000\", which is within the range.\n11. Check if the \"enabled\" field is a boolean. It is false, which is a valid boolean value.\n12. Check"
+    },
+    {
+      "sample_id": "defect_00151",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6370.89,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: invalid integer value (-7), should be between 1 and 50\n4. Check priority: valid string (express)\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n7. Check cross-field rule: fragile=true cannot use economy priority, but the priority is express which is valid\n</think>\n\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00218",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.tax_exempt"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 8351.73,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Yes, it is.\n2. Check if the amount is a number and greater than 0: Yes, it is.\n3. Check if the currency is one of the allowed values: Yes, it is.\n4. Check if the quantity is an integer between 1 and 100: Yes, it is.\n5. Check if the discount_pct is a number between 0 and 50: Yes, it is.\n6. Check if the tax_exempt is a boolean: Yes, it is.\n7. Check if USD orders have tax_exempt set to false: Since the currency is USD, this rule is violated.\n</think>\n\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"tax_exempt\"}"
+    },
+    {
+      "sample_id": "defect_00167",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.amount"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 8339.3,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Yes, it is.\n2. Check if the amount is a number and greater than 0: Yes, it is.\n3. Check if the currency is one of the allowed values: Yes, it is.\n4. Check if the quantity is an integer between 1 and 100: Yes, it is.\n5. Check if the discount_pct is a number between 0 and 50: Yes, it is.\n6. Check if the tax_exempt is a boolean: Yes, it is.\n7. Check the rule for USD orders: The currency is SGD, not USD, so this rule is not violated.\n8. Check the rule for USD orders with tax_exempt=true: This rule is not violated because the currency is SGD, not USD, and tax_exempt is false.\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "clean_00060",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 8504.37,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Yes, it is.\n2. Check if the amount is a positive number: Yes, it is.\n3. Check if the currency is one of the allowed values: Yes, it is.\n4. Check if the quantity is an integer between 1 and 100: Yes, it is.\n5. Check if the discount_pct is a number between 0 and 50: Yes, it is.\n6. Check if the tax_exempt is a boolean: Yes, it is.\n7. Check the rule for USD orders: USD is not in the currency list, but the rule is not violated since tax_exempt=true is not applicable.\n8. Check for any missing required fields: No, all fields are present.\n9. Check for any cross-field rules: No, there are no cross-field rules.\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "defect_00292",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 8030.2,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string (economy, standard, or express)\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n7. Check cross-field rule: if fragile=true, priority cannot be economy\n8. Check for missing required fields: none\n9. Check for violated cross-field rules: none\n</think>\n\n<think>...</think>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "sample_id": "defect_00144",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fragile"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 6508.76,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, but economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\nVERDICT: DEFECT\nFAULT_TYPE: ConstraintDrop\nLOCATION: $.fragile"
+    },
+    {
+      "sample_id": "defect_00130",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 12425.6,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"free\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 72, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is -250, which is less than 72, so this rule is violated.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 1000, which is within the range.\n11. Check if the \"enabled\" field is a boolean. It is false, which is a valid"
+    },
+    {
+      "sample_id": "defect_00123",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 7188.35,
+      "raw_output": "<think>\n1. Check if the tx_id is a string: Verified\n2. Check if the amount is within the range 1..50000: Verified\n3. Check if the amount is greater than 1000: Verified (amount > 1000 requires kyc_verified=true)\n4. Check if the fee_bps is within the range 0..500: Verified\n5. Check if the currency is one of the allowed values: Verified\n6. Check if the kyc_verified is a boolean: Verified\n7. Check if the retries is within the range 0..5: Verified\n</think>\n\nVERDICT: DEFECT\nFAULT_TYPE: SchemaDrift\nLOCATION: $.amount"
+    },
+    {
+      "sample_id": "defect_00251",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.tier"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 12476.02,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is.\n11. Check if the \"enabled\" field is a boolean. It is.\n12. Check if the \"max_rps\" field is less than or equal to 100 for the \"tier\" \"free\". It is.\n</think>\n\nVerdict: VALID"
+    },
+    {
+      "sample_id": "defect_00242",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.currency"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 7874.64,
+      "raw_output": "<think>\n1. Check if the payload contains the required \"order_id\" field: VALID\n2. Check if the \"amount\" field is within the valid range (>0 num): DEFECT (amount = 2027.9, which is greater than 0)\n3. Check if the \"currency\" field is one of the allowed values (MYR|USD|SGD): VALID\n4. Check if the \"quantity\" field is within the valid range (1..100): VALID\n5. Check if the \"discount_pct\" field is within the valid range (0..50): VALID\n6. Check if the \"tax_exempt\" field is set to false for USD orders: VALID\n</think>\n\nVERDICT: DEFECT\nFAULT_TYPE: BoundaryTrap\nLOCATION: $.amount"
+    },
+    {
+      "sample_id": "defect_00207",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.tax_exempt"
+      },
+      "reward": 0.15,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 9254.85,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Yes, it is.\n2. Check if the amount is a positive number: Yes, it is.\n3. Check if the currency is one of the allowed values: Yes, it is.\n4. Check if the quantity is an integer between 1 and 100: Yes, it is.\n5. Check if the discount_pct is a number between 0 and 50: Yes, it is.\n6. Check if the tax_exempt is a boolean: Yes, it is.\n7. Check the rule for USD orders: USD is not in the currency list, but the rule is not violated since tax_exempt=true is not allowed for USD orders.\n8. Check for any missing required fields: No, all fields are present.\n9. Check for any violated cross-field rules: No, all fields are valid according to the rules.\n</think>\n\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "sample_id": "defect_00114",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.burst_limit"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 12492.0,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the payload contains the required field \"enabled\". It does.\n7. Check if the \"tier\" field is valid. It is \"free\", which is a valid tier.\n8. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 29, which is within the range.\n9. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 49, which is greater than 29.\n10. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 1000, which is within the range.\n11. Check if the \"enabled\" field is a boolean value. It is false, which is a valid boolean value.\n12."
+    },
+    {
+      "sample_id": "clean_00017",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 12566.8,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tx_id\". It does.\n2. Check if the payload contains the required field \"amount\". It does.\n3. Check if the payload contains the required field \"fee_bps\". It does.\n4. Check if the payload contains the required field \"currency\". It does.\n5. Check if the payload contains the required field \"kyc_verified\". It does.\n6. Check if the payload contains the required field \"retries\". It does.\n7. Check if the \"amount\" field is within the allowed range (1..50000). It is.\n8. Check if the \"fee_bps\" field is within the allowed range (0..500). It is.\n9. Check if the \"currency\" field is one of the allowed values (MYR|USD|EUR). It is.\n10. Check if the \"kyc_verified\" field is set to true when the \"amount\" is greater than 1000. It is not.\n11. Check if the \"retries\" field is within the allowed range (0..5). It is.\n</think>\n\nVerdict: DEFECT\nfault_type: ConstraintDrop\nlocation: $.amount"
+    },
+    {
+      "sample_id": "clean_00043",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 11859.39,
+      "raw_output": "<think>\n1. Check for schema drift: \n   - shipment_id: string (valid)\n   - weight_kg: number (valid)\n   - pieces: integer (valid)\n   - priority: string (valid)\n   - fragile: boolean (valid)\n   - insured: boolean (valid)\n   No schema drift detected.\n\n2. Check for boundary trap:\n   - weight_kg: 28.9 is within the range 0.1..500 (valid)\n   - pieces: 2 is within the range 1..50 (valid)\n   - priority: \"express\" is a valid priority (valid)\n   - fragile: false is a valid value (valid)\n   - insured: false is a valid value (valid)\n   No boundary trap detected.\n\n3. Check for constraint drop:\n   - The rule \"fragile=true cannot use economy priority\" is violated because the payload has \"fragile=true\" and \"priority=express\". This is a constraint drop.\n   Location: $.priority\n\n</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.priority\"}"
+    },
+    {
+      "sample_id": "defect_00179",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.fragile"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 5204.88,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, but economy priority is not allowed when fragile=true\n5. Check insured: valid boolean\n</think>\n\nVerdict: DEFECT\nfault_type: ConstraintDrop\nlocation: $.priority"
+    },
+    {
+      "sample_id": "defect_00119",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.weight_kg"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 7649.34,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float value (1.0..500)\n3. Check pieces: valid integer value (1..50)\n4. Check priority: valid string (\"economy\", \"standard\", or \"express\")\n5. Check fragile: valid boolean value\n6. Check insured: valid boolean value\n7. Check cross-field rule: fragile=true cannot use economy priority\n   - Since fragile=true, priority cannot be \"economy\"\n   - Priority is \"express\", which is valid\n8. Check for missing required fields: none\n9. Check for violated cross-field rules: none\n</think>\n\nVERDICT: VALID"
+    },
+    {
+      "sample_id": "defect_00204",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.tax_exempt"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 9407.41,
+      "raw_output": "<think>\n1. Check if the payload contains the required \"order_id\" field: VALID\n2. Check if the \"amount\" field is within the valid range (>0): VALID\n3. Check if the \"currency\" field is one of the allowed values (MYR|USD|SGD): VALID\n4. Check if the \"quantity\" field is within the valid range (1..100): VALID\n5. Check if the \"discount_pct\" field is within the valid range (0..50): VALID\n6. Check if the \"tax_exempt\" field is a boolean value: VALID\n7. Check if the USD currency has a valid \"tax_exempt\" value: DEFECT (tax_exempt=true is not allowed for USD orders)\n</think>\n\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"tax_exempt\"}"
+    },
+    {
+      "sample_id": "defect_00131",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.insured"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 5729.68,
+      "raw_output": "<think>\n1. Check shipment_id: valid string\n2. Check weight_kg: valid float within the range 0.1..500\n3. Check pieces: valid integer within the range 1..50\n4. Check priority: valid string, but economy is not allowed when fragile=true\n5. Check fragile: valid boolean\n6. Check insured: valid boolean\n</think>\n\nVERDICT: VALID\nFAULT_TYPE: NONE\nLOCATION: null"
+    },
+    {
+      "sample_id": "defect_00095",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.enabled"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 12306.97,
+      "raw_output": "<think>\n1. Check if the payload contains the required field \"tenant_id\". It does.\n2. Check if the payload contains the required field \"tier\". It does.\n3. Check if the payload contains the required field \"max_rps\". It does.\n4. Check if the payload contains the required field \"burst_limit\". It does.\n5. Check if the payload contains the required field \"timeout_ms\". It does.\n6. Check if the \"tier\" field is valid. The tier can be \"free\", \"pro\", or \"enterprise\". It is \"enterprise\", which is valid.\n7. Check if the \"max_rps\" field is within the allowed range (1..10000). It is 1370, which is within the range.\n8. Check if the \"burst_limit\" field is greater than or equal to the \"max_rps\" field. It is 1762, which is greater than 1370.\n9. Check if the \"timeout_ms\" field is within the allowed range (100..30000). It is 5000, which is within the range.\n10. Check if the \"enabled\" field is a boolean. It is not, it's an integer.\n11. Check if the \""
+    },
+    {
+      "sample_id": "defect_00097",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.discount_pct"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 8690.47,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Yes, it is.\n2. Check if the amount is a positive number: Yes, it is.\n3. Check if the currency is one of the allowed values: Yes, it is.\n4. Check if the quantity is an integer between 1 and 100: Yes, it is.\n5. Check if the discount_pct is a number between 0 and 50: No, it is -15, which is less than 0.\n6. Check if the tax_exempt is a boolean: Yes, it is.\n7. Check if USD orders cannot be tax_exempt=true: Yes, this rule is violated.\n</think>\n\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"tax_exempt\"}"
+    },
+    {
+      "sample_id": "defect_00108",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "reward": 0.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": false,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 9206.34,
+      "raw_output": "<think>\n1. Check if the order_id is a string: Yes, it is.\n2. Check if the amount is a number: Yes, it is, but it's a stringified number.\n3. Check if the amount is greater than 0: No, it's not.\n4. Check if the currency is one of the allowed values: Yes, it is.\n5. Check if the quantity is an integer between 1 and 100: Yes, it is.\n6. Check if the discount_pct is an integer between 0 and 50: Yes, it is.\n7. Check if the tax_exempt is a boolean: Yes, it is.\n8. Check if USD orders are not tax_exempt=true: Yes, it is, because the currency is SGD.\n</think>\n\nVERDICT: DEFECT\nFAULT_TYPE: SchemaDrift\nLOCATION: $.amount"
+    }
+  ]
+}

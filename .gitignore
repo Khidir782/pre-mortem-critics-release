@@ -1,0 +1,25 @@
+# Python & virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# macOS
+.DS_Store
+._*
+
+# LaTeX build artifacts (keeps main.tex, refs.bib, main.pdf, and figure PDFs)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/

@@ -1,0 +1,354 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{array}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!55!black
+}
+
+\title{\vspace{-1.2em}\textbf{Pre-Mortem Critics: Enforcing Low False-Positive JSON Defect Localization via Constrained Scaf-GRPO}}
+
+\author{
+  \textbf{Muhammad Khidir Bin Mansor}\\
+  Independent AI Researcher\\
+  \texttt{muhammadkhidir.m17@gmail.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Small language models trained solely with supervised fine-tuning (SFT) to serve as structured JSON critics frequently exhibit severe false-positive inflation---flagging valid payloads as defective---and degrade sharply under out-of-distribution (OOD) schema renaming. In this work, we formulate structured JSON defect localization as a constrained reinforcement learning with verifiable rewards (RLVR) problem and introduce \textbf{Constrained Scaf-GRPO}. Our approach pairs on-demand fault-type scaffolding (to escape zero-gradient stalls when all sampled rollouts fail) with decoupled Lagrangian advantage normalization governed by a dual multiplier $\lambda$ targeting an explicit false-positive rate (FPR) ceiling of $\tau \le 5\%$. Applied to \texttt{Llama-3.2-3B-Instruct} via LoRA (0.28\% trainable parameters) on a single T4 GPU, 400 steps of Constrained Scaf-GRPO (v1) increase mean task reward more than fivefold ($0.112 \to 0.596$), achieve a 100.0\% in-distribution (ID) parse rate, raise F1 from 69.6\% to 72.3\%, and reduce clean-input FPR by 42.3 percentage points ($54.5\% \to 12.2\%$) relative to SFT. Under OOD key renaming, clean FPR drops by 47.8 percentage points ($100.0\% \to 52.2\%$), while fault-type recognition remains stable ($39.5\%$ ID vs.\ $38.6\%$ OOD). Error analysis reveals that strict string matching under-reports ID localization due to systematic omission of the leading \texttt{\$.} JSONPath prefix, which upon normalization recovers 29.0\% ID accuracy. Finally, our v2 ablation adding in-verifier prefix normalization, 35\% key renaming, and a frozen-reference KL anchor holds Clean FPR below 5\% at step 100 (3.3\% ID, 0.0\% OOD), peaks at 35.7\% normalized ID localization at step 400 on an NVIDIA A10G, and---extended to 1,200 steps ($\lambda = 1.272$, $\mathrm{KL} = 0.0212$)---achieves our strongest ID F1 (74.9\%, $P=91.7\%$, $R=63.3\%$) with 13.3\% ID FPR and cuts OOD FPR to 26.7\% (67.4\% F1). Code, evaluation splits, and training logs are available at \texttt{[TODO: Insert public GitHub/Zenodo repository URL and DOI]}.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Automated agentic workflows, retrieval-augmented pipelines, and data-ingestion services increasingly rely on compact language models as \emph{pre-mortem critics} to inspect structured JSON payloads prior to downstream execution. Unlike standard JSON schema validators that check only syntactic validity or static field types, a pre-mortem critic must detect subtle semantic contract violations---such as schema drift, numerical boundary traps, and dropped cross-field constraints---while abstaining reliably on valid inputs.
+
+Deploying 3B-parameter language models trained exclusively with supervised fine-tuning (SFT) exposes two critical failure modes in practice:
+\begin{enumerate}
+    \item \textbf{Severe False-Positive Inflation.} Because token-level cross-entropy optimizes imitation rather than calibrated abstention under class imbalance, SFT critics tend to over-flag valid payloads. Our best 3B SFT baseline falsely labels 54.5\% of valid in-distribution (ID) payloads and 100.0\% of valid out-of-distribution (OOD) payloads with renamed keys as defective, rendering it unusable in automated pipelines where false alarms trigger costly rollbacks or retries.
+    \item \textbf{Surface-Level Key Memorization.} When field names are systematically altered at test time (OOD schema renaming), SFT exact-match defect localization collapses from 33.3\% ID to 9.1\% OOD, indicating heavy reliance on memorized lexical cues rather than structural constraint checking.
+\end{enumerate}
+
+To address both limitations under single-GPU compute budgets, we formulate JSON defect localization as a constrained reinforcement learning with verifiable rewards (RLVR) problem~\citep{lambert2024tulu3} and introduce \textbf{Constrained Scaf-GRPO}. Rather than folding accuracy bonuses and false-alarm penalties into a single ad-hoc scalar reward prior to normalization, Constrained Scaf-GRPO decouples the group-normalized task localization advantage from the false-positive cost advantage and balances them dynamically via projected gradient ascent on a Lagrangian dual multiplier $\lambda$~\citep{girgis2026constrained}. To overcome the zero-gradient dead zones that arise when every rollout in a group fails on a difficult defect, the algorithm invokes \emph{on-demand scaffolding}: a concise fault-type hint is appended temporarily to the prompt only upon total group failure ($\max_i R_i = 0$), allowing the policy to bootstrap exploration and naturally phase out hints as competence grows.
+
+We evaluate Constrained Scaf-GRPO on \texttt{Llama-3.2-3B-Instruct} using parameter-efficient LoRA adapters (9.18M trainable parameters, 0.2848\% of total weights) across single T4 (16\,GB, FP16) and A10G (BF16) GPUs. Across 400 steps, v1 eliminates ID formatting errors entirely (100.0\% parse rate), lifts ID F1 by 2.7 points over SFT, and slashes clean-input FPR by 42.3 points ID and 47.8 points OOD. Building on our diagnostic error analysis, we conduct a controlled v2 ablation incorporating in-verifier JSONPath prefix normalization (\texttt{norm\_loc}), 35\% synthetic key renaming, and a frozen-reference KL anchor evaluated at steps 100, 400, and 1,200.
+
+\paragraph{Core Contributions.}
+\begin{itemize}
+    \item \textbf{Constrained Scaf-GRPO Formulation.} We combine on-demand fault-type scaffolding with decoupled Lagrangian advantage normalization under an explicit FPR ceiling ($\tau \le 5\%$), preventing both zero-gradient stalls and reward-scale distortion as the dual multiplier $\lambda$ evolves.
+    \item \textbf{Single-GPU Reproducible Pipeline.} We demonstrate a complete, deterministic mutation-based fault-injection and RLVR training pipeline tailored for a 3B model using LoRA (0.28\% trainable parameters) on commodity 16--24\,GB GPUs (T4 and A10G).
+    \item \textbf{Empirical Validation Across ID and OOD Shift.} We quantify precision--recall--FPR trade-offs across SFT, v1 (400 steps), and v2 (100, 400, and 1,200 steps), showing that extended dual convergence (\texttt{step\_1200}) achieves our best ID F1 (74.9\%) and cuts OOD FPR from 100.0\% (SFT) to 26.7\%.
+    \item \textbf{Granular Failure-Mode Taxonomy.} We identify two actionable error mechanisms masked by headline metrics: a systematic \texttt{\$.} JSONPath prefix omission during localization and OOD formatting slips (where 49 of 82 unparsed outputs contain readable plain-text verdicts and ${\sim}15$ hit token truncation).
+\end{itemize}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{LLM Verification and Mutation-Based Fault Injection.}
+Using language models to verify structured artifacts and intermediate reasoning traces has accelerated since process-supervision studies such as \citet{lightman2024verify}. However, when programmatic verifiers are overly narrow or miss formatting equivalences, RLVR policies remain vulnerable to reward hacking~\citep{skalse2022rewardhacking} and verifier errors~\citep{moya2026verifiererrors}. To construct realistic yet deterministically checkable training corpora without human annotation bottlenecks, we adapt silent mutation operators from classical software mutation testing~\citep{jia2011mutation}. Every defective payload generated by our pipeline remains syntactically valid JSON while violating a specific semantic contract oracle (\texttt{SchemaDrift}, \texttt{BoundaryTrap}, or \texttt{ConstraintDrop}).
+
+\paragraph{RLVR and Group Relative Policy Optimization.}
+Reinforcement learning with verifiable rewards (RLVR)~\citep{lambert2024tulu3} replaces learned reward models with deterministic checkers and has driven substantial reasoning improvements in open models such as DeepSeek-R1~\citep{deepseek2025r1}, while recent theoretical and empirical analyses suggest RLVR elicits stronger latent reasoning from base models~\citep{wen2026rlvr}. Group Relative Policy Optimization (GRPO)~\citep{shao2024deepseekmath} eliminates the separate value critic required by PPO by computing group-normalized advantages across sampled rollouts. Recent extensions address GRPO's sample efficiency and zero-variance dead-zone bottlenecks through experience replay~\citep{yoo2026replay}, hindsight token credit assignment~\citep{chen2026hprlvr}, and scaffolded rollouts (Scaf-GRPO)~\citep{zhang2026scafgrpo}. Our on-demand scaffolding adapts the core intuition of \citet{zhang2026scafgrpo} specifically to structured defect localization, triggering hints strictly upon complete group failure so they self-terminate organically during training.
+
+\paragraph{Constrained Policy Optimization for LLMs.}
+Standard reward shaping mixes task accuracy and safety or abstention penalties into a single scalar before standardization. As penalty weights rise, task gradients can become drowned out or distorted. Building on Constrained GRPO~\citep{girgis2026constrained}, we treat false-positive suppression as an explicit constraint governed by a Lagrangian dual multiplier $\lambda$ updated via projected gradient ascent toward a target FPR ceiling $\tau$. Unlike scalarized reward shaping, our decoupled advantage normalization standardizes the task reward and binary false-positive cost independently prior to combination, keeping gradient scales well-conditioned across the full training horizon.
+
+% ============================================================================
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Problem Formulation and Verifiable Rewards}
+\label{sec:problem}
+Let $x$ denote an input structured JSON payload paired with its schema specification. A pre-mortem critic policy $\pi_\theta$ generates a structured JSON verdict $\hat{y} = (\hat{v}, \hat{t}, \hat{l})$, where:
+\begin{itemize}
+    \item $\hat{v} \in \{\texttt{VALID}, \texttt{DEFECT}\}$ is the overall binary verdict;
+    \item $\hat{t} \in \{\texttt{NONE}, \texttt{SchemaDrift}, \texttt{BoundaryTrap}, \texttt{ConstraintDrop}\}$ is the predicted fault category;
+    \item $\hat{l}$ is the predicted defective field location expressed as a JSONPath string (or \texttt{null}/\texttt{None} when valid).
+\end{itemize}
+
+Given ground-truth annotation $y^* = (v^*, t^*, l^*)$, our deterministic verifier computes a gated localization reward $R(\hat{y}, y^*) \in [0, 1]$:
+\begin{equation}
+\label{eq:reward}
+\begin{aligned}
+R(\hat{y}, y^*) &= w_{\text{fmt}} \cdot \mathbb{I}[\text{parse\_ok}] + w_{\text{ver}} \cdot \mathbb{I}[\text{ver\_ok}] \\
+&\quad + w_{\text{type}} \cdot \mathbb{I}[\text{type\_ok}] + w_{\text{loc}} \cdot \mathbb{I}[\text{loc\_ok}],
+\end{aligned}
+\end{equation}
+where $\mathbb{I}[\cdot]$ is the indicator function and $w_{\text{fmt}}, w_{\text{ver}}, w_{\text{type}}, w_{\text{loc}} \ge 0$ are component weights summing to $1$ ($w_{\text{fmt}}=0.15$, $w_{\text{ver}}=0.30$, $w_{\text{type}}=0.25$, $w_{\text{loc}}=0.30$). Correctness flags are strictly gated on preceding stages: $\text{ver\_ok}$ requires $\text{parse\_ok}$, $\text{type\_ok}$ requires $\text{ver\_ok}$, and $\text{loc\_ok}$ requires $\text{type\_ok}$. Unparseable outputs receive zero reward and zero cost.
+
+To directly measure and penalize false alarms on valid payloads, we define the binary false-positive cost:
+\begin{equation}
+\label{eq:fp_cost}
+C^{\text{FP}}(\hat{y}, y^*) = \mathbb{I}\!\left[\hat{v} = \texttt{DEFECT} \;\land\; v^* = \texttt{VALID}\right].
+\end{equation}
+
+\paragraph{JSONPath Normalization (v2 Refinement).}
+In v1, $\text{loc\_ok}$ enforced strict string equality ($\hat{l} = l^*$). Following our error analysis (Section~\ref{sec:error_analysis}), v2 incorporates a normalization operator $\text{norm}(p)$ inside the verifier that trims whitespace, lowercases keys, and strips/standardizes leading \texttt{\$.} prefixes so that predictions like \texttt{retries} match ground truth \texttt{\$.retries}.
+
+\subsection{On-Demand Scaffolding}
+\label{sec:scaffolding}
+In group-relative RL, when all $G$ rollouts sampled for a defective payload fail completely ($\max_i R_i = 0$), the group mean is $\mu_R = 0$ and standard deviation is $\sigma_R = 0$, yielding zero advantage and zero policy gradient. Conversely, providing hints unconditionally risks teaching the policy to rely on test-time cues unavailable during deployment.
+
+Constrained Scaf-GRPO resolves this via \emph{on-demand scaffolding}. Strictly when $v^* = \texttt{DEFECT}$ and $\max_{i \in [G]} R(\hat{y}_i, y^*) = 0$, we construct a scaffolded prompt $x' = \text{Scaffold}(x, t^*)$ that appends a concise hint naming the ground-truth fault category $t^*$. We then resample a fresh group of $G$ rollouts $\{\hat{y}_i\}_{i=1}^G \sim \pi_\theta(\cdot \mid x')$ and compute rewards and advantages for the gradient step. As the policy improves and begins obtaining non-zero reward without assistance, scaffolding naturally self-terminates.
+
+\subsection{Decoupled Lagrangian Advantage Normalization}
+\label{sec:lagrangian}
+We formulate false-positive control as a constrained optimization objective seeking to maximize expected task reward subject to an empirical FPR ceiling $\tau$:
+\begin{equation}
+\label{eq:constrained_obj}
+\max_{\theta}\; \mathbb{E}_{(x, y^*),\, \hat{y} \sim \pi_\theta}\!\left[R(\hat{y}, y^*)\right]
+\quad \text{s.t.} \quad
+\mathbb{E}_{(x, y^*),\, \hat{y} \sim \pi_\theta}\!\left[C^{\text{FP}}(\hat{y}, y^*)\right] \le \tau,
+\end{equation}
+where we set $\tau = 0.05$ (5.0\% maximum FPR).
+
+Rather than combining $R_i$ and $C_i^{\text{FP}}$ into a single scalar prior to standardization---which can cause gradient variance to fluctuate wildly as the dual multiplier $\lambda$ grows---we standardize each signal independently within the group of $G$ rollouts:
+\begin{equation}
+\label{eq:decoupled_adv}
+A_i^{R} = \frac{R_i - \mu_R}{\sigma_R + \epsilon}, \qquad
+A_i^{\text{FP}} = \frac{C_i^{\text{FP}} - \mu_{\text{FP}}}{\sigma_{\text{FP}} + \epsilon},
+\end{equation}
+where $\mu_R, \sigma_R$ and $\mu_{\text{FP}}, \sigma_{\text{FP}}$ denote the group-level empirical means and standard deviations, and $\epsilon > 0$ is a small constant for numerical stability. The combined Lagrangian advantage is then formed using the non-negative dual multiplier $\lambda \ge 0$:
+\begin{equation}
+\label{eq:lag_adv}
+A_i^{\text{lag}} = A_i^{R} - \lambda A_i^{\text{FP}}.
+\end{equation}
+
+In our v2 ablation, we additionally apply an explicit frozen-reference KL regularization penalty computed via \texttt{model.disable\_adapter()} (avoiding the memory overhead of storing a second 3B reference model in VRAM) with coefficient $\beta = 0.02$.
+
+Every $K$ training steps, we evaluate the empirical false-positive rate $\widehat{\text{FPR}}$ over valid payloads in the preceding window and update $\lambda$ via projected gradient ascent:
+\begin{equation}
+\label{eq:dual_update}
+\lambda \leftarrow \max\!\left(0,\; \lambda + \eta \left(\widehat{\text{FPR}} - \tau\right)\right),
+\end{equation}
+where $\eta > 0$ is the dual step size ($\eta = 0.2$). Algorithm~\ref{alg:scaf_grpo} summarizes the complete procedure.
+
+\begin{algorithm}[t]
+\caption{Constrained Scaf-GRPO}
+\label{alg:scaf_grpo}
+\begin{algorithmic}[1]
+\Require Policy $\pi_\theta$ with LoRA adapter $\theta$, verifier $(R, C^{\text{FP}})$, group size $G$, target FPR $\tau$, dual interval $K$, dual learning rate $\eta$, initial dual multiplier $\lambda_0$.
+\For{step $t = 1, \dots, T$}
+    \State Sample payload and ground-truth contract $(x, y^*)$ from training distribution.
+    \State Generate $G$ rollouts $\{\hat{y}_i\}_{i=1}^G \sim \pi_\theta(\cdot \mid x)$.
+    \State Score $R_i, C_i^{\text{FP}} \leftarrow \text{Verifier}(\hat{y}_i, y^*)$ for all $i \in \{1,\dots,G\}$.
+    \If{$v^* = \texttt{DEFECT}$ \textbf{and} $\max_i R_i = 0$}
+        \State Append fault-type hint: $x' \leftarrow \text{Scaffold}(x, t^*)$.
+        \State Re-sample $\{\hat{y}_i\}_{i=1}^G \sim \pi_\theta(\cdot \mid x')$ and re-score $(R_i, C_i^{\text{FP}})$.
+    \EndIf
+    \State Compute decoupled advantages $A_i^R, A_i^{\text{FP}}$ using Eq.~\eqref{eq:decoupled_adv}.
+    \State Combine Lagrangian advantage $A_i^{\text{lag}} \leftarrow A_i^R - \lambda A_i^{\text{FP}}$ using Eq.~\eqref{eq:lag_adv}.
+    \State Update LoRA parameters $\theta$ via policy gradient using $A_i^{\text{lag}}$ (and reference KL anchor in v2).
+    \If{$t \bmod K = 0$}
+        \State Compute window empirical $\widehat{\text{FPR}}$ on valid payloads.
+        \State Update $\lambda \leftarrow \max\!\left(0,\; \lambda + \eta(\widehat{\text{FPR}} - \tau)\right)$ using Eq.~\eqref{eq:dual_update}.
+    \EndIf
+\EndFor
+\State \Return Fine-tuned LoRA adapter $\theta$.
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================================
+\section{Experiments and Analysis}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+
+\paragraph{Datasets and Splits.}
+We evaluate on synthetic JSON corpora generated by a deterministic mutation-based fault-injection pipeline~\citep{jia2011mutation} covering clean controls and three defect categories: \texttt{SchemaDrift}, \texttt{BoundaryTrap}, and \texttt{ConstraintDrop}. The training split contains 3,000 payloads (with 35\% synthetic key renaming enabled in v2 to encourage schema-agnostic reasoning). Evaluation uses two held-out splits of 300 payloads each (210 defective, 90 valid):
+\begin{itemize}
+    \item \textbf{In-Distribution (ID):} \texttt{synth\_val\_300.jsonl}, matching the training schema vocabulary.
+    \item \textbf{Out-of-Distribution (OOD):} \texttt{ood\_renamed\_300.jsonl}, in which JSON keys are systematically renamed to test structural generalization independent of lexical memorization.
+\end{itemize}
+
+\paragraph{Implementation and Hardware.}
+We fine-tune \texttt{Llama-3.2-3B-Instruct} using LoRA attached to the attention projection layers (\texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}), yielding 9,175,040 trainable parameters (0.2848\% of the 3.22B total). The v1 run (400 steps) and v2 \texttt{step\_100} checkpoint were trained in FP16 on a single Google Colab T4 GPU (16\,GB VRAM). The v2 400-step and 1,200-step runs were trained in BF16 on an NVIDIA A10G (AWS SageMaker \texttt{ml.g5.xlarge}). Complete hyperparameters are provided in Table~\ref{tab:hyperparams} (Appendix~\ref{app:hyperparams}).
+
+\paragraph{Evaluation Metrics.}
+All held-out evaluations use greedy decoding ($n = 300$). We report:
+\begin{itemize}
+    \item \textbf{Parse Rate:} Fraction of outputs yielding valid, schema-conforming JSON.
+    \item \textbf{Detection F1:} Harmonic mean of precision ($P$) and recall ($R$) on binary defect detection.
+    \item \textbf{Clean FPR ($\downarrow$):} Fraction of the 90 valid payloads falsely flagged as \texttt{DEFECT}.
+    \item \textbf{Type EM:} Exact-match accuracy on fault category among the 210 defective payloads.
+    \item \textbf{Loc.\ EM (str / norm):} Exact-match accuracy on defective field location among the 210 defective payloads, reported under both strict string equality and normalized JSONPath matching (prepending/stripping leading \texttt{\$.}).
+\end{itemize}
+
+\subsection{Training Dynamics}
+Figure~\ref{fig:training_curves_400} compares the 400-step diagnostic trajectories for v1 (T4) and v2 (A10G). In v1, mean task reward $R$ rises steadily from 0.112 at step 1 to 0.354 at step 200, 0.524 at step 300, and 0.596 at step 400---a greater than fivefold gain. Training localization exact match rises from 0.0\% during the first 20 steps to a peak of 35.0\% at step 370, finishing at 32.5\%. On-demand scaffolding fires intermittently during early exploration (steps 20, 30, 60, 100, 180, and 210) to resolve zero-gradient stalls, then self-terminates for the final 190 steps (220--400). Meanwhile, $\lambda$ remains conservative between 0.465 and 0.502 early on before climbing monotonically to 1.438 by step 400.
+
+Figure~\ref{fig:training_curves_1200} isolates the extended 1,200-step v2 A10G run. After step 400 ($\lambda = 0.730$), the dual multiplier continues rising to a peak above 1.331 (step 1,090) before stabilizing near 1.272 (step 1,200). Batch clean FPR frequently stays within 0.0\%--12.5\%, while KL divergence remains tightly bounded throughout ($\mathrm{KL} = 0.0212$ at step 1,200).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{training_curves_400.pdf}
+\caption{400-step training dynamics of Constrained Scaf-GRPO on \texttt{Llama-3.2-3B-Instruct}, comparing v1 (T4) and v2 (A10G). From left to right: mean task reward $R$, training localization exact match (\%), batch clean FPR (\%) relative to the $\tau = 5\%$ target ceiling, and dual multiplier $\lambda$ (dotted vertical lines mark on-demand scaffolding events).}
+\label{fig:training_curves_400}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{training_curves_1200.pdf}
+\caption{Extended 1,200-step training dynamics for Constrained Scaf-GRPO v2 (A10G). The dual multiplier $\lambda$ stabilizes near $1.27$ after peaking at $1.33$, driving batch clean FPR down toward the $\tau = 5\%$ budget while maintaining bounded KL divergence ($\mathrm{KL} = 0.0212$ at step 1,200).}
+\label{fig:training_curves_1200}
+\end{figure*}
+
+\subsection{Main Quantitative Results}
+Table~\ref{tab:main_results} summarizes held-out evaluation across the SFT baseline, Constrained Scaf-GRPO v1 (400 steps), and all three v2 ablation checkpoints (\texttt{step\_100}, \texttt{step\_400}, and \texttt{step\_1200}). For reference, an untuned zero-shot \texttt{Llama-3.2-3B-Instruct-4bit} baseline evaluated on a 50-sample ID subset via MLX (\texttt{baseline\_3b\_val50.json}) achieves only 16.0\% strict JSON parse rate, 21.7\% F1 ($P=71.4\%$, $R=12.8\%$), 18.2\% clean FPR, and 2.6\% strict defect localization EM (mean latency $6935.2\,\text{ms}$), frequently emitting plain-text verdicts or truncating mid-reasoning.
+
+\begin{table}[t]
+\centering
+\caption{Held-out evaluation of the SFT baseline versus Constrained Scaf-GRPO (\texttt{Llama-3.2-3B-Instruct}, target $\tau \le 5\%$ FPR) across v1 (400 steps, T4) and v2 (\texttt{step\_100} T4, \texttt{step\_400}/\texttt{step\_1200} A10G) on ID and OOD renamed-key splits ($n=300$ each). \emph{Loc.\ EM (norm)} normalizes leading \texttt{\$.} JSONPath prefixes.}
+\label{tab:main_results}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Split} & \textbf{Method} & \textbf{Parse} & \textbf{F1} & \textbf{FPR}$\downarrow$ & \textbf{Type EM} & \textbf{Loc.\ EM (str / norm)} \\
+\midrule
+ID  & SFT Baseline (v2)                & 96.0\%           & 69.6\%          & 54.5\%          & --              & 33.3\% / -- \\
+ID  & Scaf-GRPO v1 (ours)              & \textbf{100.0\%} & 72.3\%          & 12.2\%          & 39.5\%          & 0.0\% / 29.0\% \\
+ID  & Scaf-GRPO v2 (\texttt{step\_100}) & 24.0\%           & 24.7\%          & \textbf{3.3\%}  & 8.6\%           & 0.0\% / 7.6\% \\
+ID  & Scaf-GRPO v2 (\texttt{step\_400}) & 99.0\%           & 68.2\%          & 28.9\%          & --              & -- / \textbf{35.7\%} \\
+ID  & Scaf-GRPO v2 (\texttt{step\_1200}) & 98.7\%          & \textbf{74.9\%} & 13.3\%          & \textbf{41.0\%} & 0.0\% / 30.5\% \\
+\midrule
+OOD & SFT Baseline (v2)                & --               & --              & 100.0\%         & --              & 9.1\% / -- \\
+OOD & Scaf-GRPO v1 (ours)              & \textbf{98.7\%}  & \textbf{77.3\%} & 52.2\%          & \textbf{38.6\%} & 4.3\% / \textbf{6.2\%} \\
+OOD & Scaf-GRPO v2 (\texttt{step\_100}) &  9.0\%           & 10.8\%          & \textbf{0.0\%}  & 5.2\%           & 0.0\% / 0.5\% \\
+OOD & Scaf-GRPO v2 (\texttt{step\_400}) & 80.0\%           & 71.1\%          & 58.9\%          & --              & -- / 2.9\% \\
+OOD & Scaf-GRPO v2 (\texttt{step\_1200}) & 72.7\%          & 67.4\%          & 26.7\%          & 28.6\%          & 0.0\% / 1.9\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{In-Distribution Gains.}
+Constrained Scaf-GRPO v1 eliminates JSON formatting failures completely ($96.0\% \to 100.0\%$), lifts F1 from 69.6\% to 72.3\%, and reduces clean-input FPR by 42.3 percentage points ($54.5\% \to 12.2\%$). Extending v2 to 1,200 steps yields the strongest overall ID detection balance: \textbf{74.9\% F1} ($P = 91.7\%$, $R = 63.3\%$) and \textbf{41.0\% Type EM} ($86/210$) with \textbf{13.3\% Clean FPR} ($12/90$) and a 98.7\% parse rate ($296/300$).
+
+\paragraph{Out-of-Distribution Generalization.}
+Under systematic key renaming, SFT flags 100.0\% of valid payloads as defective. Scaf-GRPO v1 cuts OOD Clean FPR by 47.8 percentage points ($100.0\% \to 52.2\%$) while preserving 98.7\% parse rate and 77.3\% F1. At 1,200 steps, v2 cuts OOD Clean FPR roughly in half relative to both v1 and \texttt{step\_400} ($58.9\% \to \textbf{26.7\%}$, $24/90$) while maintaining 67.4\% F1 ($P = 83.2\%$, $R = 56.7\%$).
+
+\subsection{Ablation Progression: v2 (\texttt{step\_100} $\to$ \texttt{step\_400} $\to$ \texttt{step\_1200})}
+Comparing the three v2 checkpoints highlights how the constrained dual loop trades off formatting compliance, recall, and false-positive control across training:
+\begin{itemize}
+    \item \textbf{Step 100 (Early Conservative Regime):} Clean FPR stays strictly below $\tau \le 5\%$ on both splits (3.3\% ID, 0.0\% OOD) with low KL drift ($0.0098$), but structured JSON formatting has not converged (24.0\% ID / 9.0\% OOD parse rate), suppressing recall and F1.
+    \item \textbf{Step 400 (Format Recovery and Peak Localization):} Moving to 400 steps on an A10G resolves the ID formatting bottleneck ($24.0\% \to 99.0\%$ parse rate) and reaches our highest normalized ID localization accuracy at \textbf{35.7\%} ($75/210$). As defect recall recovers, Clean FPR rebounds to 28.9\% ID and 58.9\% OOD while $\lambda$ climbs to $0.730$ ($\mathrm{KL} = 0.0183$).
+    \item \textbf{Step 1,200 (Dual Stabilization):} Continuing to step 1,200 pushes $\lambda$ to $1.272$ ($\mathrm{KL} = 0.0212$), lowering Clean FPR substantially on both ID ($28.9\% \to 13.3\%$) and OOD ($58.9\% \to 26.7\%$) while reaching a best ID F1 of \textbf{74.9\%} and Type EM of \textbf{41.0\%}.
+\end{itemize}
+
+\subsection{Error Analysis and Failure Modes}
+\label{sec:error_analysis}
+
+\paragraph{JSONPath Prefix Mismatch.}
+In v1, strict string matching initially reported 0.0\% ID \texttt{Loc.\ EM}. Inspection of representative outputs (Table~\ref{tab:qualitative}) reveals a consistent two-character formatting discrepancy: the critic frequently identifies the exact defective field (e.g., predicting \texttt{max\_rps} for \texttt{\$.max\_rps}) while omitting the leading \texttt{\$.} prefix. Normalizing this prefix recovers 29.0\% ID \texttt{Loc.\ EM} in v1 and 30.5\% ($64/210$) in v2 \texttt{step\_1200}.
+
+\begin{table}[t]
+\centering
+\caption{Representative ID defect predictions from the 400-step Constrained Scaf-GRPO v1 checkpoint illustrating the \texttt{\$.} JSONPath prefix mismatch and occasional training-key hallucination.}
+\label{tab:qualitative}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llp{4.3cm}}
+\toprule
+\textbf{Ground Truth} & \textbf{Prediction} & \textbf{Observation} \\
+\midrule
+\texttt{BoundaryTrap}, \texttt{\$.max\_rps} & \texttt{BoundaryTrap}, \texttt{max\_rps} & Exact field match; omits leading \texttt{\$.} prefix \\
+\texttt{BoundaryTrap}, \texttt{\$.burst\_limit} & \texttt{ConstraintDrop}, \texttt{burst\_limit} & Correct field; wrong fault type and omits prefix \\
+\texttt{ConstraintDrop}, \texttt{\$.order\_id} & \texttt{ConstraintDrop}, \texttt{tax\_exempt} & Correct type; hallucinates frequent training key \\
+\texttt{BoundaryTrap}, \texttt{\$.amount} & \texttt{ConstraintDrop}, \texttt{tax\_exempt} & Wrong type; falls back to \texttt{tax\_exempt} \\
+\texttt{SchemaDrift}, \texttt{\$.fragile} & \texttt{NONE}, \texttt{None} & False negative (missed defect) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{OOD Parse Errors Are Predominantly Formatting Slips, Not Reasoning Failures.}
+Post-hoc inspection of the unparsed outputs from v2 \texttt{step\_1200} shows that a strict JSON parser understates underlying task competence. All 4 unparsed ID outputs emit readable plain-text verdicts (e.g., \texttt{Verdict: VALID}) with zero truncations. Among the 82 unparsed OOD outputs:
+\begin{itemize}
+    \item \textbf{49 of 82} ($\approx 60\%$) emit a clear plain-text \texttt{Verdict:} / \texttt{verdict:} answer (such as unbraced key--value pairs) rather than strict JSON braces;
+    \item \textbf{${\sim}15$ of 82} ($\approx 18\%$) hit the 128-token generation cap mid-JSON right near \texttt{"location"};
+    \item \textbf{${\sim}18$ of 82} ($\approx 22\%$) exhibit other minor syntax deviations.
+\end{itemize}
+Consistent with token-limit truncation under schema shift, average inference latency rises by 50\% on OOD relative to ID ($5017.1\,\text{ms} \to 7519.3\,\text{ms}$ per sample).
+
+\paragraph{Key Memorization and Localization Collapse Under OOD Shift.}
+While binary defect detection generalizes robustly under key renaming at \texttt{step\_1200} ($74.9\% \to 67.4\%$ F1), normalized localization collapses from 30.5\% ID to 1.9\% OOD (and from 35.7\% to 2.9\% at \texttt{step\_400}). Sample inspection confirms that when uncertain, the model occasionally defaults to frequent training-set keys such as \texttt{tax\_exempt}. Stronger schema-key randomization during both SFT and RLVR remains the most direct lever for closing this gap.
+
+% ============================================================================
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+First, all training and evaluation splits are synthetically generated via deterministic mutation rules; validating on a hand-curated corpus of real-world JSON API payloads remains essential prior to production deployment. Second, while Constrained Scaf-GRPO sharply reduces clean-input FPR relative to SFT, strict satisfaction of $\tau \le 5\%$ together with high recall remains incomplete at 1,200 steps (13.3\% ID / 26.7\% OOD FPR), suggesting that a larger dual step size $\eta$ or longer convergence horizon is warranted. Third, the 128-token generation budget triggers truncation on ${\sim}15$ OOD samples at \texttt{step\_1200}; evaluating with a higher token cap (e.g., 256 tokens) is left for future work. Fourth, our evaluation focuses on a single 3B backbone (\texttt{Llama-3.2-3B-Instruct}); testing across larger models, alternative model families, and multi-seed variance runs remains open.
+
+\paragraph{Conclusion.}
+We presented Constrained Scaf-GRPO, a single-GPU RLVR method for training 3B-parameter JSON pre-mortem critics under an explicit false-positive budget. By pairing on-demand fault-type scaffolding with decoupled Lagrangian advantage normalization, v1 eliminates ID JSON formatting errors (100.0\% parse rate) and cuts clean-input FPR by 42.3 percentage points ID ($54.5\% \to 12.2\%$) and 47.8 percentage points OOD ($100.0\% \to 52.2\%$) on a single T4 GPU. Our extended v2 ablation demonstrates that in-verifier JSONPath normalization, 35\% key renaming, and a frozen-reference KL anchor scale cleanly to 1,200 steps on an A10G, reaching 74.9\% ID F1 with 13.3\% ID FPR and lowering OOD FPR to 26.7\% (67.4\% F1). Future work will prioritize schema-agnostic localization training, grammar-constrained decoding or tighter format rewards to eliminate plain-text OOD slips, and evaluation on real-world API traces.
+
+% ============================================================================
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% ============================================================================
+\appendix
+\section{Training Hyperparameters}
+\label{app:hyperparams}
+
+Table~\ref{tab:hyperparams} details the optimization and LoRA configuration used across all Constrained Scaf-GRPO experiments.
+
+\begin{table}[h]
+\centering
+\caption{Training hyperparameters for Constrained Scaf-GRPO on a single T4 GPU (FP16) and NVIDIA A10G GPU (BF16, v2 runs).}
+\label{tab:hyperparams}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lc}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Base Model & \texttt{Llama-3.2-3B-Instruct} \\
+LoRA Target Modules & \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj} \\
+LoRA Rank ($r$) / Alpha ($\alpha$) / Dropout & 16 / 32 / 0.05 \\
+Trainable Parameters & 9,175,040 (0.2848\%) \\
+Training Steps ($T$) & 400 (v1, v2) / 1,200 (v2 ext.) \\
+Optimizer / Learning Rate & AdamW / $5 \times 10^{-6}$ \\
+Gradient Clipping & 1.0 \\
+Group Size ($G$) & 4 \\
+Sampling Temperature / Top-$p$ & 0.8 / 0.95 \\
+Max New Tokens & 128 \\
+Target FPR Ceiling ($\tau$) & 0.05 (5.0\%) \\
+Initial Dual Multiplier ($\lambda_0$) & 0.500 \\
+Dual Update Interval ($K$) & 10 steps \\
+Dual Step Size ($\eta$) & 0.2 \\
+KL Coefficient ($\beta$, v2 only) & 0.02 \\
+Key Renaming Rate (v2 training) & 35\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}

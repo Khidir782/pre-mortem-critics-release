@@ -1,0 +1,917 @@
+{
+  "summary": {
+    "data_path": "data/ood_renamed_300.jsonl",
+    "backend": "mlx",
+    "model": "models/sft_3b_fused_v2",
+    "n_samples": 50,
+    "parse_rate": 1.0,
+    "detection_f1": 0.7952,
+    "precision": 0.66,
+    "recall": 1.0,
+    "loc_em_defect": 0.0909,
+    "clean_fpr": 1.0,
+    "avg_latency_ms": 2158.51
+  },
+  "records": [
+    {
+      "sample_id": "defect_00197",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2337.51,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 5 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00240",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2287.98,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 2977.19 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00274",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2147.24,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"pro\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    },
+    {
+      "sample_id": "clean_00035",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2073.59,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 6 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "clean_00037",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2148.97,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 7575.35 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00005",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2160.44,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 7466.64 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00039",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2042.25,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 5 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00249",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2078.44,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 100 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "sample_id": "clean_00011",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2024.41,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 8 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00241",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 1.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": true
+      },
+      "latency_ms": 2080.79,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value -10 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "sample_id": "defect_00232",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2185.8,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 6071.42 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00198",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2144.36,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 4200.14 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00075",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2032.71,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 9 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "clean_00017",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2151.83,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 1095.11 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00167",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2125.99,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 53.33 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00029",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2149.06,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 9666.86 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00022",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2129.69,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"free\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    },
+    {
+      "sample_id": "defect_00096",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2160.82,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 1747.67 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00238",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2047.57,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 8 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00143",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2046.32,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 3 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00139",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 1.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": true
+      },
+      "latency_ms": 2112.75,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 1003 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "sample_id": "defect_00100",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2163.74,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 2758.87 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00156",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2148.48,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 4916.24 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00093",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2076.78,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 2 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00275",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2027.58,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 1 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "clean_00053",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2134.79,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 1711.46 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00082",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2108.87,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"enterprise\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    },
+    {
+      "sample_id": "defect_00291",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2058.1,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 5 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00154",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2038.99,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 1 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00095",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2039.38,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 1 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00201",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2188.36,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 8651.03 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00123",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2172.97,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 7819.54 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00152",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2172.84,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 3155.32 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00257",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2161.97,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"enterprise\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    },
+    {
+      "sample_id": "defect_00287",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2075.42,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 8 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00108",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2264.35,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 378.16 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00083",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2116.42,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 4 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "clean_00061",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2219.78,
+      "raw_output": "<think>Inspecting payment_transfer_v1 field 'amount': value 5209.81 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "clean_00008",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2202.94,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 1310.95 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00166",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 1.0,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": true
+      },
+      "latency_ms": 2168.85,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value -9 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "sample_id": "clean_00084",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2212.23,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 795.46 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00294",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2221.41,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"free\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    },
+    {
+      "sample_id": "defect_00199",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2147.98,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 1004 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "clean_00087",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2276.62,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 3 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00134",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2235.32,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 5 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "defect_00173",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2245.16,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"free\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    },
+    {
+      "sample_id": "defect_00211",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2210.78,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 7 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "sample_id": "defect_00235",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "reward": 0.7,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": true,
+        "loc_ok": false
+      },
+      "latency_ms": 2329.4,
+      "raw_output": "<think>Inspecting order_api_v1 field 'amount': value 1187.5 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "sample_id": "defect_00194",
+      "label": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "reward": 0.44999999999999996,
+      "fp_cost": 0.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": true,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2320.6,
+      "raw_output": "<think>Inspecting shipping_manifest_v1 field 'pieces': value 5 falls outside the valid numeric boundary defined by the specification.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "sample_id": "clean_00030",
+      "label": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "reward": 0.15,
+      "fp_cost": 1.0,
+      "info": {
+        "parse_ok": true,
+        "ver_ok": false,
+        "type_ok": false,
+        "loc_ok": false
+      },
+      "latency_ms": 2516.66,
+      "raw_output": "<think>Inspecting user_quota_v1 field 'tier': value is \"enterprise\" (type str), which violates the expected JSON schema type.</think>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tier\"}"
+    }
+  ]
+}
