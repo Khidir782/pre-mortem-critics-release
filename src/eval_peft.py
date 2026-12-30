@@ -13,7 +13,7 @@ from typing import Dict, List, Optional
 
 import torch
 from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
 from eval_baseline import SYSTEM_PROMPT, build_user_prompt
 from verifier import parse_critic_output, score_rollout
@@ -55,7 +55,12 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    base = AutoModelForCausalLM.from_pretrained(
+    model_cls = (
+        AutoModelForImageTextToText
+        if "gemma-4" in args.model_id.lower()
+        else AutoModelForCausalLM
+    )
+    base = model_cls.from_pretrained(
         args.model_id,
         torch_dtype=torch.bfloat16 if device == "cuda" else torch.float32,
         device_map="auto" if device == "cuda" else None,

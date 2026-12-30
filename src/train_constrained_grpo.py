@@ -17,7 +17,7 @@ from typing import Dict, List, Tuple
 import torch
 import torch.nn.functional as F
 from peft import LoraConfig, get_peft_model
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
 from eval_baseline import SYSTEM_PROMPT, build_user_prompt
 from verifier import (
@@ -108,7 +108,12 @@ def train(args) -> None:
         tokenizer.pad_token = tokenizer.eos_token
 
     dtype = torch.bfloat16 if device == "cuda" else torch.float32
-    base_model = AutoModelForCausalLM.from_pretrained(
+    model_cls = (
+        AutoModelForImageTextToText
+        if "gemma-4" in args.model_id.lower()
+        else AutoModelForCausalLM
+    )
+    base_model = model_cls.from_pretrained(
         args.model_id,
         torch_dtype=dtype,
         device_map="auto" if device == "cuda" else None,
