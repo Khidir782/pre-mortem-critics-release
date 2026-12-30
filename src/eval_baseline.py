@@ -28,7 +28,7 @@ Fault taxonomy:
 - NONE: payload satisfies all rules
 
 You MUST respond with EXACTLY:
-<think>brief step-by-step check of each field and cross-field rule</think>
+<analysis>1 short sentence check (no numbered list, no markdown)</analysis>
 {"verdict": "VALID" or "DEFECT", "fault_type": "NONE" or "SchemaDrift" or "BoundaryTrap" or "ConstraintDrop", "location": "$.field_name" or null}
 """
 
@@ -37,7 +37,7 @@ def build_user_prompt(sample: Dict) -> str:
     return (
         f"Specification:\n{sample['spec_description']}\n\n"
         f"Candidate payload:\n{json.dumps(sample['payload'], indent=2)}\n\n"
-        "Respond with <think>...</think> followed by the JSON verdict."
+        "Respond with <analysis>...</analysis> followed by the JSON verdict."
     )
 
 
