@@ -22,6 +22,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from eval_baseline import SYSTEM_PROMPT, build_user_prompt
 from verifier import (
     compute_decoupled_advantages,
+    compute_scalarized_advantages,
     score_rollout,
     update_dual_lambda,
 )
@@ -146,27 +147,51 @@ def train(args) -> None:
             model, tokenizer, sample, args.group_size,
             args.max_new_tokens, args.temperature, device, hint=""
         )
-        scored = [score_rollout(t, sample["label"]) for t in texts]
+        payload = sample.get("payload") if args.use_payload_check else None
+        scored = [
+            score_rollout(
+                t,
+                sample["label"],
+                payload=payload,
+                hallucination_penalty=args.hallucination_penalty,
+            )
+            for t in texts
+        ]
         rewards = [s[0] for s in scored]
         fp_costs = [s[1] for s in scored]
         infos = [s[2] for s in scored]
 
         # On-demand scaffolding if all rollouts fail (zero-gradient stall)
         used_scaffold = False
-        if max(rewards) == 0.0 and sample["label"]["verdict"] == "DEFECT":
+        if (
+            not args.no_scaffold
+            and max(rewards) == 0.0
+            and sample["label"]["verdict"] == "DEFECT"
+        ):
             hint = f"Check for a {sample['label']['fault_type']} defect."
             texts, seqs, prompt_len = sample_group_rollouts(
                 model, tokenizer, sample, args.group_size,
                 args.max_new_tokens, args.temperature, device, hint=hint
             )
-            scored = [score_rollout(t, sample["label"]) for t in texts]
+            scored = [
+                score_rollout(
+                    t,
+                    sample["label"],
+                    payload=payload,
+                    hallucination_penalty=args.hallucination_penalty,
+                )
+                for t in texts
+            ]
             rewards = [s[0] for s in scored]
             fp_costs = [s[1] for s in scored]
             infos = [s[2] for s in scored]
             used_scaffold = True
 
-        # Stage 3: Decoupled advantages (Constrained GRPO Eq. 3)
-        _, _, adv_lag = compute_decoupled_advantages(rewards, fp_costs, lam=lam)
+        # Stage 3: Decoupled advantages (Constrained GRPO Eq. 3) or scalarized ablation
+        if args.scalarize:
+            adv_lag = compute_scalarized_advantages(rewards, fp_costs, lam=lam)
+        else:
+            _, _, adv_lag = compute_decoupled_advantages(rewards, fp_costs, lam=lam)
 
         # Track clean FPR for projected gradient ascent dual update (Eq. 5)
         if sample["label"]["verdict"] == "VALID":
@@ -258,6 +283,10 @@ def main() -> None:
     parser.add_argument("--dual-interval", type=int, default=10)
     parser.add_argument("--log-every", type=int, default=10)
     parser.add_argument("--save-every", type=int, default=100)
+    parser.add_argument("--no-scaffold", action="store_true", help="Ablation: disable on-demand scaffolding")
+    parser.add_argument("--scalarize", action="store_true", help="Ablation: standardize R - lam*C^FP once")
+    parser.add_argument("--use-payload-check", action="store_true", help="Penalize hallucinated JSON keys not in payload")
+    parser.add_argument("--hallucination-penalty", type=float, default=0.15)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     train(args)
