@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-Small language models trained solely with supervised fine-tuning (SFT) to serve as structured JSON critics frequently exhibit severe false-positive inflation (flagging valid payloads as defective) and degrade sharply under out-of-distribution (OOD) schema renaming. In this work, we formulate structured JSON defect localization as a constrained reinforcement learning with verifiable rewards (RLVR) problem and introduce \textbf{Constrained Scaf-GRPO}. Our approach pairs on-demand fault-type scaffolding (to escape zero-gradient stalls when all sampled rollouts fail) with decoupled Lagrangian advantage normalization governed by a dual multiplier $\lambda$ targeting an explicit false-positive rate (FPR) ceiling of $\tau \le 5\%$. Applied to \texttt{Llama-3.2-3B-Instruct} via LoRA (0.28\% trainable parameters) on a single T4 GPU, 400 steps of Constrained Scaf-GRPO (v1) increase mean task reward more than fivefold ($0.112 \to 0.596$), achieve a 100.0\% in-distribution (ID) parse rate, raise F1 from 69.6\% to 72.3\%, and reduce clean-input FPR by 42.3 percentage points ($54.5\% \to 12.2\%$) relative to SFT. Under OOD key renaming, clean FPR drops by 47.8 percentage points ($100.0\% \to 52.2\%$), while fault-type recognition remains stable ($39.5\%$ ID vs.\ $38.6\%$ OOD). Error analysis reveals that strict string matching under-reports ID localization due to systematic omission of the leading \texttt{\$.} JSONPath prefix, which upon normalization recovers 29.0\% ID accuracy. Finally, our v2 ablation adding in-verifier prefix normalization, 35\% key renaming, and a frozen-reference KL anchor holds Clean FPR below 5\% at step 100 (3.3\% ID, 0.0\% OOD), reaches 25.7\% type-gated normalized ID localization (35.7\% verdict-gated) at step 400 on an NVIDIA A10G, and when extended to 1,200 steps ($\lambda = 1.272$, $\mathrm{KL} = 0.0212$), achieves our strongest ID F1 (74.9\%, $P=91.7\%$, $R=63.3\%$) and type-gated normalized ID localization (30.0\%) with 13.3\% ID FPR and cuts OOD FPR to 26.7\% (67.4\% F1). Code, evaluation splits, and training logs are available at \url{https://github.com/khidir782/pre-mortem-critics-release} (Zenodo DOI: \texttt{10.5281/zenodo.25598980}).
+Small language models trained solely with supervised fine-tuning (SFT) to serve as structured JSON critics frequently exhibit severe false-positive inflation (flagging valid payloads as defective) and degrade sharply under out-of-distribution (OOD) schema renaming. In this work, we formulate structured JSON defect localization as a constrained reinforcement learning with verifiable rewards (RLVR) problem and introduce \textbf{Constrained Scaf-GRPO}. Our approach pairs on-demand fault-type scaffolding (to escape zero-gradient stalls when all sampled rollouts fail) with decoupled Lagrangian advantage normalization governed by a dual multiplier $\lambda$ targeting an explicit false-positive rate (FPR) ceiling of $\tau \le 5\%$. Applied to \texttt{Llama-3.2-3B-Instruct} via LoRA (0.28\% trainable parameters) on a single T4 GPU, 400 steps of Constrained Scaf-GRPO (v1) increase mean task reward more than fivefold ($0.112 \to 0.596$), achieve a 100.0\% in-distribution (ID) parse rate, raise F1 from 69.6\% to 72.3\%, and reduce clean-input FPR by 42.3 percentage points ($54.5\% \to 12.2\%$) relative to SFT. Under OOD key renaming, clean FPR drops by 47.8 percentage points ($100.0\% \to 52.2\%$), while fault-type recognition remains stable ($39.5\%$ ID vs.\ $38.6\%$ OOD). Error analysis reveals that strict string matching under-reports ID localization due to systematic omission of the leading \texttt{\$.} JSONPath prefix, which upon normalization recovers 29.0\% ID accuracy. Extending v2 (in-verifier prefix normalization, 35\% key renaming, frozen-reference KL anchor) to 1,200 steps on an NVIDIA A10G reaches 74.9\% ID F1 and 30.0\% type-gated normalized localization with 13.3\% ID FPR and 26.7\% OOD FPR. In v3, we add payload-grounded anti-hallucination checking, fix two alpha-renaming bugs (consistent \texttt{spec\_description} renaming and non-null locations for dropped \texttt{ConstraintDrop} keys), and evaluate a second model family (\texttt{Qwen/Qwen3-4B-Instruct-2507}) across ID, fixed OOD (\texttt{ood\_renamed\_v2\_300}), and a 200-sample real-world API benchmark (111 distinct schemas). Relative to untuned \texttt{Qwen3-4B}, 600 steps of clean v3-fixed Constrained Scaf-GRPO stabilize $\lambda \in [0.43, 1.01]$, halve ID FPR ($2.22\% \to 1.11\%$, F1 $83.75\%$), lift fixed-OOD localization EM by $+3.33$ points ($68.57\% \to 71.90\%$, Type EM $75.24\%$), and reach 92.37\% F1, 82.14\% Loc.\ EM, 1.67\% FPR, and 0.0\% hallucinated keys on real APIs. Code, evaluation splits, and training logs are available at \url{https://github.com/khidir782/pre-mortem-critics-release} (Zenodo DOI: \texttt{10.5281/zenodo.25598980}).
 \end{abstract}
 
 % ============================================================================
@@ -108,6 +108,9 @@ C^{\text{FP}}(\hat{y}, y^*) = \mathbb{I}\!\left[\hat{v} = \texttt{DEFECT} \;\lan
 
 \paragraph{JSONPath Normalization (v2 Refinement).}
 In v1, $\text{loc\_ok}$ enforced strict string equality ($\hat{l} = l^*$). Following our error analysis (Section~\ref{sec:error_analysis}), v2 incorporates a normalization operator $\text{norm}(p)$ inside the verifier that trims whitespace, lowercases keys, and strips/standardizes leading \texttt{\$.} prefixes so that predictions like \texttt{retries} match ground truth \texttt{\$.retries}.
+
+\paragraph{v3 Refinements (Core vs.\ Compatibility).}
+Our v3 revision introduces three core algorithmic and data improvements: (i) \emph{payload-grounded anti-hallucination checking} (\texttt{--use-payload-check}), penalizing predicted JSON keys absent from the input payload (exempting \texttt{ConstraintDrop} where the defective key is intentionally omitted); (ii) \emph{consistent alpha-renaming} in \texttt{src/fault\_injector.py}, adding word-boundary regex renaming of \texttt{spec\_description} alongside \texttt{payload} keys and passing pre-mutation \texttt{full\_keys} so dropped required keys preserve non-null \texttt{location} annotations; and (iii) a rotating prefix pool (\texttt{field\_}, \texttt{col\_}, \texttt{attr\_}, \texttt{k\_}, \texttt{prop\_}) at 85\% training renaming probability. Separately, for compatibility with \texttt{Qwen/Qwen3-4B-Instruct-2507} (a non-thinking variant whose chat template collides \texttt{<think>} into \texttt{<tool\_call>}), we switch the prompt reasoning tag from \texttt{<think>} to a one-sentence \texttt{<analysis>} tag (the verifier accepts both for backward compatibility) and enable \texttt{attn\_implementation="sdpa"} on CUDA.
 
 \subsection{On-Demand Scaffolding}
 \label{sec:scaffolding}
@@ -300,15 +303,94 @@ Consistent with token-limit truncation under schema shift, average inference lat
 \paragraph{Key Memorization and Localization Collapse Under OOD Shift.}
 While binary defect detection generalizes robustly under key renaming at \texttt{step\_1200} ($74.9\% \to 67.4\%$ F1), type-gated normalized localization collapses from 30.0\% ID to 2.9\% OOD (and from 25.7\% to 2.9\% at \texttt{step\_400}). Sample inspection confirms that when uncertain, the model occasionally defaults to frequent training-set keys such as \texttt{tax\_exempt}. Stronger schema-key randomization during both SFT and RLVR remains the most direct lever for closing this gap.
 
+\subsection{v3 Extension: Qwen3-4B, Consistent Alpha-Renaming, and Real-World APIs}
+\label{sec:v3_results}
+
+\paragraph{Diagnosing the Alpha-Renaming Specification Mismatch.}
+Before updating \texttt{src/fault\_injector.py}, our initial 600-step v3 run on \texttt{Qwen/Qwen3-4B-Instruct-2507} (\texttt{lr}=$5\times10^{-6}$, $\beta=0.02$) exhibited persistently inflated training FPR (mean 87.1\%, pegging $\lambda$ at $\lambda_{\max}=4.000$ by step 210) and near-zero policy drift (mean $\mathrm{KL}=0.0039$, zero loss on 51/61 logged windows). Diagnostic evaluation on the legacy \texttt{ood\_renamed\_300.jsonl} split revealed two root data bugs: (i) \texttt{payload} keys were renamed (\texttt{field\_0}--\texttt{field\_5}) while \texttt{spec\_description} retained original field names, causing the critic to flag all 90/90 valid OOD payloads as defective (40 \texttt{SchemaDrift}, 50 \texttt{ConstraintDrop}); and (ii) post-mutation key mapping left dropped required \texttt{ConstraintDrop} keys unmapped, yielding \texttt{location=null} on 63 OOD and 543 training rows. Fixing both bugs produced audited datasets (\texttt{synth\_train\_3000\_v3\_fixed.jsonl} and \texttt{ood\_renamed\_v2\_300.jsonl}) with zero null defect locations and 100\% spec-to-payload key agreement. On \texttt{ood\_renamed\_v2\_300.jsonl}, base \texttt{Qwen3-4B} FPR immediately dropped from 100.0\% (legacy broken split) to 14.44\%, and localization EM jumped from 19.05\% to 68.57\%.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{training_curves_v3_qwen3_4b.pdf}
+\caption{600-step v3 training dynamics on \texttt{Qwen/Qwen3-4B-Instruct-2507} comparing the legacy broken-spec split (purple, $\lambda$ saturated at $4.000$) against the fixed consistent alpha-renaming split (green, FPR dropping from $11.1\%$ in steps 1--300 to $6.3\%$ in steps 301--600 with $\lambda$ stabilizing near $0.96$).}
+\label{fig:training_curves_v3}
+\end{figure*}
+
+\paragraph{Real-World API Evaluation Split.}
+To test generalization beyond synthetic domains, we constructed \texttt{data/real\_api\_eval\_200.jsonl} via \texttt{src/build\_real\_eval.py}, streaming schema-valid OpenAI-style function-calling pairs from \texttt{Archangel-system/glaive-function-calling-v2-openai-native} across 111 distinct API schemas ($n=200$: 60 \texttt{NONE}, 46 \texttt{SchemaDrift}, 48 \texttt{ConstraintDrop}, 46 \texttt{BoundaryTrap}).
+
+\paragraph{Base vs.\ Constrained Scaf-GRPO v3-fixed.}
+Figure~\ref{fig:training_curves_v3} contrasts the broken and fixed v3 runs. On the fixed split (\texttt{lr}=$1\times10^{-5}$, $\beta=0.01$, 600 steps), training reward improves from 0.788 (steps 1--300) to 0.815 (steps 301--600), training localization EM climbs from 72.90\% to 76.67\%, and batch clean FPR drops nearly in half from 11.11\% to 6.30\% while $\lambda$ settles cleanly around 0.958 (range $[0.430, 1.005]$). Table~\ref{tab:v3_results} reports held-out results comparing untuned base \texttt{Qwen3-4B-Instruct-2507}, the legacy broken v3 run, and clean v3-fixed. Because base \texttt{Qwen3-4B} is already much stronger than \texttt{Llama-3.2-3B-Instruct}, we attribute the large jump over v2 primarily to the backbone upgrade and isolate the incremental contribution of Constrained Scaf-GRPO relative to the untuned \texttt{Qwen3-4B} baseline.
+
+\begin{table}[t]
+\centering
+\caption{v3 \texttt{Qwen/Qwen3-4B-Instruct-2507} evaluation comparing untuned base (\texttt{--adapter-dir none}), legacy broken v3 (600 steps), and clean v3-fixed (600 steps) across ID ($n=300$), fixed OOD ($n=300$), legacy broken OOD ($n=300$, diagnostic only), and real-world API traces ($n=200$, 111 schemas). Hallucinated key rate is 0.00\% across all rows.}
+\label{tab:v3_results}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Split} & \textbf{Variant} & \textbf{Parse} & \textbf{F1} & \textbf{FPR}$\downarrow$ & \textbf{Type EM} & \textbf{Loc.\ EM (norm)} \\
+\midrule
+ID ($n=300$)       & Base (\texttt{none}) & \textbf{100.0\%} & 83.52\%          & 2.22\%          & \textbf{70.48\%} & 68.57\% \\
+ID ($n=300$)       & v3 (broken spec)     & \textbf{100.0\%} & 82.87\%          & 2.22\%          & 70.00\%          & \textbf{69.05\%} \\
+ID ($n=300$)       & v3-fixed (600 steps) & \textbf{100.0\%} & \textbf{83.75\%} & \textbf{1.11\%} & 70.00\%          & 68.57\% \\
+\midrule
+OOD (legacy)       & v3 (broken spec)     & 100.0\%          & 82.35\%          & 100.0\%         & 54.76\%          & 19.05\% \\
+\midrule
+OOD-v2 ($n=300$)   & Base (\texttt{none}) & 99.67\%          & 84.16\%          & \textbf{14.44\%} & 71.90\%          & 68.57\% \\
+OOD-v2 ($n=300$)   & v3-fixed (600 steps) & \textbf{100.0\%} & \textbf{84.62\%} & 16.67\%          & \textbf{75.24\%} & \textbf{71.90\%} \\
+\midrule
+Real API ($n=200$) & Base (\texttt{none}) & 93.00\%          & 91.12\%          & \textbf{1.67\%} & 80.00\%          & 80.00\% \\
+Real API ($n=200$) & v3 (broken spec)     & 94.00\%          & 91.95\%          & \textbf{1.67\%} & 81.43\%          & 81.43\% \\
+Real API ($n=200$) & v3-fixed (600 steps) & \textbf{94.50\%} & \textbf{92.37\%} & \textbf{1.67\%} & \textbf{82.14\%} & \textbf{82.14\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Per-fault-type Type EM / normalized Loc.\ EM on \texttt{Qwen/Qwen3-4B-Instruct-2507} (Base vs.\ clean v3-fixed). Gains concentrate on the hardest categories: OOD-v2 \texttt{ConstraintDrop} ($+5.8$ pp) and Real API \texttt{BoundaryTrap} ($+6.5$ pp).}
+\label{tab:v3_per_type}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Split} & \textbf{Fault Type} & \textbf{$n$} & \textbf{Base (Type / Loc)} & \textbf{v3-fixed (Type / Loc)} \\
+\midrule
+ID       & \texttt{SchemaDrift}    & 70 & 100.0\% / 100.0\% & 100.0\% / 100.0\% \\
+ID       & \texttt{BoundaryTrap}   & 70 & 88.6\% / 87.1\%   & \textbf{90.0\% / 88.6\%} \\
+ID       & \texttt{ConstraintDrop} & 70 & \textbf{22.9\% / 18.6\%} & 20.0\% / 17.1\% \\
+ID       & \texttt{NONE} (VALID)   & 90 & 97.8\% (2 FP)     & \textbf{98.9\% (1 FP)} \\
+\midrule
+OOD-v2   & \texttt{SchemaDrift}    & 70 & 91.4\% / 91.4\%   & \textbf{92.9\% / 92.9\%} \\
+OOD-v2   & \texttt{BoundaryTrap}   & 70 & 87.1\% / 87.1\%   & \textbf{90.0\% / 90.0\%} \\
+OOD-v2   & \texttt{ConstraintDrop} & 70 & 37.1\% / 27.1\%   & \textbf{42.9\% / 32.9\%} \\
+OOD-v2   & \texttt{NONE} (VALID)   & 90 & \textbf{84.4\% (13 FP)} & 83.3\% (15 FP) \\
+\midrule
+Real API & \texttt{SchemaDrift}    & 46 & 95.7\% / 95.7\%   & 95.7\% / 95.7\% \\
+Real API & \texttt{ConstraintDrop} & 48 & 95.8\% / 95.8\%   & 95.8\% / 95.8\% \\
+Real API & \texttt{BoundaryTrap}   & 46 & 47.8\% / 47.8\%   & \textbf{54.3\% / 54.3\%} \\
+Real API & \texttt{NONE} (VALID)   & 60 & 98.3\% (1 FP)     & 98.3\% (1 FP) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:v3_per_type} exposes two complementary failure modes across synthetic and real API schemas. On ID payloads, \texttt{Qwen3-4B} struggles on prose-listed \texttt{ConstraintDrop} (20.0\% Type EM), whereas on real API schemas with explicit \texttt{Required:} lists it reaches 95.8\%. Conversely, on real API \texttt{BoundaryTrap} cases where non-negativity is implicit rather than explicitly stated in the schema, all 11 unparsed v3-fixed outputs (down from 14 in base) correctly detect the negative value, predict \texttt{"fault\_type": "BoundaryTrap"}, and localize the field, yet emit a contradictory \texttt{"verdict": "VALID"}, which the verifier rightly rejects. On OOD-v2, all 15 false positives stem from \texttt{ConstraintDrop} (11) and \texttt{BoundaryTrap} (4), with zero \texttt{SchemaDrift} false alarms.
+
 % ============================================================================
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 
 \paragraph{Limitations.}
-First, all training and evaluation splits are synthetically generated via deterministic mutation rules; validating on a hand-curated corpus of real-world JSON API payloads remains essential prior to production deployment. Second, while Constrained Scaf-GRPO sharply reduces clean-input FPR relative to SFT, strict satisfaction of $\tau \le 5\%$ together with high recall remains incomplete at 1,200 steps (13.3\% ID / 26.7\% OOD FPR), suggesting that a larger dual step size $\eta$ or longer convergence horizon is warranted. Third, the 128-token generation budget triggers truncation on ${\sim}15$ OOD samples at \texttt{step\_1200}; evaluating with a higher token cap (e.g., 256 tokens) is left for future work. Fourth, our evaluation focuses on a single 3B backbone (\texttt{Llama-3.2-3B-Instruct}); testing across larger models, alternative model families, and multi-seed variance runs remains open.
+First, while v3 adds a 200-sample real-world API benchmark (111 schemas) and a second backbone (\texttt{Qwen3-4B-Instruct-2507}), completing the matched \texttt{Llama-3.2-3B-Instruct} v3-fixed run and isolating component ablations (\texttt{--no-scaffold} and \texttt{--scalarize}) remain open. Second, although v3-fixed achieves $\tau \le 5\%$ FPR on both ID (1.11\%) and real APIs (1.67\%), OOD-v2 clean FPR remains at 16.67\% (15/90), indicating that a slightly larger dual step size $\eta$ or longer horizon is warranted under alpha-renaming. Third, 11 of 200 real-API outputs still fail strict parsing due to self-contradictory \texttt{VALID}+\texttt{BoundaryTrap} JSON verdicts on implicit numeric bounds. Fourth, all results reflect single-seed runs; multi-seed confidence intervals are left for follow-on work.
 
 \paragraph{Conclusion.}
-We presented Constrained Scaf-GRPO, a single-GPU RLVR method for training 3B-parameter JSON pre-mortem critics under an explicit false-positive budget. By pairing on-demand fault-type scaffolding with decoupled Lagrangian advantage normalization, v1 eliminates ID JSON formatting errors (100.0\% parse rate) and cuts clean-input FPR by 42.3 percentage points ID ($54.5\% \to 12.2\%$) and 47.8 percentage points OOD ($100.0\% \to 52.2\%$) on a single T4 GPU. Our extended v2 ablation demonstrates that in-verifier JSONPath normalization, 35\% key renaming, and a frozen-reference KL anchor scale cleanly to 1,200 steps on an A10G, reaching 74.9\% ID F1 with 13.3\% ID FPR and lowering OOD FPR to 26.7\% (67.4\% F1). Future work will prioritize schema-agnostic localization training, grammar-constrained decoding or tighter format rewards to eliminate plain-text OOD slips, and evaluation on real-world API traces.
+We presented Constrained Scaf-GRPO, a single-GPU RLVR method for training compact JSON pre-mortem critics under an explicit false-positive budget. On \texttt{Llama-3.2-3B-Instruct}, pairing on-demand fault-type scaffolding with decoupled Lagrangian advantage normalization cuts clean-input FPR sharply relative to SFT (54.5\% $\to$ 12.2\% ID in v1; 100.0\% $\to$ 26.7\% OOD and 74.9\% ID F1 in v2 at 1,200 steps). In v3, we corrected two alpha-renaming bugs (consistent \texttt{spec\_description} renaming and non-null dropped-key locations), added payload-grounded anti-hallucination checking, and evaluated \texttt{Qwen/Qwen3-4B-Instruct-2507} on both fixed OOD and real-world API traces—halving ID FPR to 1.11\%, lifting fixed-OOD Loc.\ EM from 68.57\% to 71.90\% (\texttt{ConstraintDrop} $+5.8$ pp), and reaching 92.37\% F1 and 82.14\% Loc.\ EM on real APIs (1.67\% FPR, 0.0\% hallucinations).
 
 \section*{Acknowledgments}
 A large language model was used strictly as an editing and formatting utility (e.g., LaTeX cleanup and prose tightening). The author designed, implemented, and executed all experiments, and takes full responsibility for all code, metrics, claims, and citations.
@@ -326,30 +408,29 @@ Table~\ref{tab:hyperparams} details the optimization and LoRA configuration used
 
 \begin{table}[h]
 \centering
-\caption{Training hyperparameters for Constrained Scaf-GRPO on a single T4 GPU (FP16) and NVIDIA A10G GPU (BF16, v2 runs).}
+\caption{Training hyperparameters for Constrained Scaf-GRPO across v1/v2 (\texttt{Llama-3.2-3B-Instruct}) and v3-fixed (\texttt{Qwen/Qwen3-4B-Instruct-2507}).}
 \label{tab:hyperparams}
 \small
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{lc}
+\begin{tabular}{lcc}
 \toprule
-\textbf{Hyperparameter} & \textbf{Value} \\
+\textbf{Hyperparameter} & \textbf{v1 / v2 (Llama-3.2-3B)} & \textbf{v3-fixed (Qwen3-4B)} \\
 \midrule
-Base Model & \texttt{Llama-3.2-3B-Instruct} \\
-LoRA Target Modules & \texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj} \\
-LoRA Rank ($r$) / Alpha ($\alpha$) / Dropout & 16 / 32 / 0.05 \\
-Trainable Parameters & 9,175,040 (0.2848\%) \\
-Training Steps ($T$) & 400 (v1, v2) / 1,200 (v2 ext.) \\
-Optimizer / Learning Rate & AdamW / $5 \times 10^{-6}$ \\
-Gradient Clipping & 1.0 \\
-Group Size ($G$) & 4 \\
-Sampling Temperature / Top-$p$ & 0.8 / 0.95 \\
-Max New Tokens & 128 \\
-Target FPR Ceiling ($\tau$) & 0.05 (5.0\%) \\
-Initial Dual Multiplier ($\lambda_0$) & 0.500 \\
-Dual Update Interval ($K$) & 10 steps \\
-Dual Step Size ($\eta$) & 0.2 \\
-KL Coefficient ($\beta$, v2 only) & 0.02 \\
-Key Renaming Rate (v2 training) & 35\% \\
+LoRA Target Modules & \texttt{q/k/v/o\_proj} & \texttt{q/k/v/o\_proj} \\
+LoRA Rank ($r$) / Alpha ($\alpha$) / Dropout & 16 / 32 / 0.05 & 16 / 32 / 0.05 \\
+Trainable Parameters & 9,175,040 (0.2848\%) & 11,796,480 (0.2924\%) \\
+Training Steps ($T$) & 400 (v1, v2) / 1,200 (v2 ext.) & 600 \\
+Optimizer / Learning Rate & AdamW / $5 \times 10^{-6}$ & AdamW / $1 \times 10^{-5}$ \\
+Gradient Clipping & 1.0 & 1.0 \\
+Group Size ($G$) & 4 & 4 \\
+Sampling Temperature / Top-$p$ & 0.8 / 0.95 & 0.8 / 0.95 \\
+Max New Tokens & 128 & 128 \\
+Target FPR Ceiling ($\tau$) & 0.05 (5.0\%) & 0.05 (5.0\%) \\
+Initial Dual Multiplier ($\lambda_0$) & 0.500 & 0.500 \\
+Dual Update Interval ($K$) / $\eta$ & 10 / 0.2 & 10 / 0.2 \\
+KL Coefficient ($\beta$) & 0.02 (v2 only) & 0.01 \\
+Key Renaming Rate (training) & 0\% (v1) / 35\% (v2) & 85\% (consistent spec) \\
+Reasoning Tag / Attention & \texttt{<think>} / default & \texttt{<analysis>} / SDPA \\
 \bottomrule
 \end{tabular}%
 }
