@@ -70,14 +70,26 @@ def key_exists_in_payload(norm_path: Optional[str], payload: Optional[Mapping[st
 def parse_critic_output(text: str) -> Tuple[bool, Optional[Dict[str, object]]]:
     """
     Requires:
-      1. Exactly one <think>...</think> block (non-empty)
-      2. A valid JSON object following </think> with keys: verdict, fault_type, location
+      1. A reasoning block: <think>...</think>, <analysis>...</analysis>, or
+         tokenizer-stripped 'analysis ...' / 'think ...' prefix before JSON
+      2. A valid JSON object following the block with keys: verdict, fault_type, location
     """
+    after_think: Optional[str] = None
     match = THINK_PATTERN.search(text)
-    if not match or not match.group(1).strip():
+    if match and match.group(1).strip():
+        after_think = text[match.end():].strip()
+    else:
+        # Fallback for models/tokenizers (e.g. Llama-3.2-3B) that emit
+        # literal 'analysis ...' or 'analysis ... analysis' without angle brackets
+        stripped = text.strip()
+        if re.match(r"^(?:analysis|think)\b", stripped, re.IGNORECASE):
+            brace_idx = stripped.find("{")
+            if brace_idx > 0:
+                after_think = stripped[brace_idx:].strip()
+
+    if after_think is None:
         return False, None
 
-    after_think = text[match.end():].strip()
     # Strip optional markdown code fences if a model emits them
     after_think = re.sub(r"^```(?:json)?\s*", "", after_think)
     after_think = re.sub(r"\s*```$", "", after_think).strip()
