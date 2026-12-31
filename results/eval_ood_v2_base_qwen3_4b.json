@@ -1,0 +1,5415 @@
+{
+  "metrics": {
+    "parse_rate": 99.66666666666667,
+    "f1": 0.8415584415584416,
+    "precision": 0.9257142857142857,
+    "recall": 0.7714285714285715,
+    "type_em": 71.9047619047619,
+    "loc_em": 68.57142857142857,
+    "loc_em_strict": 68.57142857142857,
+    "hallucination_rate": 0.0,
+    "truncation_rate": 0.3333333333333333,
+    "plain_verdict_recovered": 0,
+    "clean_fpr": 14.444444444444445,
+    "avg_latency_ms": 2379.5457440733003,
+    "max_new_tokens": 128
+  },
+  "results": [
+    {
+      "idx": 1,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3671.4,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the required type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 2,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2681.1,
+      "raw_output": "<analysis>The payload satisfies all required fields and types, but violates the rule that USD orders cannot have field_5=true; here field_1 is \"USD\" and field_5 is false, so the rule is not violated.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 3,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_1"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1877.0,
+      "raw_output": "<analysis>field_1 is a string \"true\" but should be a boolean value</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_1\"}"
+    },
+    {
+      "idx": 4,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2253.8,
+      "raw_output": "<analysis>Field_2 is a string but should be an integer in the range 1..50, violating the type and value constraints.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 5,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2907.5,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is false, so the rule is not triggered; however, field_2 is a string where it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 6,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 4145.1,
+      "raw_output": "<analysis>The field_0 value is 402.16, which is less than 1000, so the rule field_0 > 1000 requires field_3=true does not apply, and field_3=false is acceptable; however, field_4 is a string \"2\" but should be an integer in range 0..5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 7,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1869.3,
+      "raw_output": "<analysis>The value of field_2 is a string, violating the required integer type specification.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 8,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2361.3,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 9,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2781.3,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and constraint rules, including the rule that field_2 must be <= 100 when field_4 is \"free\", but field_2 is 56 which is within bounds.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 10,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2174.3,
+      "raw_output": "<analysis>The payload has a type mismatch in field_2, which is required to be an integer but is given as a string.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 11,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2021.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 12,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2480.9,
+      "raw_output": "<analysis>Field_0 is 3449.27, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 13,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1945.5,
+      "raw_output": "<analysis>The field_0 value is a string instead of a number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 14,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2196.7,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field_1 being SGD (not USD), so the USD restriction on field_5 is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 15,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2116.8,
+      "raw_output": "<analysis>Field_2 value 1010 violates the integer range constraint of 0 to 500.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 16,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2302.1,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is false, so it satisfies the rule despite field_1 being USD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 17,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2845.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that field_4=\"pro\" implies field_2 <= 100, which is violated here since field_2=1107.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 18,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1911.4,
+      "raw_output": "<analysis>The field_0 value is a stringified number, violating the required numeric type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 19,
+      "parsed": false,
+      "truncated": true,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 4947.3,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_4 is \"enterprise\", so the rule does not apply; however, field_2 is 1017 which exceeds the 1..10000 range's upper bound, but the specification only requires 1..10000, so it's within range. All fields are present and correctly typed, and field_0 (1276) is greater than field_2 (1017), satisfying field_0 >= field_2. No"
+    },
+    {
+      "idx": 20,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2950.3,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the field_4 value and the field_2 <= 100 requirement for free tier, though field_4 is \"enterprise\" which is outside the free tier, so the rule is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 21,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2454.5,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 must be at least field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 22,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2193.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field_1 being MYR (not USD), so the USD restriction on field_5 is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 23,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2385.5,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 24,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2034.1,
+      "raw_output": "<analysis>Field_2 is negative, violating the required range of 1 to 10000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 25,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1803.9,
+      "raw_output": "<analysis>The payload lacks the required field_4 field, violating the schema requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 26,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2062.4,
+      "raw_output": "<analysis>Field_0 is negative, violating the numeric range requirement of 1 to 50000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 27,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2416.6,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint requirements, including the conditional rule that field_0=true would prohibit economy field_3, which is not triggered here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 28,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2492.8,
+      "raw_output": "<analysis>Field_0 is 3875.85, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 29,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2236.0,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are correctly typed and within bounds.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 30,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2383.0,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the conditional rule that field_0=true would prohibit economy field_3, which is not triggered here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 31,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2342.4,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and constraints, including the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 32,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1916.0,
+      "raw_output": "<analysis>Field_2 is negative, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 33,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2265.0,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are present with correct types and values.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 34,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2045.1,
+      "raw_output": "<analysis>Field_5 is negative, violating the 0.1 to 500 numeric range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 35,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2259.9,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the required type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 36,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2493.8,
+      "raw_output": "<analysis>Field_0 is 1058.99, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 37,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2222.5,
+      "raw_output": "<analysis>Field_2 is 0, which is outside the required range of 1 to 50, violating the boundary constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 38,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2952.3,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the field_4 value and the field_2 <= 100 requirement for free tier, though field_4 is \"enterprise\" which is outside the free tier, so the rule is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 39,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1991.5,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 40,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2233.1,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is met since field_5 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 41,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2217.1,
+      "raw_output": "<analysis>Field_2 is a string but must be an integer between 1 and 50, violating the type and range constraints.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 42,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2459.6,
+      "raw_output": "<analysis>Field_0 is 0, which violates the rule that field_0 must be at least field_2 (59), making it a constraint violation.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 43,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2800.3,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the required field_0 which is implied to be present and valid given field_2, though it is missing in the candidate\u2014this is a critical omission.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 44,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2803.1,
+      "raw_output": "<analysis>Field_2 is 1837, which exceeds the allowed limit of 100 for the \"free\" tier, but the payload specifies \"enterprise\", so the rule is not triggered and the values are otherwise valid.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 45,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 3529.4,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and value constraints, including the rule that field_4 is \"enterprise\" and field_2 (817) is within the allowed range and less than or equal to 100 for free tier, but since field_4 is not \"free\", the rule does not apply.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 46,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2384.3,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 47,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1884.5,
+      "raw_output": "<analysis>Field_5 is a string \"false\" but should be a boolean value</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 48,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2424.3,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot have field_5=true, which is not applicable here since field_1 is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 49,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2335.5,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and constraints, including the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 50,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2559.1,
+      "raw_output": "<analysis>Field_0 is 9507.29, which is greater than 1000, so field_3 must be true, and it is true\u2014no semantic defect found.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 51,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2489.2,
+      "raw_output": "<analysis>Field_0 is 2526.04, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 52,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2636.5,
+      "raw_output": "<analysis>Field_0 is within valid numeric range and greater than 1000, triggering the rule that requires field_3 to be true, which it is; all fields are correctly typed and within specified bounds.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 53,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2032.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 54,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2506.8,
+      "raw_output": "<analysis>Field_0 is 8956.23, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 55,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2224.6,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the conditional rule that field_0=true would prohibit economy field_3, which is not the case here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 56,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2184.3,
+      "raw_output": "<analysis>The payload satisfies all required fields and types, but the rule about USD orders not allowing field_5=true is not violated since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 57,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2493.0,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot have field_5=true, as field_1 is SGD and field_5 is not present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 58,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1957.1,
+      "raw_output": "<analysis>Field_4 is a negative integer, violating the required range of 0 to 5</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 59,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2127.8,
+      "raw_output": "<analysis>Field_2 is a string when it should be a number, violating the expected type for field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 60,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2456.3,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is set to \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 61,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2106.3,
+      "raw_output": "<analysis>Field_4 is a string when it must be an integer, violating the type constraint for field_4</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 62,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1839.3,
+      "raw_output": "<analysis>Field_4 is negative, violating the required range of 0..5</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 63,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2934.2,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that field_4=\"enterprise\" implies field_2 <= 100, which is violated here since field_2=791.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 64,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3470.4,
+      "raw_output": "<analysis>The payload lacks field_5, which is required by the specification and violates the constraint that USD orders cannot have field_5=true, but since field_1 is MYR, the rule does not apply\u2014however, field_5 is missing entirely, making it a required field omission.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 65,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1961.2,
+      "raw_output": "<analysis>The field_0 value is a string instead of a number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 66,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2155.3,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and business rules, including the USD constraint being irrelevant since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 67,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2041.2,
+      "raw_output": "<analysis>field_0 is a string \"false\" instead of a boolean, violating the required boolean type</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 68,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2268.8,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are present with correct types and values.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 69,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2386.8,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 70,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2378.9,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 71,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2184.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field_1 being MYR (not USD), so the USD restriction on field_5 is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 72,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2339.0,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and constraints, including the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 73,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2187.7,
+      "raw_output": "<analysis>Field_4 is a string \"17\" but must be an integer in range 1..100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 74,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2383.2,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 75,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2233.0,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 76,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2815.1,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is missing, so the constraint is not enforced\u2014this is a missing required field that breaks the business rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 77,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2005.5,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 78,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1924.2,
+      "raw_output": "<analysis>The field_0 value is a stringified number, violating the required numeric type specification.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 79,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1966.8,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the USD condition rule since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 80,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1738.0,
+      "raw_output": "<analysis>Field_2 is a string where an integer is required</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 81,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2468.9,
+      "raw_output": "<analysis>Field_0 is 8714.9, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 82,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1886.5,
+      "raw_output": "<analysis>Field_4 is negative, violating the required range of 0 to 5</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 83,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2999.9,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that field_4 is \"free\" and field_2 <= 100, which is violated here since field_2 is 296.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 84,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2197.5,
+      "raw_output": "<analysis>The payload lacks the required field_3, which is mandatory per specification and violates the constraint that all fields must be present.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 85,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2974.7,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the field_4 value and the field_2 <= 100 requirement for free tier, though field_4 is \"enterprise\" which is outside the free tier, so the rule is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 86,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2078.1,
+      "raw_output": "<analysis>Field_2 exceeds the maximum allowed value of 50, violating the 0..50 constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 87,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1961.5,
+      "raw_output": "<analysis>The field_0 value is a string instead of a number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 88,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2572.6,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and constraint rules, including the conditional rule that field_2 <= 100 for free tier, which is not triggered since field_4 is \"enterprise\".</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 89,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2234.9,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint requirements, including the conditional rule that field_0=true would prohibit economy field_3, which is not the case here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 90,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1954.7,
+      "raw_output": "<analysis>Field_0 is negative, violating the requirement for field_0 to be greater than zero</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 91,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1999.2,
+      "raw_output": "<analysis>The field_4 value is negative, violating the required range of 1 to 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 92,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3257.9,
+      "raw_output": "<analysis>The payload satisfies all required fields and types, with field_0 missing but not required, field_1 is valid, field_4 and field_2 are within bounds, and field_5 is true but field_1 is not USD, so the USD constraint is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 93,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2235.1,
+      "raw_output": "<analysis>Field_2 is a string but must be an integer between 1 and 50, violating the type and range constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 94,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1927.6,
+      "raw_output": "<analysis>Field_2 is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 95,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2276.4,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the expected type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 96,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3242.9,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is false, so this rule is satisfied; however, field_4 is a string \"10\" instead of an integer, which is a type mismatch.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 97,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2122.4,
+      "raw_output": "<analysis>Field_2 is 0, which violates the required range of 1..50 for field_2.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 98,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1772.5,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 99,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3280.1,
+      "raw_output": "<analysis>The payload violates the rule that field_0=true cannot use economy field_3, but since field_3 is \"standard\", this rule is not triggered\u2014however, field_2 is out of range (1..50) and exceeds the maximum allowed value.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 100,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2163.1,
+      "raw_output": "<analysis>Missing field_0, which is required and must be a number between 1 and 50000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 101,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1658.2,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the USD condition rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 102,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2618.1,
+      "raw_output": "<analysis>Field_2 is 1922, which exceeds the limit of 100 for the \"free\" tier, but the payload has \"pro\" tier, so the rule is not violated</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 103,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2197.4,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types and constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 104,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2391.5,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 105,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1921.7,
+      "raw_output": "<analysis>Field_2 is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 106,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1665.3,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the USD condition rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 107,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2352.0,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and constraints, including the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 108,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2395.7,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 109,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2348.3,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 >= field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 110,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3247.7,
+      "raw_output": "<analysis>Field_2 value 1004 violates the required range of 1 to 50, and field_0 is true with field_3 set to \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 111,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1985.3,
+      "raw_output": "<analysis>Field_4 is a negative integer, violating the required range of 0 to 5</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 112,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2244.4,
+      "raw_output": "<analysis>Field_2 is 0, which is outside the required range of 1 to 50, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 113,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 3602.6,
+      "raw_output": "<analysis>Field_2 is 1592, which exceeds the limit of 100 specified in the rule for free tier, and field_4 is \"enterprise\", which does not satisfy the free tier condition, violating the rule that free field_4 requires field_2 <= 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 114,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1867.9,
+      "raw_output": "<analysis>Field_0 is a stringified number, violating the required numeric type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 115,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2410.8,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and the conditional rule where field_0 > 1000 implies field_3=true, which is satisfied here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 116,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2021.3,
+      "raw_output": "<analysis>Field_4 is a string instead of an integer, violating the required type for field_4</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 117,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2189.5,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are present and correctly typed.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 118,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2225.8,
+      "raw_output": "<analysis>The field_0 value is negative, violating the requirement that field_0 must be at least field_2, which is positive.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 119,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2373.7,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 120,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1799.5,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the conditional restriction on field_0 and field_3.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 121,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2239.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field_1 being MYR (not USD), so the USD restriction on field_5 is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 122,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2568.7,
+      "raw_output": "<analysis>Field_0 is within valid numeric range and greater than 1000, triggering the rule that requires field_3 to be true, which it is; all fields are present and correctly typed.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 123,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2034.1,
+      "raw_output": "<analysis>The field_2 value exceeds the allowed range of 0 to 50, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 124,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2381.6,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 125,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2385.1,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 126,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2260.5,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are present with correct types and values.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 127,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2807.5,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is missing, so the constraint is not enforced\u2014this is a missing required field that breaks the business rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 128,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2110.1,
+      "raw_output": "<analysis>Field_5 is negative, violating the required range of 100 to 30000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 129,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2269.9,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that USD orders cannot have field_5=true, since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 130,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2157.3,
+      "raw_output": "<analysis>All required fields are present, types are correct, values are within bounds, and the USD constraint is not violated since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 131,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1694.4,
+      "raw_output": "<analysis>Field_3 is missing, violating the required field presence</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 132,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3919.9,
+      "raw_output": "<analysis>Field_2 is 313, which exceeds the limit of 100 for the \"free\" tier, but the payload has \"pro\" tier, so the rule is not violated; however, the rule specifies field_2 <= 100 only for \"free\", and \"pro\" has no such restriction\u2014thus, the constraint is not applicable.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 133,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2418.2,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the conditional rule that field_0=true would prohibit economy field_3, which is not applicable here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 134,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2002.3,
+      "raw_output": "<analysis>Field_5 exceeds the maximum allowed value of 500, violating the numeric boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 135,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3110.5,
+      "raw_output": "<analysis>The field_2 value is 0, which violates the required range of 1 to 10000, and also violates the rule that field_2 must be <= 100 when field_4 is \"free\".</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 136,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2042.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 137,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2182.5,
+      "raw_output": "<analysis>Field_4 value 1002 violates the constraint that field_4 must be in range 0..5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 138,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2497.6,
+      "raw_output": "<analysis>Field_0 is 9694.39, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 139,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2414.5,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint requirements, including the conditional rule that field_0=true would prohibit economy field_3, which is not triggered here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 140,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2496.7,
+      "raw_output": "<analysis>Field_0 is 6707.78, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 141,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2026.9,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 0 to 500</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 142,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1652.5,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the USD condition rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 143,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1686.4,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and business rules, including the USD constraint check.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 144,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2174.2,
+      "raw_output": "<analysis>The payload lacks the required field_3, which is mandatory per specification and violates the constraint that all fields must be present.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 145,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2801.1,
+      "raw_output": "<analysis>Field_0 is 4052.23, which is greater than 1000, so field_3 must be true, and it is true; all fields are present and within specified types and ranges.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 146,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2491.2,
+      "raw_output": "<analysis>Field_0 is 3702.35, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 147,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2692.4,
+      "raw_output": "<analysis>The payload satisfies all field types and ranges, but violates the rule that USD orders cannot have field_5=true; here field_1 is \"USD\" and field_5 is false, so the rule is not violated.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 148,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2510.7,
+      "raw_output": "<analysis>Field_0 is 9733.43, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 149,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2153.1,
+      "raw_output": "<analysis>Field_4 is a string \"5\" but must be an integer between 1 and 100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 150,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2499.2,
+      "raw_output": "<analysis>The payload sets field_0 to true and uses field_3 as \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 151,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1686.9,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the currency-specific rule for field_5.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 152,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1959.8,
+      "raw_output": "<analysis>Field_5 exceeds the upper bound of 500, violating the numeric range constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 153,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2454.1,
+      "raw_output": "<analysis>The payload violates the constraint that USD orders cannot have field_5=true, but since field_1 is MYR, this rule does not apply, and all field types and ranges are satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 154,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2374.1,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 155,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3424.7,
+      "raw_output": "<analysis>The field_2 value is 0, which violates the required range of 1 to 10000 and also breaks the rule that field_2 must be at most 100 in the \"free\" tier, even though field_4 is \"pro\".</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 156,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2086.2,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being economy is not triggered, and all fields are present and correctly typed.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 157,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2425.0,
+      "raw_output": "<analysis>Field_0 is within valid range and greater than 1000, so field_3 must be true, which it is; all fields are correctly typed and within constraints.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 158,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2426.0,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint requirements, including the conditional rule that field_0=true would prohibit economy field_3, which is not triggered here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 159,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2031.8,
+      "raw_output": "<analysis>Field_5 is negative, violating the 0.1 to 500 numeric range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 160,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2337.6,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 >= field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 161,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3333.7,
+      "raw_output": "<analysis>Field_2 is 36, which is within 1..10000, and field_4 is \"free\", so the rule field_2 <= 100 is satisfied, but field_0 is missing, violating the required field constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 162,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2246.4,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and value constraints, including the rule that field_4 is \"free\" and field_2 <= 100.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 163,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2425.1,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the conditional rule that field_0=true would prohibit economy field_3, which is not triggered here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 164,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1999.7,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the USD condition being irrelevant since field_1 is not present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 165,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2491.6,
+      "raw_output": "<analysis>Field_0 is 8745.56, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 166,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1992.6,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 167,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1837.8,
+      "raw_output": "<analysis>Field_2 is negative, violating the 0..50 range constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 168,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1768.2,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field types, ranges, and the USD-specific rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 169,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2108.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, as field_1 is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 170,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2305.6,
+      "raw_output": "<analysis>The field_0 value is negative, violating the requirement that field_0 must be at least field_2, which is 12.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 171,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3751.6,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_4 is \"enterprise\", so the rule does not apply; however, field_5 is 0, which violates the requirement of being in range 100..30000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 172,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2233.4,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are correctly typed and within bounds.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 173,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1684.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the currency-specific rule for field_5.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 174,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2959.3,
+      "raw_output": "<analysis>Field_0 is missing, violating the required presence of field_0 (1..50000 num) and thus breaking the constraint that field_0 > 1000 requires field_3=true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 175,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2370.1,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 176,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1913.1,
+      "raw_output": "<analysis>The field_0 value is a stringified number, violating the required numeric type specification.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 177,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2336.6,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 >= field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 178,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2187.1,
+      "raw_output": "<analysis>Field_4 value 1001 violates the constraint that field_4 must be in range 0..5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 179,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2419.1,
+      "raw_output": "<analysis>The payload satisfies all schema and semantic constraints, including the rule that field_0=true would prohibit economy field_3, which is not the case here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 180,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3417.2,
+      "raw_output": "<analysis>Field_2 is 80, which is within 1..10000, field_0 (269) is greater than field_2, field_4 is \"free\", and field_2 (80) is <= 100, satisfying all constraints and rules.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 181,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2761.7,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and constraint rules, including the rule that field_2 must be <= 100 when field_4 is \"free\", but field_2 is 14 which is within bounds.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 182,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1915.9,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and value constraints, including the USD restriction rule since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 183,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2189.6,
+      "raw_output": "<analysis>The payload lacks the required field_3, which is mandatory per specification and violates the constraint that all fields must be present.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 184,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2111.8,
+      "raw_output": "<analysis>The payload satisfies all required fields and types, and since field_0 is false, the constraint about field_3 being economy is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 185,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2935.1,
+      "raw_output": "<analysis>Field_2 is 1468, which exceeds the allowed limit of 100 for the \"free\" tier, but the payload specifies \"enterprise\", so the rule does not apply, and all fields are present and correctly typed.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 186,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2483.0,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 must be at least field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 187,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2566.2,
+      "raw_output": "<analysis>Field_0 is 4920.54, which is greater than 1000, so field_3 must be true, and it is true, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 188,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2390.3,
+      "raw_output": "<analysis>Field_4 is a string \"0\" but should be an integer in range 0..5, violating the required type and value constraints.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 189,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1967.2,
+      "raw_output": "<analysis>The field_0 value is a string instead of a number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 190,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2976.3,
+      "raw_output": "<analysis>Field_0 is missing, violating the required presence of field_0 (1..50000 num) and thus breaking the constraint that field_0 > 1000 requires field_3=true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 191,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1849.3,
+      "raw_output": "<analysis>Field_2 is negative, violating the 0..50 range constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 192,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1929.6,
+      "raw_output": "<analysis>Field_2 is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 193,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2746.8,
+      "raw_output": "<analysis>The payload satisfies all schema, type, and constraint rules, including the rule that field_4=\"free\" requires field_2 <= 100, which is not violated here since field_4 is \"enterprise\".</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 194,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2513.6,
+      "raw_output": "<analysis>Field_0 is 4127.66, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 195,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2196.0,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the field_0=true restriction on field_3, which is not triggered since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 196,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2470.9,
+      "raw_output": "<analysis>Field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 must be at least field_2.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 197,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2002.9,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 198,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1927.0,
+      "raw_output": "<analysis>Field_2 is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 199,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2273.5,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the required type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 200,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2605.6,
+      "raw_output": "<analysis>Field_2 is 1358, which exceeds the limit of 100 for the \"free\" tier, but the payload has \"pro\" tier, so the rule is not violated</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 201,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1690.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the currency-specific rule for field_5.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 202,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2033.5,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 203,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 4001.1,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_4 is \"enterprise\", so the rule does not apply; however, field_0 is 0, which is less than field_2 (1062), violating the requirement that field_0 >= field_2.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 204,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2189.2,
+      "raw_output": "<analysis>The payload lacks the required field_3, which is mandatory per specification and violates the constraint that all fields must be present.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 205,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2648.5,
+      "raw_output": "<analysis>Field_2 is 1905, which exceeds the allowed limit of 100 for the \"free\" tier, but the payload has \"pro\" tier, so the rule is not violated</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 206,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2536.0,
+      "raw_output": "<analysis>Field_0 is 1438.21, which is greater than 1000, so field_3 must be true, and it is\u2014no semantic defect found</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 207,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2376.6,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 208,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2151.7,
+      "raw_output": "<analysis>The field_4 value is a string instead of an integer, violating the required int 0..5 type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 209,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2840.7,
+      "raw_output": "<analysis>Field_2 is 1728, which exceeds the limit of 100 for the \"free\" tier, but the payload has \"enterprise\" which is not restricted by this rule, so the constraint is not violated.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 210,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2535.9,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_2 is 1041.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 211,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1911.2,
+      "raw_output": "<analysis>Field_2 is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 212,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1970.9,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the USD condition being irrelevant since field_1 is missing.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 213,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2571.5,
+      "raw_output": "<analysis>Field_0 is 0, which is not greater than 1000, so the rule requiring field_3=true is not triggered, and field_3=false is acceptable under the condition.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 214,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2385.7,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 215,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2378.4,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"standard\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 216,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2186.4,
+      "raw_output": "<analysis>field_0 is a string \"true\" instead of a boolean true, violating the required type for field_0</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 217,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2186.2,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the field_0=true restriction on field_3, which is not triggered since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 218,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3692.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field_0 being positive, field_1 being a valid currency, field_4 in range 1\u2013100, field_2 in range 0\u201350, and field_5 being a boolean, with no violation of the USD-specific rule since field_1 is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 219,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2218.6,
+      "raw_output": "<analysis>Field_4 value 1013 exceeds the required range of 1..100, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 220,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2030.9,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 221,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2496.9,
+      "raw_output": "<analysis>Field_0 is 8950.16, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 222,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2195.4,
+      "raw_output": "<analysis>The payload satisfies all field types and ranges, but the rule about USD orders not allowing field_5=true is not violated since field_1 is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 223,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1730.9,
+      "raw_output": "<analysis>Field_0 is missing, violating the required boolean field constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 224,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2265.7,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the required type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 225,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2192.2,
+      "raw_output": "<analysis>Field_4 is a string \"15\" but must be an integer in range 1..100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 226,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2920.1,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is false, so the rule is not triggered; however, field_2 is a string where it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 227,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2348.9,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and constraints, including the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 228,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2488.8,
+      "raw_output": "<analysis>Field_0 is 4784.87, which is greater than 1000, so field_3 must be true, and it is, satisfying the rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 229,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2232.7,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is false, so no semantic defect exists in the rule enforcement.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 230,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 4598.3,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be less than or equal to 100 when field_4 is \"free\", as field_2 is 28 which is within bounds but the rule specifies field_2 <= 100, which is satisfied, and field_0 must be at least field_2, which is not met since field_0 is 0 and field_2 is 28.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 231,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2031.9,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 232,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1968.5,
+      "raw_output": "<analysis>Field_0 is negative, violating the requirement for field_0 to be greater than zero</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 233,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3838.8,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_4 is \"enterprise\", so the rule does not apply; however, field_0 is 0, which is less than field_2 (782), violating field_0 >= field_2.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 234,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2391.3,
+      "raw_output": "<analysis>Field_0 is true, but field_3 is \"express\", which violates the rule that field_0=true cannot use economy field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 235,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1915.1,
+      "raw_output": "<analysis>The field_0 value is a stringified number, violating the required numeric type specification.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 236,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2723.8,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_2 is 1721, which exceeds the limit.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 237,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2033.1,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot have field_5=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 238,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2989.3,
+      "raw_output": "<analysis>Field_2 is 77, which is within 1..10000, and field_4 is \"free\", so the rule field_2 <= 100 is satisfied, and all fields are correctly typed and within constraints.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 239,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2412.9,
+      "raw_output": "<analysis>The payload violates the rule that field_5 must be between 100 and 30000, as field_5 is 0.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 240,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2421.8,
+      "raw_output": "<analysis>The payload satisfies all schema and semantic constraints, including the rule that field_0=true would prohibit economy field_3, which is not the case here since field_0 is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 241,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2941.6,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the field_4 value and the field_2 <= 100 requirement for free tier, though field_4 is \"enterprise\" which is outside the free tier, so the rule is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 242,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2229.6,
+      "raw_output": "<analysis>The field_0 value is negative, violating the requirement that field_0 must be at least field_2, which is positive.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 243,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2215.2,
+      "raw_output": "<analysis>Field_2 is 0, which is outside the required range of 1 to 50, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 244,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3766.8,
+      "raw_output": "<analysis>The payload sets field_0 to true and uses \"standard\" for field_3, which violates the rule that field_0=true cannot use economy field_3, though \"standard\" is not economy, so the rule is misinterpreted\u2014field_3 must not be \"economy\" when field_0 is true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 245,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 4198.2,
+      "raw_output": "<analysis>Field_4 is \"pro\", which violates the rule that field_4 must be \"free\" when field_2 <= 100, but field_2 is 1655 which is > 100, so the rule does not apply; however, field_4 must still be one of the allowed values and \"pro\" is valid, so no semantic defect in rule enforcement.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 246,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2107.0,
+      "raw_output": "<analysis>The field_4 value is a string \"0\" but should be an integer between 0 and 5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 247,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2344.2,
+      "raw_output": "<analysis>All fields are present and satisfy their respective types, ranges, and constraints, including the conditional rule that field_0 > 1000 implies field_3=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 248,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1912.1,
+      "raw_output": "<analysis>Field_2 is negative, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 249,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3313.9,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot have field_5=true, but field_5 is false, so this rule is satisfied; however, field_4 is a string \"8\" instead of an integer, which violates the required type for field_4.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 250,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2183.8,
+      "raw_output": "<analysis>The field_5 value is a string \"false\" instead of a boolean, violating the required type for field_5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 251,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2033.7,
+      "raw_output": "<analysis>Field_0 is negative, violating the requirement that field_0 must be at least field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 252,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2450.6,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 must be at least field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 253,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1875.4,
+      "raw_output": "<analysis>USD order has field_5 set to false, satisfying the constraint that USD orders cannot have field_5=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 254,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1759.0,
+      "raw_output": "<analysis>The payload lacks the required field_3 field, violating the schema requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 255,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2452.0,
+      "raw_output": "<analysis>field_0 is a string instead of an integer, violating the required integer type and the constraint that field_0 must be at least field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 256,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2152.4,
+      "raw_output": "<analysis>The field_4 value is a string instead of an integer, violating the required int 0..5 type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 257,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2724.8,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that field_4 is \"free\" and field_2 <= 100, which is true here (64 <= 100).</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 258,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1881.8,
+      "raw_output": "<analysis>USD order has field_5 set to false, satisfying the rule that USD orders cannot have field_5=true</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 259,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2186.9,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and constraint rules, including the conditional requirement that field_0 > 1000 implies field_3=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 260,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1878.1,
+      "raw_output": "<analysis>Field_4 is negative, violating the required range of 0 to 5</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 261,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2180.1,
+      "raw_output": "<analysis>Field_4 is a string \"7\" but must be an integer between 1 and 100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 262,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2030.4,
+      "raw_output": "<analysis>Field_5 is negative, violating the 0.1 to 500 numeric range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 263,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2734.3,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that field_4 is \"free\" and field_2 <= 100, which is true here (32 <= 100).</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 264,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1993.7,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 265,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2305.2,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that field_0=true would prohibit economy field_3, which is not the case here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 266,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3808.1,
+      "raw_output": "<analysis>The payload violates the rule that field_4 \"free\" requires field_2 <= 100, but field_4 is \"enterprise\", so the rule does not apply, and field_2 = 2373 exceeds the 100 limit for \"free\" tier, yet the rule only applies to \"free\", so no violation occurs.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 267,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1958.0,
+      "raw_output": "<analysis>Field_0 is zero, violating the requirement for field_0 to be greater than zero</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 268,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2762.3,
+      "raw_output": "<analysis>The field_2 value is 0, which violates the required range of 1..10000 and also breaks the rule that field_2 <= 100 for free tier.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 269,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2220.6,
+      "raw_output": "<analysis>Field_0 is false, so the constraint about field_3 being \"economy\" is not violated, and all fields are correctly typed and within bounds.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 270,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2018.8,
+      "raw_output": "<analysis>field_0 is a string \"false\" instead of a boolean, violating the required boolean type</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 271,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2497.4,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot have field_5=true, as field_1 is SGD and field_5 is not present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 272,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2104.4,
+      "raw_output": "<analysis>Field_5 is negative, violating the required range of 100 to 30000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 273,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2080.0,
+      "raw_output": "<analysis>The field_5 value is a string instead of an integer, violating the required integer type and range constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 274,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2186.9,
+      "raw_output": "<analysis>Field_4 is a string \"11\" but must be an integer in range 1..100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 275,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2143.5,
+      "raw_output": "<analysis>The field_4 value is a string instead of an integer, violating the required int 0..5 type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 276,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2721.7,
+      "raw_output": "<analysis>The payload satisfies all field types, ranges, and constraints, including the rule that field_4 is \"free\" and field_2 <= 100, which is true here (57 <= 100).</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 277,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2062.1,
+      "raw_output": "<analysis>The field_4 value is a string instead of an integer, violating the required type for field_4.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 278,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2180.8,
+      "raw_output": "<analysis>field_0 is a string \"true\" instead of a boolean true, violating the required type for field_0</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 279,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2170.0,
+      "raw_output": "<analysis>The payload has a type error in field_5, which is expected to be a boolean but is provided as a string.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 280,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1875.9,
+      "raw_output": "<analysis>The field_0 value is a stringified number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 281,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_1"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3492.9,
+      "raw_output": "<analysis>The payload violates the rule that field_4 \"free\" requires field_2 <= 100, but field_4 is \"pro\", so the rule does not apply; however, field_1 is a string \"true\" instead of a boolean, which is a type mismatch.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_1\"}"
+    },
+    {
+      "idx": 282,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1986.6,
+      "raw_output": "<analysis>Field_2 is a negative integer, violating the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 283,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2404.6,
+      "raw_output": "<analysis>Field_2 is missing, violating the required field and cross-field constraint that field_2 must be present and satisfy field_0 >= field_2</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 284,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2228.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including field_1 being MYR (not USD), so the USD restriction on field_5 is not triggered.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 285,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2267.6,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the expected type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 286,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2122.7,
+      "raw_output": "<analysis>The payload lacks field_0, which is required and must be an integer greater than or equal to field_2.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 287,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2053.2,
+      "raw_output": "<analysis>Field_2 is negative, violating the required range of 1 to 50 for an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 288,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2041.8,
+      "raw_output": "<analysis>Field_2 is negative, violating the required range of 1 to 10000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 289,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2937.4,
+      "raw_output": "<analysis>The field_2 value is 0, which violates the required range of 1 to 10000 and also breaks the rule that field_2 must be <= 100 in the free tier.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 290,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2119.0,
+      "raw_output": "<analysis>All fields are present, types are correct, values are within specified ranges, and the USD constraint is not triggered since field_1 is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 291,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2052.9,
+      "raw_output": "<analysis>field_0 is a string \"false\" instead of a boolean, violating the required boolean type</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 292,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2235.7,
+      "raw_output": "<analysis>Field_2 is a string but must be an integer between 1 and 50, violating the type and range constraints</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_2\"}"
+    },
+    {
+      "idx": 293,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3859.3,
+      "raw_output": "<analysis>The payload violates the rule that field_2 must be <= 100 when field_4 is \"free\", but field_4 is \"enterprise\", so the rule does not apply; however, field_0 is 0, which is less than field_2 (330), violating field_0 >= field_2.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_0\"}"
+    },
+    {
+      "idx": 294,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2037.2,
+      "raw_output": "<analysis>Field_5 is negative, violating the 0.1 to 500 numeric range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 295,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3044.2,
+      "raw_output": "<analysis>Field_0 is 562.26, which is not greater than 1000, so the rule requiring field_3=true is not triggered, but field_3 is missing, creating a constraint violation.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 296,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2268.0,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the required type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    },
+    {
+      "idx": 297,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1888.6,
+      "raw_output": "<analysis>Field_4 is negative, violating the required range of 0 to 5</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_4\"}"
+    },
+    {
+      "idx": 298,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2120.3,
+      "raw_output": "<analysis>All fields are present, types are correct, values are within specified ranges, and the USD constraint is not violated since field_1 is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 299,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2007.9,
+      "raw_output": "<analysis>Field_5 exceeds the maximum allowed value of 500, violating the numeric boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.field_5\"}"
+    },
+    {
+      "idx": 300,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.field_3"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2270.8,
+      "raw_output": "<analysis>The value of field_3 is a string \"true\" instead of a boolean true, violating the expected type for field_3.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.field_3\"}"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+Using device: cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:04<32:19,  4.89s/it]Loading weights:   1%|          | 3/398 [00:05<09:15,  1.41s/it]Loading weights:   1%|          | 4/398 [00:05<06:53,  1.05s/it]Loading weights:   1%|▏         | 5/398 [00:06<05:25,  1.21it/s]Loading weights:   2%|▏         | 9/398 [00:06<02:03,  3.14it/s]Loading weights:   3%|▎         | 11/398 [00:06<01:33,  4.13it/s]Loading weights:   4%|▎         | 14/398 [00:06<01:16,  5.00it/s]Loading weights:   4%|▍         | 15/398 [00:07<01:27,  4.37it/s]Loading weights:   4%|▍         | 16/398 [00:07<01:38,  3.87it/s]Loading weights:   7%|▋         | 27/398 [00:07<00:31, 11.84it/s]Loading weights:   8%|▊         | 31/398 [00:08<00:31, 11.72it/s]Loading weights:   9%|▉         | 36/398 [00:08<00:30, 11.83it/s]Loading weights:  10%|▉         | 38/398 [00:09<00:47,  7.58it/s]Loading weights:  11%|█         | 42/398 [00:09<00:42,  8.46it/s]Loading weights:  12%|█▏        | 47/398 [00:10<00:36,  9.49it/s]Loading weights:  12%|█▏        | 49/398 [00:10<00:53,  6.58it/s]Loading weights:  13%|█▎        | 53/398 [00:11<00:40,  8.49it/s]Loading weights:  14%|█▍        | 55/398 [00:11<00:37,  9.09it/s]Loading weights:  15%|█▍        | 58/398 [00:11<00:38,  8.83it/s]Loading weights:  15%|█▌        | 60/398 [00:12<00:56,  5.94it/s]Loading weights:  16%|█▌        | 64/398 [00:12<00:40,  8.15it/s]Loading weights:  17%|█▋        | 66/398 [00:12<00:37,  8.83it/s]Loading weights:  17%|█▋        | 69/398 [00:13<00:47,  6.95it/s]Loading weights:  18%|█▊        | 71/398 [00:13<00:50,  6.49it/s]Loading weights:  19%|█▉        | 75/398 [00:13<00:36,  8.91it/s]Loading weights:  19%|█▉        | 77/398 [00:14<00:33,  9.53it/s]Loading weights:  20%|██        | 80/398 [00:14<00:36,  8.77it/s]Loading weights:  21%|██        | 82/398 [00:14<00:35,  8.85it/s]Loading weights:  28%|██▊       | 113/398 [00:14<00:06, 46.91it/s]Loading weights:  35%|███▌      | 141/398 [00:14<00:03, 81.50it/s]Loading weights:  42%|████▏     | 168/398 [00:15<00:02, 110.90it/s]Loading weights:  46%|████▋     | 185/398 [00:16<00:05, 38.91it/s] Loading weights:  49%|████▉     | 197/398 [00:16<00:05, 37.89it/s]Loading weights:  52%|█████▏    | 207/398 [00:17<00:07, 24.34it/s]Loading weights:  54%|█████▍    | 214/398 [00:17<00:08, 22.26it/s]Loading weights:  56%|█████▌    | 223/398 [00:18<00:07, 24.13it/s]Loading weights:  57%|█████▋    | 228/398 [00:18<00:07, 21.80it/s]Loading weights:  58%|█████▊    | 232/398 [00:18<00:07, 21.61it/s]Loading weights:  59%|█████▉    | 236/398 [00:19<00:14, 11.36it/s]Loading weights:  60%|██████    | 240/398 [00:20<00:12, 12.48it/s]Loading weights:  61%|██████    | 243/398 [00:20<00:11, 12.93it/s]Loading weights:  62%|██████▏   | 246/398 [00:20<00:14, 10.19it/s]Loading weights:  62%|██████▏   | 248/398 [00:21<00:15,  9.51it/s]Loading weights:  63%|██████▎   | 251/398 [00:21<00:13, 10.56it/s]Loading weights:  64%|██████▎   | 253/398 [00:21<00:13, 10.91it/s]Loading weights:  64%|██████▍   | 256/398 [00:21<00:14,  9.52it/s]Loading weights:  65%|██████▍   | 258/398 [00:22<00:22,  6.09it/s]Loading weights:  66%|██████▌   | 262/398 [00:22<00:16,  8.36it/s]Loading weights:  66%|██████▋   | 264/398 [00:22<00:14,  8.95it/s]Loading weights:  67%|██████▋   | 267/398 [00:23<00:15,  8.41it/s]Loading weights:  68%|██████▊   | 269/398 [00:24<00:23,  5.59it/s]Loading weights:  69%|██████▊   | 273/398 [00:24<00:15,  7.95it/s]Loading weights:  69%|██████▉   | 275/398 [00:24<00:14,  8.61it/s]Loading weights:  70%|██████▉   | 278/398 [00:24<00:14,  8.15it/s]Loading weights:  70%|███████   | 280/398 [00:25<00:19,  6.14it/s]Loading weights:  73%|███████▎  | 291/398 [00:25<00:06, 15.69it/s]Loading weights:  78%|███████▊  | 311/398 [00:25<00:02, 35.99it/s]Loading weights:  80%|████████  | 319/398 [00:25<00:01, 39.71it/s]Loading weights:  82%|████████▏ | 326/398 [00:26<00:04, 17.96it/s]Loading weights:  83%|████████▎ | 331/398 [00:27<00:04, 16.58it/s]Loading weights:  84%|████████▍ | 335/398 [00:28<00:05, 11.54it/s]Loading weights:  86%|████████▋ | 344/398 [00:28<00:03, 15.47it/s]Loading weights:  88%|████████▊ | 350/398 [00:28<00:02, 18.72it/s]Loading weights:  89%|████████▉ | 355/398 [00:28<00:02, 20.80it/s]Loading weights:  90%|█████████ | 359/398 [00:29<00:02, 13.65it/s]Loading weights:  91%|█████████ | 362/398 [00:29<00:02, 12.35it/s]Loading weights:  92%|█████████▏| 366/398 [00:30<00:02, 11.61it/s]Loading weights:  92%|█████████▏| 368/398 [00:30<00:03,  7.64it/s]Loading weights:  93%|█████████▎| 372/398 [00:30<00:02,  9.50it/s]Loading weights:  95%|█████████▍| 378/398 [00:31<00:01, 12.39it/s]Loading weights:  95%|█████████▌| 380/398 [00:31<00:01, 10.65it/s]Loading weights:  96%|█████████▌| 383/398 [00:31<00:01, 11.60it/s]Loading weights:  97%|█████████▋| 385/398 [00:31<00:01, 11.73it/s]Loading weights:  97%|█████████▋| 388/398 [00:32<00:00, 12.82it/s]Loading weights: 100%|██████████| 398/398 [00:32<00:00, 12.39it/s]
+trainable params: 11,796,480 || all params: 4,034,264,576 || trainable%: 0.2924
+step    1/600 | loss=+0.0000 | R=1.000 | loc_em=100.0% | fpr=0.0% | lam=0.500 | kl=0.0000 | scaf=False
+step   10/600 | loss=+0.0000 | R=0.809 | loc_em=77.5% | fpr=0.0% | lam=0.490 | kl=0.0093 | scaf=False
+step   20/600 | loss=+0.0000 | R=0.847 | loc_em=82.5% | fpr=0.0% | lam=0.480 | kl=0.0045 | scaf=False
+step   30/600 | loss=+0.0000 | R=0.753 | loc_em=70.0% | fpr=0.0% | lam=0.470 | kl=0.0098 | scaf=False
+step   40/600 | loss=-0.0020 | R=0.767 | loc_em=70.0% | fpr=0.0% | lam=0.460 | kl=0.0071 | scaf=False
+step   50/600 | loss=+0.0000 | R=0.860 | loc_em=80.0% | fpr=0.0% | lam=0.450 | kl=0.0000 | scaf=False
+step   60/600 | loss=+0.0000 | R=0.859 | loc_em=82.5% | fpr=0.0% | lam=0.440 | kl=0.0078 | scaf=False
+step   70/600 | loss=+0.0020 | R=0.787 | loc_em=75.0% | fpr=0.0% | lam=0.430 | kl=0.0039 | scaf=False
+step   80/600 | loss=+0.0039 | R=0.759 | loc_em=70.0% | fpr=100.0% | lam=0.620 | kl=0.0022 | scaf=False
+step   90/600 | loss=+0.0000 | R=0.779 | loc_em=67.5% | fpr=0.0% | lam=0.610 | kl=0.0022 | scaf=False
+step  100/600 | loss=-0.0039 | R=0.760 | loc_em=70.0% | fpr=0.0% | lam=0.600 | kl=0.0043 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_qwen3_4b/step_100
+step  110/600 | loss=+0.0000 | R=0.894 | loc_em=87.5% | fpr=0.0% | lam=0.590 | kl=0.0066 | scaf=False
+step  120/600 | loss=+0.0000 | R=0.659 | loc_em=55.0% | fpr=25.0% | lam=0.630 | kl=0.0062 | scaf=False
+step  130/600 | loss=+0.0547 | R=0.769 | loc_em=70.0% | fpr=15.0% | lam=0.650 | kl=0.0166 | scaf=False
+step  140/600 | loss=+0.0000 | R=0.954 | loc_em=95.0% | fpr=4.2% | lam=0.648 | kl=0.0042 | scaf=False
+step  150/600 | loss=+0.0898 | R=0.704 | loc_em=60.0% | fpr=75.0% | lam=0.788 | kl=0.0137 | scaf=False
+step  160/600 | loss=+0.0000 | R=0.826 | loc_em=80.0% | fpr=0.0% | lam=0.778 | kl=0.0032 | scaf=False
+step  170/600 | loss=+0.0000 | R=0.682 | loc_em=60.0% | fpr=12.5% | lam=0.793 | kl=0.0124 | scaf=False
+step  180/600 | loss=+0.0000 | R=0.929 | loc_em=85.0% | fpr=0.0% | lam=0.783 | kl=0.0052 | scaf=False
+step  190/600 | loss=+0.0000 | R=0.830 | loc_em=80.0% | fpr=12.5% | lam=0.798 | kl=0.0265 | scaf=False
+step  200/600 | loss=+0.0000 | R=0.552 | loc_em=40.0% | fpr=50.0% | lam=0.888 | kl=0.0144 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_qwen3_4b/step_200
+step  210/600 | loss=+0.0137 | R=0.738 | loc_em=67.5% | fpr=5.0% | lam=0.888 | kl=0.0139 | scaf=False
+step  220/600 | loss=+0.0000 | R=0.674 | loc_em=60.0% | fpr=0.0% | lam=0.878 | kl=0.0385 | scaf=False
+step  230/600 | loss=+0.0215 | R=0.696 | loc_em=62.5% | fpr=16.7% | lam=0.902 | kl=0.0075 | scaf=False
+step  240/600 | loss=+0.0000 | R=0.710 | loc_em=65.0% | fpr=6.2% | lam=0.904 | kl=0.0150 | scaf=False
+step  250/600 | loss=+0.0000 | R=0.800 | loc_em=70.0% | fpr=6.2% | lam=0.904 | kl=0.0000 | scaf=False
+step  260/600 | loss=+0.0000 | R=0.872 | loc_em=85.0% | fpr=0.0% | lam=0.894 | kl=0.0019 | scaf=False
+step  270/600 | loss=+0.0000 | R=0.568 | loc_em=45.0% | fpr=10.0% | lam=0.904 | kl=0.0227 | scaf=False
+step  280/600 | loss=+0.0000 | R=0.851 | loc_em=82.5% | fpr=0.0% | lam=0.894 | kl=0.0031 | scaf=False
+step  290/600 | loss=+0.0000 | R=0.943 | loc_em=90.0% | fpr=0.0% | lam=0.884 | kl=0.0055 | scaf=False
+step  300/600 | loss=-0.0137 | R=0.795 | loc_em=75.0% | fpr=6.2% | lam=0.887 | kl=0.0100 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_qwen3_4b/step_300
+step  310/600 | loss=+0.0000 | R=0.724 | loc_em=67.5% | fpr=8.3% | lam=0.893 | kl=0.0018 | scaf=False
+step  320/600 | loss=-0.0078 | R=0.774 | loc_em=70.0% | fpr=0.0% | lam=0.883 | kl=0.0066 | scaf=False
+step  330/600 | loss=+0.0000 | R=0.649 | loc_em=52.5% | fpr=0.0% | lam=0.873 | kl=0.0148 | scaf=False
+step  340/600 | loss=+0.0088 | R=0.639 | loc_em=57.5% | fpr=12.5% | lam=0.888 | kl=0.0122 | scaf=False
+step  350/600 | loss=+0.0000 | R=0.809 | loc_em=77.5% | fpr=12.5% | lam=0.903 | kl=0.0228 | scaf=False
+step  360/600 | loss=+0.0000 | R=0.894 | loc_em=87.5% | fpr=20.0% | lam=0.933 | kl=0.0060 | scaf=False
+step  370/600 | loss=+0.0000 | R=0.830 | loc_em=80.0% | fpr=18.8% | lam=0.961 | kl=0.0059 | scaf=False
+step  380/600 | loss=+0.0000 | R=0.766 | loc_em=72.5% | fpr=0.0% | lam=0.951 | kl=0.0271 | scaf=False
+step  390/600 | loss=+0.0000 | R=0.830 | loc_em=80.0% | fpr=6.2% | lam=0.953 | kl=0.0210 | scaf=False
+step  400/600 | loss=+0.0000 | R=0.851 | loc_em=82.5% | fpr=0.0% | lam=0.943 | kl=0.0004 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_qwen3_4b/step_400
+step  410/600 | loss=+0.0000 | R=0.911 | loc_em=90.0% | fpr=5.0% | lam=0.943 | kl=0.0281 | scaf=False
+step  420/600 | loss=+0.0000 | R=0.766 | loc_em=72.5% | fpr=8.3% | lam=0.950 | kl=0.0183 | scaf=False
+step  430/600 | loss=+0.0000 | R=0.625 | loc_em=55.0% | fpr=30.0% | lam=1.000 | kl=0.0137 | scaf=False
+step  440/600 | loss=+0.0000 | R=0.688 | loc_em=60.0% | fpr=0.0% | lam=0.990 | kl=0.0042 | scaf=False
+step  450/600 | loss=+0.0000 | R=0.957 | loc_em=95.0% | fpr=0.0% | lam=0.980 | kl=0.0046 | scaf=False
+step  460/600 | loss=+0.0000 | R=1.000 | loc_em=100.0% | fpr=0.0% | lam=0.970 | kl=0.0000 | scaf=False
+step  470/600 | loss=+0.0000 | R=0.866 | loc_em=82.5% | fpr=12.5% | lam=0.985 | kl=0.0311 | scaf=False
+step  480/600 | loss=+0.0000 | R=0.830 | loc_em=80.0% | fpr=0.0% | lam=0.975 | kl=0.0000 | scaf=False
+step  490/600 | loss=+0.0000 | R=0.809 | loc_em=77.5% | fpr=12.5% | lam=0.990 | kl=0.0055 | scaf=False
+step  500/600 | loss=+0.0000 | R=0.796 | loc_em=72.5% | fpr=12.5% | lam=1.005 | kl=0.0121 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_qwen3_4b/step_500
+step  510/600 | loss=+0.0000 | R=0.915 | loc_em=90.0% | fpr=0.0% | lam=0.995 | kl=0.0000 | scaf=False
+step  520/600 | loss=+0.0000 | R=0.772 | loc_em=70.0% | fpr=0.0% | lam=0.985 | kl=0.0063 | scaf=False
+step  530/600 | loss=-0.0140 | R=0.815 | loc_em=70.0% | fpr=0.0% | lam=0.975 | kl=0.0080 | scaf=False
+step  540/600 | loss=+0.0000 | R=0.938 | loc_em=90.0% | fpr=0.0% | lam=0.965 | kl=0.0058 | scaf=False
+step  550/600 | loss=+0.0000 | R=0.887 | loc_em=80.0% | fpr=0.0% | lam=0.955 | kl=0.0035 | scaf=False
+step  560/600 | loss=-0.0225 | R=0.667 | loc_em=60.0% | fpr=25.0% | lam=0.995 | kl=0.0203 | scaf=False
+step  570/600 | loss=+0.0000 | R=0.915 | loc_em=90.0% | fpr=0.0% | lam=0.985 | kl=0.0000 | scaf=False
+step  580/600 | loss=+0.0000 | R=0.741 | loc_em=70.0% | fpr=0.0% | lam=0.975 | kl=0.0014 | scaf=False
+step  590/600 | loss=+0.0000 | R=0.864 | loc_em=77.5% | fpr=5.0% | lam=0.975 | kl=0.0014 | scaf=False
+step  600/600 | loss=+0.0000 | R=0.930 | loc_em=90.0% | fpr=0.0% | lam=0.965 | kl=0.0102 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_qwen3_4b/step_600
+Training complete. Saved final LoRA adapter -> outputs/grpo_v3_fixed_qwen3_4b/final

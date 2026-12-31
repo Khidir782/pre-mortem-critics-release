@@ -1,0 +1,23 @@
+Loading Qwen/Qwen3-4B-Instruct-2507 + outputs/grpo_v3_fixed_qwen3_4b/final on cuda...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:38,  4.05it/s]Loading weights:   5%|▌         | 20/398 [00:00<00:05, 72.11it/s]Loading weights:  10%|▉         | 38/398 [00:00<00:03, 106.58it/s]Loading weights:  19%|█▉        | 77/398 [00:00<00:01, 197.26it/s]Loading weights:  25%|██▌       | 101/398 [00:00<00:01, 162.57it/s]Loading weights:  38%|███▊      | 152/398 [00:00<00:00, 248.91it/s]Loading weights:  51%|█████     | 202/398 [00:00<00:00, 305.52it/s]Loading weights:  60%|█████▉    | 237/398 [00:01<00:00, 305.32it/s]Loading weights:  73%|███████▎  | 289/398 [00:01<00:00, 355.55it/s]Loading weights:  86%|████████▋ | 344/398 [00:01<00:00, 407.45it/s]Loading weights:  99%|█████████▉| 394/398 [00:01<00:00, 429.31it/s]Loading weights: 100%|██████████| 398/398 [00:01<00:00, 285.11it/s]
+Evaluating 300 samples from data/ood_renamed_v2_300.jsonl (max_new_tokens=128)...
+  [50/300] parsed=50/50 (100.0%) | trunc=0 | avg_ms=3560.3
+  [100/300] parsed=100/100 (100.0%) | trunc=0 | avg_ms=3500.6
+  [150/300] parsed=150/150 (100.0%) | trunc=0 | avg_ms=3484.1
+  [200/300] parsed=200/200 (100.0%) | trunc=0 | avg_ms=3495.5
+  [250/300] parsed=250/250 (100.0%) | trunc=0 | avg_ms=3552.1
+  [300/300] parsed=300/300 (100.0%) | trunc=0 | avg_ms=3555.8
+
+=== Evaluation Summary ===
+Data:          data/ood_renamed_v2_300.jsonl (n=300, max_new_tokens=128)
+Adapter:       outputs/grpo_v3_fixed_qwen3_4b/final
+Parse Rate:    100.00% (300/300) | Truncated: 0 (0.0%) | Plain-verdict recovered: 0
+Detection F1:  0.8462 (P=0.9167, R=0.7857, TP=165, FP=15, FN=45, TN=75)
+Type EM:       75.24% (158/210)
+Loc. EM (norm):71.90% (151/210) | Strict: 71.90% (151/210)
+Halluc. Keys:  0.00% (0/180)
+Clean FPR:     16.67% (15/90)
+Avg Latency:   3555.8 ms/sample
+Saved detailed results -> results/eval_ood_v2_v3_fixed_qwen3_4b_600.json

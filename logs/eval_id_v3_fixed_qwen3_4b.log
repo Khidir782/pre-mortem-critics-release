@@ -1,0 +1,23 @@
+Loading Qwen/Qwen3-4B-Instruct-2507 + outputs/grpo_v3_fixed_qwen3_4b/final on cuda...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:03<24:42,  3.73s/it]Loading weights:  15%|█▍        | 58/398 [00:03<00:16, 21.20it/s]Loading weights:  29%|██▊       | 114/398 [00:03<00:05, 47.98it/s]Loading weights:  42%|████▏     | 169/398 [00:04<00:02, 81.24it/s]Loading weights:  54%|█████▍    | 216/398 [00:04<00:01, 114.54it/s]Loading weights:  66%|██████▌   | 263/398 [00:04<00:00, 152.02it/s]Loading weights:  80%|███████▉  | 317/398 [00:04<00:00, 204.04it/s]Loading weights:  92%|█████████▏| 365/398 [00:04<00:00, 167.17it/s]Loading weights: 100%|██████████| 398/398 [00:04<00:00, 81.07it/s] 
+Evaluating 300 samples from data/synth_val_300.jsonl (max_new_tokens=128)...
+  [50/300] parsed=50/50 (100.0%) | trunc=0 | avg_ms=2923.8
+  [100/300] parsed=100/100 (100.0%) | trunc=0 | avg_ms=2949.0
+  [150/300] parsed=150/150 (100.0%) | trunc=0 | avg_ms=2976.6
+  [200/300] parsed=200/200 (100.0%) | trunc=0 | avg_ms=2973.6
+  [250/300] parsed=250/250 (100.0%) | trunc=1 | avg_ms=2985.7
+  [300/300] parsed=300/300 (100.0%) | trunc=1 | avg_ms=2969.6
+
+=== Evaluation Summary ===
+Data:          data/synth_val_300.jsonl (n=300, max_new_tokens=128)
+Adapter:       outputs/grpo_v3_fixed_qwen3_4b/final
+Parse Rate:    100.00% (300/300) | Truncated: 1 (0.3%) | Plain-verdict recovered: 0
+Detection F1:  0.8375 (P=0.9935, R=0.7238, TP=152, FP=1, FN=58, TN=89)
+Type EM:       70.00% (147/210)
+Loc. EM (norm):68.57% (144/210) | Strict: 68.57% (144/210)
+Halluc. Keys:  0.00% (0/153)
+Clean FPR:     1.11% (1/90)
+Avg Latency:   2969.6 ms/sample
+Saved detailed results -> results/eval_id_v3_fixed_qwen3_4b_600.json
