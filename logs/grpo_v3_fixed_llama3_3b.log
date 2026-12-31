@@ -1,0 +1,73 @@
+Using device: cuda
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:00<00:26,  9.42it/s]Loading weights:  19%|█▉        | 49/254 [00:00<00:00, 274.77it/s]Loading weights:  37%|███▋      | 94/254 [00:00<00:00, 346.09it/s]Loading weights:  55%|█████▌    | 140/254 [00:00<00:00, 382.66it/s]Loading weights:  72%|███████▏  | 184/254 [00:00<00:00, 401.09it/s]Loading weights:  90%|█████████ | 229/254 [00:00<00:00, 414.60it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 374.86it/s]
+trainable params: 9,175,040 || all params: 3,221,924,864 || trainable%: 0.2848
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+step    1/600 | loss=+0.0015 | R=0.362 | loc_em=25.0% | fpr=0.0% | lam=0.500 | kl=0.0000 | scaf=False
+step   10/600 | loss=+0.0431 | R=0.206 | loc_em=7.5% | fpr=25.0% | lam=0.540 | kl=0.0550 | scaf=False
+step   20/600 | loss=-0.0371 | R=0.299 | loc_em=15.0% | fpr=0.0% | lam=0.530 | kl=0.0432 | scaf=False
+step   30/600 | loss=-0.0156 | R=0.276 | loc_em=5.0% | fpr=75.0% | lam=0.670 | kl=0.0403 | scaf=False
+step   40/600 | loss=-0.0017 | R=0.485 | loc_em=27.5% | fpr=25.0% | lam=0.710 | kl=0.0415 | scaf=False
+step   50/600 | loss=-0.0098 | R=0.401 | loc_em=25.0% | fpr=37.5% | lam=0.775 | kl=0.0273 | scaf=False
+step   60/600 | loss=-0.0332 | R=0.356 | loc_em=17.5% | fpr=50.0% | lam=0.865 | kl=0.0179 | scaf=False
+step   70/600 | loss=-0.0488 | R=0.364 | loc_em=20.0% | fpr=33.3% | lam=0.922 | kl=0.0244 | scaf=False
+step   80/600 | loss=-0.0498 | R=0.311 | loc_em=10.0% | fpr=100.0% | lam=1.112 | kl=0.0298 | scaf=False
+step   90/600 | loss=-0.0361 | R=0.301 | loc_em=7.5% | fpr=50.0% | lam=1.202 | kl=0.0937 | scaf=False
+step  100/600 | loss=-0.0229 | R=0.300 | loc_em=10.0% | fpr=25.0% | lam=1.242 | kl=0.1002 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_llama3_3b/step_100
+step  110/600 | loss=+0.1719 | R=0.295 | loc_em=17.5% | fpr=50.0% | lam=1.332 | kl=0.0509 | scaf=False
+step  120/600 | loss=-0.0664 | R=0.321 | loc_em=5.0% | fpr=25.0% | lam=1.372 | kl=0.0383 | scaf=False
+step  130/600 | loss=+0.0864 | R=0.334 | loc_em=15.0% | fpr=35.0% | lam=1.432 | kl=0.0386 | scaf=False
+step  140/600 | loss=-0.0195 | R=0.401 | loc_em=30.0% | fpr=54.2% | lam=1.530 | kl=0.0271 | scaf=False
+step  150/600 | loss=-0.0322 | R=0.274 | loc_em=7.5% | fpr=25.0% | lam=1.570 | kl=0.0258 | scaf=False
+step  160/600 | loss=-0.0225 | R=0.350 | loc_em=17.5% | fpr=43.8% | lam=1.648 | kl=0.0382 | scaf=False
+step  170/600 | loss=-0.0352 | R=0.322 | loc_em=10.0% | fpr=25.0% | lam=1.688 | kl=0.0272 | scaf=False
+step  180/600 | loss=+0.0000 | R=0.307 | loc_em=12.5% | fpr=66.7% | lam=1.811 | kl=0.0195 | scaf=False
+step  190/600 | loss=-0.0044 | R=0.324 | loc_em=7.5% | fpr=75.0% | lam=1.951 | kl=0.0317 | scaf=False
+step  200/600 | loss=+0.0161 | R=0.427 | loc_em=12.5% | fpr=62.5% | lam=2.066 | kl=0.0237 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_llama3_3b/step_200
+step  210/600 | loss=+0.0000 | R=0.205 | loc_em=5.0% | fpr=50.0% | lam=2.156 | kl=0.0215 | scaf=False
+step  220/600 | loss=+0.0005 | R=0.253 | loc_em=7.5% | fpr=50.0% | lam=2.246 | kl=0.0168 | scaf=False
+step  230/600 | loss=-0.0342 | R=0.318 | loc_em=10.0% | fpr=58.3% | lam=2.353 | kl=0.0239 | scaf=False
+step  240/600 | loss=+0.1973 | R=0.339 | loc_em=17.5% | fpr=56.2% | lam=2.455 | kl=0.0325 | scaf=False
+step  250/600 | loss=-0.0332 | R=0.390 | loc_em=12.5% | fpr=56.2% | lam=2.455 | kl=0.0190 | scaf=False
+step  260/600 | loss=+0.0410 | R=0.322 | loc_em=10.0% | fpr=50.0% | lam=2.545 | kl=0.0129 | scaf=False
+step  270/600 | loss=-0.0107 | R=0.261 | loc_em=7.5% | fpr=35.0% | lam=2.605 | kl=0.0173 | scaf=False
+step  280/600 | loss=-0.0254 | R=0.331 | loc_em=12.5% | fpr=50.0% | lam=2.695 | kl=0.0174 | scaf=False
+step  290/600 | loss=+0.1084 | R=0.212 | loc_em=10.0% | fpr=45.0% | lam=2.775 | kl=0.0540 | scaf=False
+step  300/600 | loss=+0.0000 | R=0.314 | loc_em=12.5% | fpr=43.8% | lam=2.853 | kl=0.0331 | scaf=True
+Saved checkpoint -> outputs/grpo_v3_fixed_llama3_3b/step_300
+step  310/600 | loss=+0.0210 | R=0.277 | loc_em=7.5% | fpr=33.3% | lam=2.909 | kl=0.0198 | scaf=False
+step  320/600 | loss=-0.0132 | R=0.329 | loc_em=12.5% | fpr=50.0% | lam=2.999 | kl=0.0135 | scaf=False
+step  330/600 | loss=+0.0234 | R=0.422 | loc_em=15.0% | fpr=75.0% | lam=3.139 | kl=0.0239 | scaf=False
+step  340/600 | loss=-0.0195 | R=0.391 | loc_em=22.5% | fpr=37.5% | lam=3.204 | kl=0.0127 | scaf=False
+step  350/600 | loss=-0.0723 | R=0.324 | loc_em=7.5% | fpr=50.0% | lam=3.294 | kl=0.0180 | scaf=False
+step  360/600 | loss=-0.0469 | R=0.401 | loc_em=25.0% | fpr=40.0% | lam=3.364 | kl=0.0161 | scaf=False
+step  370/600 | loss=+0.2344 | R=0.241 | loc_em=12.5% | fpr=43.8% | lam=3.442 | kl=0.0313 | scaf=False
+step  380/600 | loss=-0.0371 | R=0.282 | loc_em=7.5% | fpr=75.0% | lam=3.582 | kl=0.0567 | scaf=False
+step  390/600 | loss=-0.0312 | R=0.316 | loc_em=17.5% | fpr=31.2% | lam=3.634 | kl=0.0349 | scaf=False
+step  400/600 | loss=-0.0747 | R=0.275 | loc_em=10.0% | fpr=56.2% | lam=3.737 | kl=0.0279 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_llama3_3b/step_400
+step  410/600 | loss=-0.0244 | R=0.287 | loc_em=20.0% | fpr=30.0% | lam=3.787 | kl=0.0372 | scaf=False
+step  420/600 | loss=-0.0527 | R=0.270 | loc_em=7.5% | fpr=50.0% | lam=3.877 | kl=0.0378 | scaf=False
+step  430/600 | loss=-0.0078 | R=0.362 | loc_em=20.0% | fpr=45.0% | lam=3.957 | kl=0.0124 | scaf=False
+step  440/600 | loss=+0.0231 | R=0.242 | loc_em=5.0% | fpr=87.5% | lam=4.000 | kl=0.0159 | scaf=False
+step  450/600 | loss=-0.0336 | R=0.388 | loc_em=25.0% | fpr=25.0% | lam=4.000 | kl=0.0192 | scaf=False
+step  460/600 | loss=+0.0527 | R=0.371 | loc_em=7.5% | fpr=12.5% | lam=4.000 | kl=0.0177 | scaf=False
+step  470/600 | loss=-0.0068 | R=0.372 | loc_em=25.0% | fpr=43.8% | lam=4.000 | kl=0.0292 | scaf=False
+step  480/600 | loss=-0.0312 | R=0.331 | loc_em=12.5% | fpr=68.8% | lam=4.000 | kl=0.0191 | scaf=False
+step  490/600 | loss=-0.0186 | R=0.369 | loc_em=10.0% | fpr=37.5% | lam=4.000 | kl=0.0465 | scaf=False
+step  500/600 | loss=+0.0127 | R=0.299 | loc_em=10.0% | fpr=37.5% | lam=4.000 | kl=0.0233 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_llama3_3b/step_500
+step  510/600 | loss=-0.0400 | R=0.449 | loc_em=20.0% | fpr=50.0% | lam=4.000 | kl=0.0125 | scaf=False
+step  520/600 | loss=-0.0220 | R=0.326 | loc_em=15.0% | fpr=58.3% | lam=4.000 | kl=0.0185 | scaf=False
+step  530/600 | loss=-0.0576 | R=0.336 | loc_em=10.0% | fpr=50.0% | lam=4.000 | kl=0.0248 | scaf=False
+step  540/600 | loss=-0.0420 | R=0.354 | loc_em=27.5% | fpr=45.8% | lam=4.000 | kl=0.0312 | scaf=False
+step  550/600 | loss=-0.0527 | R=0.286 | loc_em=17.5% | fpr=25.0% | lam=4.000 | kl=0.0201 | scaf=False
+step  560/600 | loss=+0.0195 | R=0.352 | loc_em=17.5% | fpr=31.2% | lam=4.000 | kl=0.0202 | scaf=False
+step  570/600 | loss=-0.0322 | R=0.391 | loc_em=15.0% | fpr=37.5% | lam=4.000 | kl=0.0176 | scaf=False
+step  580/600 | loss=-0.0122 | R=0.291 | loc_em=7.5% | fpr=50.0% | lam=4.000 | kl=0.0337 | scaf=False
+step  590/600 | loss=+0.1250 | R=0.282 | loc_em=15.0% | fpr=40.0% | lam=4.000 | kl=0.0403 | scaf=False
+step  600/600 | loss=-0.0645 | R=0.389 | loc_em=22.5% | fpr=37.5% | lam=4.000 | kl=0.0180 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_fixed_llama3_3b/step_600
+Training complete. Saved final LoRA adapter -> outputs/grpo_v3_fixed_llama3_3b/final

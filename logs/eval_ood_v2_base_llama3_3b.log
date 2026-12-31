@@ -1,0 +1,23 @@
+Loading meta-llama/Llama-3.2-3B-Instruct + none on cuda...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   5%|▍         | 12/254 [00:00<00:02, 114.34it/s]Loading weights:  13%|█▎        | 32/254 [00:00<00:01, 138.69it/s]Loading weights:  26%|██▌       | 66/254 [00:00<00:00, 219.19it/s]Loading weights:  35%|███▌      | 89/254 [00:00<00:01, 149.75it/s]Loading weights:  54%|█████▍    | 138/254 [00:00<00:00, 236.62it/s]Loading weights:  66%|██████▌   | 167/254 [00:00<00:00, 177.51it/s]Loading weights:  83%|████████▎ | 211/254 [00:01<00:00, 232.16it/s]Loading weights: 100%|██████████| 254/254 [00:01<00:00, 278.23it/s]Loading weights: 100%|██████████| 254/254 [00:01<00:00, 224.40it/s]
+Evaluating 300 samples from data/ood_renamed_v2_300.jsonl (max_new_tokens=128)...
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  [50/300] parsed=0/50 (0.0%) | trunc=0 | avg_ms=1088.9
+  [100/300] parsed=0/100 (0.0%) | trunc=0 | avg_ms=1069.9
+  [150/300] parsed=0/150 (0.0%) | trunc=0 | avg_ms=1052.2
+  [200/300] parsed=0/200 (0.0%) | trunc=0 | avg_ms=1067.2
+  [250/300] parsed=0/250 (0.0%) | trunc=0 | avg_ms=1067.6
+  [300/300] parsed=0/300 (0.0%) | trunc=0 | avg_ms=1095.3
+
+=== Evaluation Summary ===
+Data:          data/ood_renamed_v2_300.jsonl (n=300, max_new_tokens=128)
+Adapter:       none
+Parse Rate:    0.00% (0/300) | Truncated: 0 (0.0%) | Plain-verdict recovered: 2
+Detection F1:  0.0000 (P=0.0000, R=0.0000, TP=0, FP=0, FN=210, TN=90)
+Type EM:       0.00% (0/210)
+Loc. EM (norm):0.00% (0/210) | Strict: 0.00% (0/210)
+Halluc. Keys:  0.00% (0/0)
+Clean FPR:     0.00% (0/90)
+Avg Latency:   1095.3 ms/sample
+Saved detailed results -> results/eval_ood_v2_base_llama3_3b.json

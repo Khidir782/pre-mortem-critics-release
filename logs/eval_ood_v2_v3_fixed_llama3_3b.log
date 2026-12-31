@@ -1,0 +1,23 @@
+Loading meta-llama/Llama-3.2-3B-Instruct + outputs/grpo_v3_fixed_llama3_3b/final on cuda...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   6%|▌         | 14/254 [00:00<00:01, 134.55it/s]Loading weights:  22%|██▏       | 57/254 [00:00<00:00, 304.98it/s]Loading weights:  39%|███▊      | 98/254 [00:00<00:00, 351.54it/s]Loading weights:  57%|█████▋    | 145/254 [00:00<00:00, 397.06it/s]Loading weights:  74%|███████▍  | 188/254 [00:00<00:00, 404.77it/s]Loading weights:  91%|█████████ | 230/254 [00:00<00:00, 403.88it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 381.81it/s]
+Evaluating 300 samples from data/ood_renamed_v2_300.jsonl (max_new_tokens=128)...
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  [50/300] parsed=44/50 (88.0%) | trunc=0 | avg_ms=1826.6
+  [100/300] parsed=83/100 (83.0%) | trunc=0 | avg_ms=1824.8
+  [150/300] parsed=127/150 (84.7%) | trunc=0 | avg_ms=1800.8
+  [200/300] parsed=170/200 (85.0%) | trunc=0 | avg_ms=1821.9
+  [250/300] parsed=216/250 (86.4%) | trunc=0 | avg_ms=1813.9
+  [300/300] parsed=256/300 (85.3%) | trunc=0 | avg_ms=1849.4
+
+=== Evaluation Summary ===
+Data:          data/ood_renamed_v2_300.jsonl (n=300, max_new_tokens=128)
+Adapter:       outputs/grpo_v3_fixed_llama3_3b/final
+Parse Rate:    85.33% (256/300) | Truncated: 0 (0.0%) | Plain-verdict recovered: 0
+Detection F1:  0.3723 (P=0.7969, R=0.2429, TP=51, FP=13, FN=159, TN=77)
+Type EM:       10.00% (21/210)
+Loc. EM (norm):9.05% (19/210) | Strict: 0.00% (0/210)
+Halluc. Keys:  0.00% (0/64)
+Clean FPR:     14.44% (13/90)
+Avg Latency:   1849.4 ms/sample
+Saved detailed results -> results/eval_ood_v2_v3_fixed_llama3_3b_600.json

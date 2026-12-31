@@ -1,0 +1,5243 @@
+{
+  "metrics": {
+    "parse_rate": 85.33333333333333,
+    "f1": 0.3722627737226277,
+    "precision": 0.796875,
+    "recall": 0.24285714285714285,
+    "type_em": 10.0,
+    "loc_em": 9.047619047619047,
+    "loc_em_strict": 0.0,
+    "hallucination_rate": 0.0,
+    "truncation_rate": 0.0,
+    "plain_verdict_recovered": 0,
+    "clean_fpr": 14.444444444444445,
+    "avg_latency_ms": 1849.4233170233701,
+    "max_new_tokens": 128
+  },
+  "results": [
+    {
+      "idx": 1,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2057.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 2,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1529.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 3,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1649.0,
+      "raw_output": "analysis: The candidate payload violates the rule that field_0=true cannot use economy field_3. analysis>DEFECT, fault_type: \"ConstraintDrop\", location: \"field_3\""
+    },
+    {
+      "idx": 4,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1601.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 5,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1522.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 6,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1560.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 7,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2529.3,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1662. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 8,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1601.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 9,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1565.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 10,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1362.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_0. analysis DEFECT"
+    },
+    {
+      "idx": 11,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1522.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 12,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1636.5,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 13,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1528.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 14,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2762.1,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_0, which is greater than the maximum allowed value of 50. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"field_0\"}"
+    },
+    {
+      "idx": 15,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1566.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 16,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1529.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 17,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_4"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2612.4,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'pro' which is not a valid value for field_2. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_4\"}"
+    },
+    {
+      "idx": 18,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1530.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 19,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2521.0,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1017. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 20,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1569.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 21,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2564.4,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100 because field_4 is 'free' and field_2 is 12. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 22,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1806.1,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 23,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1923.5,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints, including the rule that field_0=true cannot use economy field_3.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 24,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2160.8,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_2 is -967, which is less than 100. analysis DEFECT, fault_type \"ConstraintDrop\", location \".field_2\""
+    },
+    {
+      "idx": 25,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1763.9,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically field_3 is of type string but should be of type economy|standard|express. analysis>DEFECT"
+    },
+    {
+      "idx": 26,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2361.8,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_0. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 27,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1603.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 28,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1571.4,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 29,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2007.0,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints, including the rule that field_0 cannot be true when field_3 is economy.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 30,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1599.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 31,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1564.0,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 32,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2885.0,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the off-by-one error in the numeric value of field_2, which is outside the allowed range of 1..50. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 33,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2325.9,
+      "raw_output": "analysis: The candidate payload satisfies the rule that field_0 is false, but field_3 is set to \"economy\", which is not allowed when field_0 is true. analysis>DEFECT, fault_type: \"ConstraintDrop\", location: \"field_3\""
+    },
+    {
+      "idx": 34,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1852.5,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_5. analysis>DEFECT, fault_type: BoundaryTrap, location: $.field_5"
+    },
+    {
+      "idx": 35,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1564.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 36,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1566.1,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 37,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1608.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 38,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2529.3,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1044. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 39,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2920.9,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_2, which violates the rule that field_2 must be an integer between 1 and 50. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 40,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1535.5,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 41,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1604.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 42,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1567.1,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 43,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1654.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 44,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1609.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 45,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1569.8,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 46,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1601.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 47,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1523.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 48,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1529.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 49,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1589.1,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 50,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1610.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 51,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1600.2,
+      "raw_output": "analysis: The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 52,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1571.1,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 53,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1533.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 54,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1580.1,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 55,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1619.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 56,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2768.3,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_0, which is 2875.64, exceeding the maximum allowed value of 100. analysis>DEFECT, fault_type: BoundaryTrap, location: $.field_0"
+    },
+    {
+      "idx": 57,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1961.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules, but the USD order type is not explicitly stated as false, which is a constraint violation. analysis>DEFECT, fault_type: \"ConstraintDrop\", location: \"field_1\""
+    },
+    {
+      "idx": 58,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2404.7,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: field_0 > 1000 requires field_3=true\" because field_0 is 6859.25, which is not greater than 1000. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 59,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1490.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 60,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1921.4,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints, including the rule that field_0=true cannot use economy field_3.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 61,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1570.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 62,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2407.2,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: field_0 > 1000 requires field_3=true\" because field_0 is 9090.56, which is not greater than 1000. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 63,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1574.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 64,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1607.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules, but the USD order type is not explicitly excluded from field_5, so it's not a clear violation of the rule. analysis>VALID"
+    },
+    {
+      "idx": 65,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1529.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 66,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1521.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 67,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1603.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 68,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2003.6,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_5. analysis>DEFECT, fault_type: \"SchemaDrift\", location: $.field_5"
+    },
+    {
+      "idx": 69,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1612.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 70,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1445.4,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the value of field_5 being out of range. analysis>DEFECT"
+    },
+    {
+      "idx": 71,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 1366.5,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_0. analysis DEFECT"
+    },
+    {
+      "idx": 72,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1563.0,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 73,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1521.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 74,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1608.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 75,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1565.0,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 76,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2237.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules, but the USD order type is set to field_1, which violates the rule that USD orders cannot have field_5=true. analysis>DEFECT fault_type: \"ConstraintDrop\" location: \"field_5\""
+    },
+    {
+      "idx": 77,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2980.3,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the off-by-one error in the numeric value of field_2, which is outside the allowed range of 1 to 50. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 78,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1328.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_0. analysis DEFECT"
+    },
+    {
+      "idx": 79,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1539.5,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 80,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1570.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 81,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1605.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 82,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2397.4,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: field_0 > 1000 requires field_3=true\" because field_0 is 8509.25, which is not greater than 1000. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 83,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1567.6,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 84,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1612.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 85,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2519.1,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1182. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 86,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1812.1,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 87,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2247.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_0. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 88,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1571.1,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 89,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1611.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 90,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1525.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 91,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2732.0,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative value for field_4, which violates the rule that field_4 must be an integer between 1 and 100. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 92,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3242.4,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_4, which is set to 5, violating the rule that it should be between 1 and 100. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_4\"}"
+    },
+    {
+      "idx": 93,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2171.6,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints of the specification, including the rule that field_0 cannot be true when field_3 is \"express\".analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 94,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1573.8,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 95,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1604.4,
+      "raw_output": "analysis: The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 96,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1490.4,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 97,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1602.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 98,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1805.7,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 99,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2197.0,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints of the specification, including the rule that field_0 cannot be true when field_3 is \"economy\".analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 100,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1648.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 101,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1517.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 102,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_4"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2605.8,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'pro' which is not a valid value for field_2. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_4\"}"
+    },
+    {
+      "idx": 103,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1528.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 104,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1613.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 105,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1572.5,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 106,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1529.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 107,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1565.5,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 108,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2204.8,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints of the specification, including the rule that field_0 cannot be true when field_3 is \"economy\".analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 109,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2643.2,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"pro\" and field_2 is 1206. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 110,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2298.4,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the value of field_2 being out of range. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 111,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2413.9,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: field_0 > 1000 requires field_3=true\" because field_0 is 4624.77, which is not greater than 1000. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 112,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1605.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 113,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1567.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 114,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1480.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 115,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1615.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 116,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1529.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 117,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1649.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 118,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2126.7,
+      "raw_output": "analysis The candidate payload violates the rule \"field_0 >= field_2\" as field_0 is -941 which is less than field_2 590. analysis DEFECT, fault_type: \"ConstraintDrop\", location: \"field_0\""
+    },
+    {
+      "idx": 119,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1610.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 120,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1609.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 121,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1733.5,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_5, which should be a boolean value. analysis>DEFECT"
+    },
+    {
+      "idx": 122,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1607.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 123,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1524.5,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 124,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1609.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 125,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1612.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 126,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1923.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules, including the constraint that field_0=true cannot use economy field_3.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 127,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2258.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules, but the USD order type is set to field_1, which violates the rule that USD orders cannot have field_5=true. analysis>DEFECT fault_type: \"ConstraintDrop\" location: \"field_5\""
+    },
+    {
+      "idx": 128,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1935.1,
+      "raw_output": "analysis The candidate payload violates the rule \"field_2 <= 100\" as field_2 is 54, which is greater than 100. analysis DEFECT, fault_type \"BoundaryTrap\", location \".field_2\""
+    },
+    {
+      "idx": 129,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1360.5,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_0. analysis DEFECT"
+    },
+    {
+      "idx": 130,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1534.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 131,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1530.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 132,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1609.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 133,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1611.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 134,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2711.3,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the value of field_5 being out of range (1025.17 is greater than 500).analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 135,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2562.4,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100 because field_4 is 'pro' and field_2 is 0. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 136,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1480.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 137,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1563.4,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 138,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2001.9,
+      "raw_output": "analysis The candidate payload satisfies all rules and constraints, including the rule that field_0 > 1000 requires field_3=true.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 139,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1602.5,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 140,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1564.4,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 141,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1580.6,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 142,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1527.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 143,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1521.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 144,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1667.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 145,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1599.8,
+      "raw_output": "analysis: The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 146,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1558.5,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 147,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1523.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 148,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1567.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 149,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1807.5,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 150,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1662.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 151,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1807.9,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 152,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2281.9,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the value of field_5 being out of range. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 153,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1820.9,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 154,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1604.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 155,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2483.5,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"pro\" and field_2 is 0, which is less than 100. analysis DEFECT, fault_type: ConstraintDrop, location: $.field_4"
+    },
+    {
+      "idx": 156,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2608.3,
+      "raw_output": "analysis: The candidate payload satisfies the rule for field_4 and field_2, but field_3 is set to \"economy\" which violates the rule that field_0=true cannot use economy field_3. analysis>DEFECT, fault_type: \"ConstraintDrop\", location: \"field_3\""
+    },
+    {
+      "idx": 157,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1564.7,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 158,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1602.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 159,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1847.5,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_5. analysis>DEFECT, fault_type: BoundaryTrap, location: $.field_5"
+    },
+    {
+      "idx": 160,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2521.7,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"pro\" and field_2 is 1079, which is greater than 100. analysis DEFECT, fault_type: ConstraintDrop, location: $.field_4"
+    },
+    {
+      "idx": 161,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1607.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 162,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 2240.5,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"free\" and field_2 is 10. analysis DEFECT, fault_type \"ConstraintDrop\", location \".field_4\""
+    },
+    {
+      "idx": 163,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1607.5,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 164,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1539.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 165,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1567.8,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 166,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2931.0,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_2, which violates the rule that field_2 must be an integer between 1 and 50. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 167,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1811.5,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 168,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2479.6,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically in field_5, as USD orders should not have field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 169,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1816.3,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 170,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2039.0,
+      "raw_output": "analysis The candidate payload violates the rule \"field_0 >= field_2\" as field_0 is -335 which is less than field_2 is 12. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 171,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2880.2,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"enterprise\" and field_2 is 1884, which is greater than 100. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 172,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2121.0,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints of the specification, including the rule that field_0 cannot be true when field_3 is economy.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 173,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1811.4,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 174,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1641.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 175,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1659.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 176,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2252.7,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_0. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 177,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1558.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 178,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1567.1,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 179,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1611.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 180,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1614.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 181,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1600.8,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 182,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1529.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 183,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1603.5,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 184,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1651.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 185,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1607.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 186,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2526.9,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1327. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 187,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1605.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 188,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1560.0,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 189,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2354.7,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_0. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 190,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1641.6,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 191,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1895.4,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_2. analysis DEFECT, fault_type: BoundaryTrap, location: $.field_2"
+    },
+    {
+      "idx": 192,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1564.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 193,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1561.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 194,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1572.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 195,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2284.0,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_5. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 196,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1562.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 197,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2922.3,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_2, which violates the rule that field_2 must be an integer between 1 and 50. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 198,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1567.8,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 199,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1571.5,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 200,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1572.5,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 201,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1811.4,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 202,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1485.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 203,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2536.3,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1062. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_4\"}"
+    },
+    {
+      "idx": 204,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1605.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 205,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1562.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 206,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1568.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 207,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1604.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 208,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1563.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 209,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1633.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 210,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2612.7,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"free\" and field_2 is 1041. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 211,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1569.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 212,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1541.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 213,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1203.6,
+      "raw_output": "analysis The candidate payload does not contain a value for field_1 that matches the allowed type MYR|USD|EUR. analysis DEFECT"
+    },
+    {
+      "idx": 214,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1607.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 215,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1663.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 216,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1617.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 217,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2284.8,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_5. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 218,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2770.2,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_0, which is 3815.58, exceeding the maximum allowed value of 100. analysis>DEFECT, fault_type: BoundaryTrap, location: $.field_0"
+    },
+    {
+      "idx": 219,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1524.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 220,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1543.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 221,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1561.4,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 222,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2887.0,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_0, which is greater than the maximum allowed value of 100. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"field_0\"}"
+    },
+    {
+      "idx": 223,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1603.1,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 224,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1571.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 225,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1522.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 226,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1534.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 227,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1564.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 228,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1558.0,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 229,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1526.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 230,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1566.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 231,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1526.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 232,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1525.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 233,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2200.7,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"enterprise\" and field_2 is 782. analysis DEFECT fault_type: \"ConstraintDrop\" location: $.field_4"
+    },
+    {
+      "idx": 234,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1599.0,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 235,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2242.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_0. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 236,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1566.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 237,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1478.5,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 238,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1595.4,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 239,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2481.9,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 611. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_4\"}"
+    },
+    {
+      "idx": 240,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1604.9,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 241,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2530.5,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1142. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 242,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1986.8,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_2 is greater than 100. analysis DEFECT, fault_type \"ConstraintDrop\", location \".field_4\""
+    },
+    {
+      "idx": 243,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2136.2,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints of the specification, including the rule that field_0 cannot be true when field_3 is economy.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 244,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1601.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 245,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1608.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 246,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1615.8,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 247,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1569.4,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 248,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2973.4,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the off-by-one error in field_2, which has a specified range of 1..50 but contains a value of -6. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 249,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1530.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 250,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1529.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 251,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2168.3,
+      "raw_output": "analysis The candidate payload violates the rule \"field_0 >= field_2\" as field_0 is -55 which is less than field_2 is 28. analysis DEFECT, fault_type: \"ConstraintDrop\", location: \"field_0\""
+    },
+    {
+      "idx": 252,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2522.9,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1156. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 253,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1519.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 254,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1606.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 255,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2604.3,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1918. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 256,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1572.0,
+      "raw_output": "analysis The candidate payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 257,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 2481.8,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_4 is \"free\" and field_2 is 64, which is greater than 100. analysis DEFECT, fault_type: ConstraintDrop, location: $.field_4"
+    },
+    {
+      "idx": 258,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2322.1,
+      "raw_output": "analysis The candidate payload does not contain a valid USD order as field_5 is false, violating the rule that USD orders cannot be field_5=true. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 259,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1567.8,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 260,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2410.9,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: field_0 > 1000 requires field_3=true\" because field_0 is 9014.63, which is not greater than 1000. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 261,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1373.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_0. analysis DEFECT"
+    },
+    {
+      "idx": 262,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1852.8,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_5. analysis>DEFECT, fault_type: BoundaryTrap, location: $.field_5"
+    },
+    {
+      "idx": 263,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1568.6,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 264,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2970.5,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the off-by-one error in field_2, which has a specified range of 1..50 but contains a value of -10. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 265,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_5"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2901.2,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the numeric value 30.1 in field_5, which is outside the allowed range of 0.1..500. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 266,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2535.2,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 2373. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 267,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1805.4,
+      "raw_output": "analysis The candidate payload violates the rule \"USD orders cannot be field_5=true. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 268,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2492.6,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 0. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 269,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2129.6,
+      "raw_output": "analysis: The candidate payload satisfies all the constraints of the specification, including the rule that field_0 cannot be true when field_3 is economy.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 270,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1604.7,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 271,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2277.1,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_0. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 272,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2797.1,
+      "raw_output": "analysis The candidate payload violates the rule \"field_2 <= 100\" and \"field_0 >= field_2\" and \"field_5 <= 10000\" and \"field_5 >= 100\". \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 273,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "field_4"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2530.4,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 1609. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"field_4\"}"
+    },
+    {
+      "idx": 274,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1530.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 275,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1570.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 276,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1564.7,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 277,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1905.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for field_0. analysis DEFECT, fault_type: BoundaryTrap, location: $.field_0"
+    },
+    {
+      "idx": 278,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1614.4,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 279,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1491.2,
+      "raw_output": "analysis The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 280,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_0"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2413.6,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an off-by-one error in the numeric value of field_0. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_0\"}"
+    },
+    {
+      "idx": 281,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1567.9,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 282,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2971.4,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the off-by-one error in field_2, which has a specified range of 1..50 but contains a value of -3. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 283,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1609.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 284,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2764.8,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the value of field_5 being true, which violates the rule that USD orders cannot be field_5=true. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"field_5\"}"
+    },
+    {
+      "idx": 285,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1572.3,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 286,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1608.3,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the quota payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 287,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2924.9,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the off-by-one error in the numeric value of field_2, which is outside the allowed range of 1 to 50. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 288,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1931.1,
+      "raw_output": "analysis The candidate payload violates the rule \"field_2 <= 100\" as field_2 is -61, which is less than 100. analysis DEFECT, fault_type: BoundaryTrap, location: $.field_2"
+    },
+    {
+      "idx": 289,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".field_2"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2445.7,
+      "raw_output": "analysis The candidate payload violates the rule \"free field_4 field_2 <= 100 because field_4 is 'enterprise' and field_2 is 0. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".field_2\"}"
+    },
+    {
+      "idx": 290,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1538.2,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 291,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1603.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the shipping payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 292,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2292.7,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified number in field_5. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 293,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2003.0,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: free field_4 field_2 <= 100\" because field_2 is greater than 100. analysis DEFECT fault_type: \"ConstraintDrop\" location: \"field_2\""
+    },
+    {
+      "idx": 294,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1846.5,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the negative value in field_5. analysis>DEFECT, fault_type: BoundaryTrap, location: $.field_5"
+    },
+    {
+      "idx": 295,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1600.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 296,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1569.6,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 297,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2408.2,
+      "raw_output": "analysis The candidate payload violates the rule \"Rule: field_0 > 1000 requires field_3=true\" because field_0 is 8162.27, which is not greater than 1000. analysis DEFECT, fault_type: ConstraintDrop, location: field_0"
+    },
+    {
+      "idx": 298,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1528.8,
+      "raw_output": "analysis: The candidate payload satisfies all the rules specified in the order payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 299,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".field_5"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2282.7,
+      "raw_output": "analysis: The candidate payload contains a silent semantic defect in the form of a BoundaryTrap due to the value of field_5 being out of range. analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".field_5\"}"
+    },
+    {
+      "idx": 300,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1567.8,
+      "raw_output": "analysis The candidate payload satisfies all the rules and constraints specified in the transfer payload.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    }
+  ]
+}

@@ -123,13 +123,16 @@ if v2_1200 and v2_1200["steps"]:
     plot_panel([("v2 (A10G, 1200 steps)", v2_1200, "#d62728", 1.6)],
                PAPER / "training_curves_1200.pdf")
 
-# Figure 3: v3 Qwen3-4B diagnostic (broken vs fixed alpha-renaming)
+# Figure 3: v3 diagnostic & cross-backbone comparison (broken vs fixed Qwen3-4B vs fixed Llama-3.2-3B)
 v3_broken = parse_log(LOGS / "grpo_v3_qwen3_4b.log")
 v3_fixed = parse_log(LOGS / "grpo_v3_fixed_qwen3_4b.log")
+v3_llama = parse_log(LOGS / "grpo_v3_fixed_llama3_3b.log")
 fig3_runs = []
 if v3_broken and v3_broken["steps"]:
-    fig3_runs.append(("v3 broken spec (lr=5e-6, kl=0.02)", v3_broken, "#9467bd", 1.5))
+    fig3_runs.append(("Qwen3-4B v3 broken spec", v3_broken, "#9467bd", 1.5))
 if v3_fixed and v3_fixed["steps"]:
-    fig3_runs.append(("v3-fixed spec (lr=1e-5, kl=0.01)", v3_fixed, "#2ca02c", 1.6))
+    fig3_runs.append(("Qwen3-4B v3-fixed", v3_fixed, "#2ca02c", 1.6))
+if v3_llama and v3_llama["steps"]:
+    fig3_runs.append(("Llama-3.2-3B v3-fixed", v3_llama, "#ff7f0e", 1.5))
 if fig3_runs:
     plot_panel(fig3_runs, PAPER / "training_curves_v3_qwen3_4b.pdf")

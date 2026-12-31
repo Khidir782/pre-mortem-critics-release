@@ -1,0 +1,23 @@
+Loading meta-llama/Llama-3.2-3B-Instruct + outputs/grpo_v3_fixed_llama3_3b/final on cuda...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   5%|▌         | 13/254 [00:00<00:01, 124.64it/s]Loading weights:  22%|██▏       | 57/254 [00:00<00:00, 300.49it/s]Loading weights:  39%|███▉      | 100/254 [00:00<00:00, 358.32it/s]Loading weights:  58%|█████▊    | 147/254 [00:00<00:00, 396.90it/s]Loading weights:  76%|███████▌  | 192/254 [00:00<00:00, 412.09it/s]Loading weights:  92%|█████████▏| 234/254 [00:00<00:00, 410.14it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 383.79it/s]
+Evaluating 300 samples from data/synth_val_300.jsonl (max_new_tokens=128)...
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  [50/300] parsed=44/50 (88.0%) | trunc=0 | avg_ms=2114.4
+  [100/300] parsed=88/100 (88.0%) | trunc=0 | avg_ms=2125.1
+  [150/300] parsed=134/150 (89.3%) | trunc=0 | avg_ms=2134.7
+  [200/300] parsed=174/200 (87.0%) | trunc=0 | avg_ms=2133.4
+  [250/300] parsed=217/250 (86.8%) | trunc=0 | avg_ms=2120.8
+  [300/300] parsed=257/300 (85.7%) | trunc=0 | avg_ms=2103.0
+
+=== Evaluation Summary ===
+Data:          data/synth_val_300.jsonl (n=300, max_new_tokens=128)
+Adapter:       outputs/grpo_v3_fixed_llama3_3b/final
+Parse Rate:    85.67% (257/300) | Truncated: 0 (0.0%) | Plain-verdict recovered: 0
+Detection F1:  0.7150 (P=0.7526, R=0.6810, TP=143, FP=47, FN=67, TN=43)
+Type EM:       30.00% (63/210)
+Loc. EM (norm):17.62% (37/210) | Strict: 0.00% (0/210)
+Halluc. Keys:  0.53% (1/190)
+Clean FPR:     52.22% (47/90)
+Avg Latency:   2103.0 ms/sample
+Saved detailed results -> results/eval_id_v3_fixed_llama3_3b_600.json

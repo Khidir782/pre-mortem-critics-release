@@ -34,21 +34,25 @@ Small language models trained only with supervised fine-tuning (SFT) to act as s
 | OOD | Scaf-GRPO v2 (`step_400`, A10G) | 80.0% | 71.1% | 58.9% | 30.0% | 1.0% / 2.9% |
 | OOD | Scaf-GRPO v2 (`step_1200`, A10G) | 72.7% | 67.4% | 26.7% | 28.6% | 0.0% / 2.9% |
 
-### v3 — `Qwen/Qwen3-4B-Instruct-2507` (Base vs. 600-step v3-fixed; 0.00% Hallucinated Keys)
+### v3 — Cross-Backbone Apples-to-Apples (`v3-fixed`, 600 steps, `lr=1e-5`, `kl_beta=0.01`)
 
-| Split | Variant | Parse | F1 | FPR ↓ | Type EM | Loc. EM (norm) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| ID ($n=300$) | Base (`none`) | **100.0%** | 83.52% | 2.22% | **70.48%** | 68.57% |
-| ID ($n=300$) | v3 (legacy broken spec) | **100.0%** | 82.87% | 2.22% | 70.00% | **69.05%** |
-| ID ($n=300$) | v3-fixed (600 steps) | **100.0%** | **83.75%** | **1.11%** | 70.00% | 68.57% |
-| OOD (legacy) | v3 (legacy broken spec) | 100.0% | 82.35% | 100.0% | 54.76% | 19.05% |
-| OOD-v2 ($n=300$) | Base (`none`) | 99.67% | 84.16% | **14.44%** | 71.90% | 68.57% |
-| OOD-v2 ($n=300$) | v3-fixed (600 steps) | **100.0%** | **84.62%** | 16.67% | **75.24%** | **71.90%** |
-| Real API ($n=200$) | Base (`none`) | 93.00% | 91.12% | **1.67%** | 80.00% | 80.00% |
-| Real API ($n=200$) | v3 (legacy broken spec) | 94.00% | 91.95% | **1.67%** | 81.43% | 81.43% |
-| Real API ($n=200$) | v3-fixed (600 steps) | **94.50%** | **92.37%** | **1.67%** | **82.14%** | **82.14%** |
+| Split | Model | Variant | Parse | F1 | FPR ↓ | Type EM | Loc. EM (norm) | Halluc. |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| ID ($n=300$) | `Llama-3.2-3B` | Base (`none`) | 66.67% | 55.05% | 30.00% | 15.71% | 9.05% | 1.71% |
+| ID ($n=300$) | `Llama-3.2-3B` | v3-fixed (600) | 85.67% | 71.50% | 52.22% | 30.00% | 17.62% | 0.53% |
+| ID ($n=300$) | `Qwen3-4B` | Base (`none`) | **100.0%** | 83.52% | 2.22% | **70.48%** | **68.57%** | **0.00%** |
+| ID ($n=300$) | `Qwen3-4B` | v3-fixed (600) | **100.0%** | **83.75%** | **1.11%** | 70.00% | **68.57%** | **0.00%** |
+| OOD (legacy) | `Qwen3-4B` | v3 (broken spec) | 100.0% | 82.35% | 100.0% | 54.76% | 19.05% | 0.00% |
+| OOD-v2 ($n=300$) | `Llama-3.2-3B` | Base (`none`) | 80.33% | 34.22% | **8.89%** | 6.67% | 5.24% | **0.00%** |
+| OOD-v2 ($n=300$) | `Llama-3.2-3B` | v3-fixed (600) | 85.33% | 37.23% | 14.44% | 10.00% | 9.05% | **0.00%** |
+| OOD-v2 ($n=300$) | `Qwen3-4B` | Base (`none`) | 99.67% | 84.16% | 14.44% | 71.90% | 68.57% | **0.00%** |
+| OOD-v2 ($n=300$) | `Qwen3-4B` | v3-fixed (600) | **100.0%** | **84.62%** | 16.67% | **75.24%** | **71.90%** | **0.00%** |
+| Real API ($n=200$) | `Llama-3.2-3B` | Base (`none`) | 64.50% | 72.65% | 26.67% | 59.29% | 52.86% | **0.00%** |
+| Real API ($n=200$) | `Llama-3.2-3B` | v3-fixed (600) | 88.00% | 87.94% | 30.00% | **84.29%** | 76.43% | **0.00%** |
+| Real API ($n=200$) | `Qwen3-4B` | Base (`none`) | 93.00% | 91.12% | **1.67%** | 80.00% | 80.00% | **0.00%** |
+| Real API ($n=200$) | `Qwen3-4B` | v3-fixed (600) | **94.50%** | **92.37%** | **1.67%** | 82.14% | **82.14%** | **0.00%** |
 
-*Note: `Loc. EM (norm)` uses type-gated normalized JSONPath matching (`loc_ok` in `src/verifier.py`). On `Qwen3-4B`, the leap over v2 is primarily from the backbone upgrade; v3-fixed Scaf-GRPO isolates additional gains over base `Qwen3-4B` (halved ID FPR, `+3.33 pp` OOD-v2 Loc. EM, `+5.8 pp` OOD-v2 `ConstraintDrop`, `+6.5 pp` Real API `BoundaryTrap`).*
+*Note: `Loc. EM (norm)` uses type-gated normalized JSONPath matching (`loc_ok` in `src/verifier.py`, updated to accept bracketless `analysis`/`think` prefixes emitted by `Llama-3.2-3B-Instruct`; verified unchanged across all 1,600 `Qwen3-4B` rows). Constrained Scaf-GRPO improves detection and localization on both backbones across all 3 splits (`+25.0 pp` Type EM / `+23.6 pp` Loc. EM on `Llama-3.2-3B` Real API), while `Qwen3-4B` excels on Clean FPR control (`1.11%` ID / `1.67%` Real API) and OOD-v2 alpha-renaming (`71.90%` vs `9.05%` Loc. EM).*
 
 ## Repository Structure
 

@@ -1,0 +1,3523 @@
+{
+  "metrics": {
+    "parse_rate": 88.0,
+    "f1": 0.8794326241134751,
+    "precision": 0.8732394366197183,
+    "recall": 0.8857142857142857,
+    "type_em": 84.28571428571429,
+    "loc_em": 76.42857142857143,
+    "loc_em_strict": 2.857142857142857,
+    "hallucination_rate": 0.0,
+    "truncation_rate": 0.0,
+    "plain_verdict_recovered": 0,
+    "clean_fpr": 30.0,
+    "avg_latency_ms": 1705.1624872049795,
+    "max_new_tokens": 128
+  },
+  "results": [
+    {
+      "idx": 1,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "radius"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2224.1,
+      "raw_output": "analysis The radius field is of type integer, but the value 500 is a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"radius\"}"
+    },
+    {
+      "idx": 2,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1355.9,
+      "raw_output": "analysis The 'query' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 3,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".tip_percentage"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1483.2,
+      "raw_output": "analysis The payload is missing the required 'tip_percentage' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".tip_percentage\"}"
+    },
+    {
+      "idx": 4,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1889.4,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"num_guests\" field, which is a string instead of an integer. analysis DEFECT, fault_type: \"SchemaDrift\", location: \"num_guests\""
+    },
+    {
+      "idx": 5,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1433.7,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 6,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "time"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1930.6,
+      "raw_output": "analysis The 'time' field is of the wrong type, it should be a string, not an integer.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"time\"}"
+    },
+    {
+      "idx": 7,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".height"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2078.8,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"height\" field, which is a number but should be a string. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".height\"}"
+    },
+    {
+      "idx": 8,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1638.3,
+      "raw_output": "The payload contains a silent semantic defect in the \"price_range\" field, which is not a valid enum value. analysis{DEFECT, fault_type=\"BoundaryTrap\", location=\"$.price_range\"}"
+    },
+    {
+      "idx": 9,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1991.8,
+      "raw_output": "analysis: The payload is missing the required 'flight_number' field, which violates the constraint of the 'check_flight_status' API. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 10,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1446.5,
+      "raw_output": "analysis The candidate payload is missing the required 'date' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".date\"}"
+    },
+    {
+      "idx": 11,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".terms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1600.6,
+      "raw_output": "analysis The 'terms' field is of type string instead of integer.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".terms\"}"
+    },
+    {
+      "idx": 12,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".dietary_restrictions"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2106.5,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"dietary_restrictions\" field, which is optional but not provided. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".dietary_restrictions\"}"
+    },
+    {
+      "idx": 13,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 737.0,
+      "raw_output": "analysis The 'score' field is of type number, which is correct. analysis VALID"
+    },
+    {
+      "idx": 14,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1474.5,
+      "raw_output": "analysis The payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 15,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1319.2,
+      "raw_output": "analysis The payload satisfies all the required fields and types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 16,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".participants"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1520.0,
+      "raw_output": "analysis The candidate payload is missing the required 'participants' field. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".participants\"}"
+    },
+    {
+      "idx": 17,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1435.9,
+      "raw_output": "The 'mode' field contains an invalid enum value.analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"mode\"}"
+    },
+    {
+      "idx": 18,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1436.0,
+      "raw_output": "analysis: The payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 19,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".release_year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2350.4,
+      "raw_output": "analysis The 'release_year' field contains an invalid value, as it is set to -1, which is outside the valid range of 1900-2023. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".release_year\"}"
+    },
+    {
+      "idx": 20,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.keywords"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1916.7,
+      "raw_output": "analysis The 'keywords' field is of the wrong type, it should be a string, not a number.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.keywords\"}"
+    },
+    {
+      "idx": 21,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "birth_date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1478.5,
+      "raw_output": "analysis The payload is missing the required 'birth_date' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"birth_date\"}"
+    },
+    {
+      "idx": 22,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".stock_exchange"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1524.3,
+      "raw_output": "analysis The candidate payload is missing the required 'stock_exchange' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".stock_exchange\"}"
+    },
+    {
+      "idx": 23,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".ingredients[0]"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2147.3,
+      "raw_output": "analysis: The payload contains a silent semantic defect in the \"ingredients\" field, as it is missing the required \"quantity\" field. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".ingredients[0]\"}"
+    },
+    {
+      "idx": 24,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1882.8,
+      "raw_output": "analysis The 'text' field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".text\"}"
+    },
+    {
+      "idx": 25,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".company_name"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1907.7,
+      "raw_output": "analysis The payload is missing the required field \"company_name\" and has a stringified number for the field. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".company_name\"}"
+    },
+    {
+      "idx": 26,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".number"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2082.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative number, which is out of range for the factorial calculation. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".number\"}"
+    },
+    {
+      "idx": 27,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "category"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1431.6,
+      "raw_output": "analysis: The payload is missing the required 'category' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"category\"}"
+    },
+    {
+      "idx": 28,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1359.5,
+      "raw_output": "analysis The payload satisfies all required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 29,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "email"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1431.6,
+      "raw_output": "analysis: The payload is missing the required 'email' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"email\"}"
+    },
+    {
+      "idx": 30,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "total_amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2066.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative total_amount value, which violates the required numeric type. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"total_amount\"}"
+    },
+    {
+      "idx": 31,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "song"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2609.7,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a SchemaDrift, specifically a stringified boolean value is not allowed for the 'song' field which is defined as a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"song\"}"
+    },
+    {
+      "idx": 32,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".category"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1813.0,
+      "raw_output": "analysis The category field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".category\"}"
+    },
+    {
+      "idx": 33,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".content"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2064.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"content\" field, which is of type number but should be a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".content\"}"
+    },
+    {
+      "idx": 34,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1522.6,
+      "raw_output": "analysis The location field has a non-string value, which violates the schema requirement for a string type. analysis DEFECT, fault_type: \"SchemaDrift\", location: \"location\""
+    },
+    {
+      "idx": 35,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1550.0,
+      "raw_output": "analysis The candidate payload satisfies the required field 'movie_title' and its type is correct.analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 36,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "birthdate"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1880.4,
+      "raw_output": "analysis The 'birthdate' field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"birthdate\"}"
+    },
+    {
+      "idx": 37,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.word"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1435.7,
+      "raw_output": "analysis The 'word' field is missing from the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.word\"}"
+    },
+    {
+      "idx": 38,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "release_year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2150.4,
+      "raw_output": "analysis The 'release_year' field contains an invalid value, specifically a negative integer value, which violates the constraint of being out of range.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"release_year\"}"
+    },
+    {
+      "idx": 39,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1998.9,
+      "raw_output": "analysis The location field is of type string, check-in_date and check-out_date are of type string, and all required fields are present.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 40,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2032.6,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"year\" field, which is an integer but has a negative value. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".year\"}"
+    },
+    {
+      "idx": 41,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1441.8,
+      "raw_output": "analysis: The payload is missing the required 'text' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"text\"}"
+    },
+    {
+      "idx": 42,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1357.7,
+      "raw_output": "analysis The 'text' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 43,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1673.8,
+      "raw_output": "analysis The candidate payload is missing a day in the date field, which is required. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".date\"}"
+    },
+    {
+      "idx": 44,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "tax_percentage"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2278.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"tax_percentage\" field, which is set to a negative value, violating the expected numeric type.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"tax_percentage\"}"
+    },
+    {
+      "idx": 45,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "end_date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2257.9,
+      "raw_output": "analysis The start_date field is of the correct type, but the end_date field is of type number instead of string, which is a schema drift. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"end_date\"}"
+    },
+    {
+      "idx": 46,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".max"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1520.4,
+      "raw_output": "analysis The 'max' field contains an out-of-range numeric value. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".max\"}"
+    },
+    {
+      "idx": 47,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1478.2,
+      "raw_output": "analysis The payload satisfies all rules and does not contain any silent semantic defects.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 48,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".description"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1517.1,
+      "raw_output": "analysis The candidate payload is missing the required \"description\" field. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".description\"}"
+    },
+    {
+      "idx": 49,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 645.7,
+      "raw_output": "analysis: The candidate payload satisfies the required fields and their types. analysisVALID"
+    },
+    {
+      "idx": 50,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "end_time"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2552.6,
+      "raw_output": "analysis The candidate payload is missing the required \"end_time\" field and has a string type for \"start_time\" and \"end_time, which should be in ISO 8601 format. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"end_time\"}"
+    },
+    {
+      "idx": 51,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1440.3,
+      "raw_output": "analysis: The payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 52,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 880.5,
+      "raw_output": "analysis The 'query' field is of type string, which is correct according to the specification. analysis VALID"
+    },
+    {
+      "idx": 53,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1202.4,
+      "raw_output": "The 'amount' field contains a negative value, violating the numeric constraint. analysisDEFECT, fault_type: BoundaryTrap, location: $.amount"
+    },
+    {
+      "idx": 54,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".language"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1873.2,
+      "raw_output": "analysis The 'language' field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".language\"}"
+    },
+    {
+      "idx": 55,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1868.2,
+      "raw_output": "analysis The 'date' field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".date\"}"
+    },
+    {
+      "idx": 56,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1872.8,
+      "raw_output": "analysis The 'year' field is of the wrong type, it should be an integer, not a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".year\"}"
+    },
+    {
+      "idx": 57,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".keyword"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1869.4,
+      "raw_output": "analysis The 'keyword' field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".keyword\"}"
+    },
+    {
+      "idx": 58,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".value"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1875.3,
+      "raw_output": "analysis The 'value' field contains a negative number, which may violate the expected numeric range for temperature values. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".value\"}"
+    },
+    {
+      "idx": 59,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1433.8,
+      "raw_output": "The 'mode' field contains an invalid enum value.analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"mode\"}"
+    },
+    {
+      "idx": 60,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".title"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1396.7,
+      "raw_output": "analysis The 'title' field is missing a value. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".title\"}"
+    },
+    {
+      "idx": 61,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1445.6,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 62,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".items[0].unit_price"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2434.3,
+      "raw_output": "analysis The payload contains a silent semantic defect in the \"items\" field, where the \"unit_price\" of the first item is a number without quotes. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".items[0].unit_price\"}"
+    },
+    {
+      "idx": 63,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1436.7,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 64,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1196.8,
+      "raw_output": "analysis: The candidate payload is missing the required field 'recipient. analysis>DEFECT, fault_type: \"ConstraintDrop\", location: $.recipient"
+    },
+    {
+      "idx": 65,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1328.7,
+      "raw_output": "analysis The 'width' field contains an invalid value, as it is a negative integer. analysis DEFECT, fault_type: BoundaryTrap, location: $.width"
+    },
+    {
+      "idx": 66,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 887.1,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and the due_date is in the correct format. analysis VALID"
+    },
+    {
+      "idx": 67,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".value"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1715.4,
+      "raw_output": "analysis The 'value' field contains a stringified number instead of a numeric value.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".value\"}"
+    },
+    {
+      "idx": 68,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".distance"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1780.6,
+      "raw_output": "analysis The distance field contains a string instead of a number, which is a schema drift.analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".distance\"}"
+    },
+    {
+      "idx": 69,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".principal"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1523.8,
+      "raw_output": "analysis The candidate payload is missing the required 'principal' field. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".principal\"}"
+    },
+    {
+      "idx": 70,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".ingredients"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1398.0,
+      "raw_output": "analysis The payload is missing the required 'ingredients' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".ingredients\"}"
+    },
+    {
+      "idx": 71,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".due_date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2107.6,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"due_date\" field, which is a string instead of a date. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".due_date\"}"
+    },
+    {
+      "idx": 72,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".distance"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1639.1,
+      "raw_output": "analysis The distance field is a string instead of a number, violating the schema. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".distance\"}"
+    },
+    {
+      "idx": 73,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".size"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1832.5,
+      "raw_output": "analysis The 'size' field has an invalid value of -1, violating the BoundaryTrap fault type. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".size\"}"
+    },
+    {
+      "idx": 74,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".name"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1888.6,
+      "raw_output": "analysis The 'name' field is of the wrong type, it should be a string, not a number. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".name\"}"
+    },
+    {
+      "idx": 75,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1434.7,
+      "raw_output": "analysis The latitude and longitude values are numeric and within the expected range.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 76,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".income"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2028.8,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"income\" field, which is a string instead of a number. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".income\"}"
+    },
+    {
+      "idx": 77,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".release_year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2107.9,
+      "raw_output": "analysis The 'release_year' field contains an invalid value, specifically a negative number, which violates the constraint of being out of range.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".release_year\"}"
+    },
+    {
+      "idx": 78,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".stock_symbol"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1827.3,
+      "raw_output": "analysis The stock_symbol field is of the wrong type, it should be a string, not a number.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".stock_symbol\"}"
+    },
+    {
+      "idx": 79,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".subject"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2029.0,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"subject\" field, which is of type number instead of string. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".subject\"}"
+    },
+    {
+      "idx": 80,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".keyword"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1395.6,
+      "raw_output": "analysis The payload is missing the required 'keyword' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".keyword\"}"
+    },
+    {
+      "idx": 81,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "source_language"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2981.3,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"source_language\" field, which is a string, but the specification requires it to be a string, but the specification does not explicitly state that it must be one of the supported languages. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"source_language\"}"
+    },
+    {
+      "idx": 82,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2106.3,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"amount\" field, which is a negative number, violating the required numeric type. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".amount\"}"
+    },
+    {
+      "idx": 83,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1679.2,
+      "raw_output": "analysis> The payload satisfies all the required fields and types, and the query field is a string. analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 84,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".tip_amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1711.4,
+      "raw_output": "analysis The tip_amount field is of string type instead of number, violating the schema. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".tip_amount\"}"
+    },
+    {
+      "idx": 85,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1394.0,
+      "raw_output": "analysis The 'text' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"text\"}"
+    },
+    {
+      "idx": 86,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".rating"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1593.6,
+      "raw_output": "analysis The 'rating' field contains a negative value, violating the numeric constraint. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".rating\"}"
+    },
+    {
+      "idx": 87,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1690.3,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"age\" field, which is an integer but has a negative value. analysis DEFECT, fault_type: \"BoundaryTrap\", location: $.age"
+    },
+    {
+      "idx": 88,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".diet"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2450.4,
+      "raw_output": "analysis: The payload contains a silent semantic defect in the \"diet\" field, which is not required but has a value, violating the constraint of the \"search_recipes\" API. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".diet\"}"
+    },
+    {
+      "idx": 89,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1166.2,
+      "raw_output": "analysis The payload is missing the shape field, which is required. analysis DEFECT, fault_type: \"ConstraintDrop\", location: $.shape"
+    },
+    {
+      "idx": 90,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.genre"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1522.6,
+      "raw_output": "analysis: The candidate payload is missing the required 'genre' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.genre\"}"
+    },
+    {
+      "idx": 91,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1290.8,
+      "raw_output": "analysis The start value is within the valid range. analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 92,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 849.9,
+      "raw_output": "analysis The candidate payload's text field is of the correct type and contains the required field. analysis VALID"
+    },
+    {
+      "idx": 93,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".due_date"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1557.8,
+      "raw_output": "analysis The candidate payload is missing the required field \"due_date\".analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".due_date\"}"
+    },
+    {
+      "idx": 94,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".genre"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1877.3,
+      "raw_output": "analysis The 'genre' field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".genre\"}"
+    },
+    {
+      "idx": 95,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1397.9,
+      "raw_output": "analysis The payload satisfies all rules and does not contain any silent semantic defects.\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 96,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "word"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1406.1,
+      "raw_output": "analysis The 'word' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"word\"}"
+    },
+    {
+      "idx": 97,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".tax_rate"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2271.8,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a BoundaryTrap, specifically an out-of-range numeric value for the 'tax_rate' field. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".tax_rate\"}"
+    },
+    {
+      "idx": 98,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1478.7,
+      "raw_output": "analysis The 'date' field is of the wrong type, it should be a string. analysis DEFECT, fault_type: \"SchemaDrift\", location: \"$.date\""
+    },
+    {
+      "idx": 99,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".rating"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2032.0,
+      "raw_output": "analysis The 'rating' field contains an invalid value, as it is a negative number, which is out of range for a rating. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".rating\"}"
+    },
+    {
+      "idx": 100,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1400.4,
+      "raw_output": "analysis The candidate payload satisfies all required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 101,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".keywords"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1664.3,
+      "raw_output": "analysis The 'keywords' field is missing, violating the requirement that it is required. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".keywords\"}"
+    },
+    {
+      "idx": 102,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "radius"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1467.7,
+      "raw_output": "analysis The location field is missing a required numeric value for radius. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"radius\"}"
+    },
+    {
+      "idx": 103,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".time"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1636.1,
+      "raw_output": "analysis The 'time' field is of string type instead of number. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".time\"}"
+    },
+    {
+      "idx": 104,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1424.1,
+      "raw_output": "analysis: The payload satisfies all required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 105,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1355.2,
+      "raw_output": "analysis The 'word' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 106,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".num_people"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2111.4,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"num_people\" field, which is a string instead of an integer. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".num_people\"}"
+    },
+    {
+      "idx": 107,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "title"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2266.3,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"title\" field, which is of the wrong type, being a number instead of a string. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"title\"}"
+    },
+    {
+      "idx": 108,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 1553.9,
+      "raw_output": "analysis The 'min_rating' field contains a numeric value, but it is not optional, yet it is provided in the payload. analysis DEFECT, ConstraintDrop, location=\".min_rating\""
+    },
+    {
+      "idx": 109,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2162.4,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types, and the location and participants fields are optional, so no silent semantic defects are detected.analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 110,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".username"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2069.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"username\" field, which is of type number but should be a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".username\"}"
+    },
+    {
+      "idx": 111,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1636.1,
+      "raw_output": "analysis: The 'amount' field contains a negative value, violating the numeric constraint. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".amount\"}"
+    },
+    {
+      "idx": 112,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1674.2,
+      "raw_output": "analysis The 'year' field is missing a required check for a non-negative value. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"year\"}"
+    },
+    {
+      "idx": 113,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "tax_rate"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1955.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative tax rate, which is out of range. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"tax_rate\"}"
+    },
+    {
+      "idx": 114,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".options"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2650.9,
+      "raw_output": "analysis: The payload contains a silent semantic defect in the \"options\" field, where it is an array of strings, but the specification requires it to be an array of objects with a specific structure. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".options\"}"
+    },
+    {
+      "idx": 115,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".ingredients[0]"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2106.0,
+      "raw_output": "analysis The payload contains a silent semantic defect in the \"ingredients\" field, as it is missing the required \"quantity\" field. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".ingredients[0]\"}"
+    },
+    {
+      "idx": 116,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "num_rooms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2081.2,
+      "raw_output": "analysis The 'num_rooms' field has an invalid value of -1, violating the optional constraint of being a non-negative integer.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"num_rooms\"}"
+    },
+    {
+      "idx": 117,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "radius"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1809.7,
+      "raw_output": "analysis The radius field is of integer type but should be a number, which is a schema drift. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"radius\"}"
+    },
+    {
+      "idx": 118,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".url"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2111.0,
+      "raw_output": "analysis The 'url' field is of the correct type and is present, but it is missing a protocol (http/https) prefix.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".url\"}"
+    },
+    {
+      "idx": 119,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".due_date"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2113.3,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"due_date\" field, which is a string but should be a date. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".due_date\"}"
+    },
+    {
+      "idx": 120,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".playlist_name"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1484.6,
+      "raw_output": "analysis The payload is missing the required field 'playlist_name. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".playlist_name\"}"
+    },
+    {
+      "idx": 121,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2017.7,
+      "raw_output": "analysis The 'year' field contains an invalid value, specifically a negative integer value, which violates the constraint of being out-of-range.analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"year\"}"
+    },
+    {
+      "idx": 122,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "word"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1433.7,
+      "raw_output": "analysis: The payload is missing the required 'word' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"word\"}"
+    },
+    {
+      "idx": 123,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.bill_amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1554.8,
+      "raw_output": "analysis The payload is missing the required field 'bill_amount. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.bill_amount\"}"
+    },
+    {
+      "idx": 124,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".event_id"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1668.3,
+      "raw_output": "analysis The payload is missing the required field 'event_id' of type integer. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".event_id\"}"
+    },
+    {
+      "idx": 125,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1556.8,
+      "raw_output": "analysis The 'year' field contains an out-of-range numeric value. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".year\"}"
+    },
+    {
+      "idx": 126,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".price"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2098.8,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"price\" field, which is a negative number, violating the required numeric type. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".price\"}"
+    },
+    {
+      "idx": 127,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1350.5,
+      "raw_output": "analysis The candidate payload satisfies the required fields and their types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 128,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1369.5,
+      "raw_output": "analysis The payload satisfies all required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 129,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1356.3,
+      "raw_output": "analysis The 'keywords' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 130,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1473.9,
+      "raw_output": "analysis The 'check_out' field contains a non-string value, violating the required string type. analysis DEFECT, fault_type: \"SchemaDrift\", location: $.check_out"
+    },
+    {
+      "idx": 131,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".username"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1444.9,
+      "raw_output": "analysis The candidate payload is missing the required 'username' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".username\"}"
+    },
+    {
+      "idx": 132,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".date_of_birth"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1792.2,
+      "raw_output": "analysis The date_of_birth field is of type string, but it should be a date. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".date_of_birth\"}"
+    },
+    {
+      "idx": 133,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1434.3,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 134,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "rating"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1786.2,
+      "raw_output": "analysis The 'rating' field contains a negative value, violating the constraint of being an optional number. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"rating\"}"
+    },
+    {
+      "idx": 135,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".temperature"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1707.3,
+      "raw_output": "analysis The 'temperature' field contains a stringified number instead of a numeric value.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".temperature\"}"
+    },
+    {
+      "idx": 136,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2361.1,
+      "raw_output": "analysis The candidate payload is missing the required 'quantity' field and has a numeric value for 'discount_percentage' which should be a percentage value between 0 and 100. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".quantity\"}"
+    },
+    {
+      "idx": 137,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "title"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2234.0,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"title\" field, which is of the wrong type, being a number instead of a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"title\"}"
+    },
+    {
+      "idx": 138,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".time"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2346.5,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative time value, which violates the constraint of a non-negative numeric value for the 'time' field. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".time\"}"
+    },
+    {
+      "idx": 139,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "radius"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1869.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"radius\" field, which has a negative value. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"radius\"}"
+    },
+    {
+      "idx": 140,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".phone_number"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2107.3,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"phone_number\" field, which is a string but should be a number. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".phone_number\"}"
+    },
+    {
+      "idx": 141,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1873.0,
+      "raw_output": "analysis The payload is missing the required 'artist' field and 'genre' field is not used in the search query. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 142,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1750.8,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"artist\" field, which is of type number but should be a string. analysis DEFECT, fault_type: \"SchemaDrift\", location: $.artist"
+    },
+    {
+      "idx": 143,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1702.8,
+      "raw_output": "analysis The 'year' field contains an invalid value, as it is a negative integer. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".year\"}"
+    },
+    {
+      "idx": 144,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "location"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1551.2,
+      "raw_output": "analysis The location field is of type number but should be a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"location\"}"
+    },
+    {
+      "idx": 145,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".stock_symbol"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1513.8,
+      "raw_output": "analysis: The payload is missing the required 'stock_symbol' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".stock_symbol\"}"
+    },
+    {
+      "idx": 146,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1439.2,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 147,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".keywords"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1629.7,
+      "raw_output": "analysis The 'keywords' field is missing, which is a required field in the specification.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".keywords\"}"
+    },
+    {
+      "idx": 148,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1388.3,
+      "raw_output": "analysis The 'text' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"text\"}"
+    },
+    {
+      "idx": 149,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "keywords"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1392.5,
+      "raw_output": "analysis The 'keywords' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"keywords\"}"
+    },
+    {
+      "idx": 150,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1902.7,
+      "raw_output": "analysis The 'text' field is of the wrong type, as it should be a string but is a number.analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".text\"}"
+    },
+    {
+      "idx": 151,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".image_url"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1978.8,
+      "raw_output": "analysis The 'image_url' field is of the wrong type, it should be a string, not an integer. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".image_url\"}"
+    },
+    {
+      "idx": 152,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".length"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1905.0,
+      "raw_output": "analysis The length field is an integer but has a negative value, violating the rule that it should be non-negative.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".length\"}"
+    },
+    {
+      "idx": 153,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".food_items"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1591.4,
+      "raw_output": "analysis The candidate payload is missing the required 'food_items' field. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".food_items\"}"
+    },
+    {
+      "idx": 154,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1318.3,
+      "raw_output": "analysis The 'exercise' field is of type string but should be numeric. analysis DEFECT, fault_type: \"SchemaDrift\", location: \".exercise\""
+    },
+    {
+      "idx": 155,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1514.9,
+      "raw_output": "analysis The input field is of type string and is required, which matches the specification.analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 156,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "data"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1429.3,
+      "raw_output": "analysis: The payload is missing the required 'data' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"data\"}"
+    },
+    {
+      "idx": 157,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1784.3,
+      "raw_output": "analysis The payload is missing the required 'text' field and has the correct 'target_language' field. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".text\"}"
+    },
+    {
+      "idx": 158,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1525.7,
+      "raw_output": "analysis The candidate payload satisfies the required field 'keywords' and its type is correct.analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 159,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.id"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1514.8,
+      "raw_output": "analysis: The payload is missing a required field 'id'.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.id\"}"
+    },
+    {
+      "idx": 160,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".title"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1829.1,
+      "raw_output": "analysis The 'title' field is missing from the payload, violating the constraint of having no required fields. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".title\"}"
+    },
+    {
+      "idx": 161,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1393.3,
+      "raw_output": "analysis The candidate payload satisfies the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 162,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "word"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1435.9,
+      "raw_output": "analysis: The payload is missing the required 'word' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"word\"}"
+    },
+    {
+      "idx": 163,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1438.2,
+      "raw_output": "analysis: The payload satisfies all rules and does not contain any silent semantic defects.\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 164,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".cost_price"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2185.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative cost price, which violates the constraint of a non-negative cost price. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".cost_price\"}"
+    },
+    {
+      "idx": 165,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".price"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2106.9,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"price\" field, which is a negative number, violating the required numeric type. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".price\"}"
+    },
+    {
+      "idx": 166,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1459.1,
+      "raw_output": "analysis The candidate payload satisfies all the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 167,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "search_query"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1870.5,
+      "raw_output": "analysis The search_query field is of the wrong type, it should be a string, not an integer. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"search_query\"}"
+    },
+    {
+      "idx": 168,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1391.2,
+      "raw_output": "analysis The candidate payload satisfies all required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 169,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "location"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1590.2,
+      "raw_output": "analysis The 'location' field is missing a required check for its type.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"location\"}"
+    },
+    {
+      "idx": 170,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1706.8,
+      "raw_output": "analysis The payload is missing a required field 'text' which is necessary for analyzing a tweet. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".text\"}"
+    },
+    {
+      "idx": 171,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 2065.9,
+      "raw_output": "analysis The candidate payload's puzzle field is an array of arrays, but the specification requires it to be an array of arrays of integers. The candidate payload's puzzle field is missing the required field 'size' which is not present in the specification."
+    },
+    {
+      "idx": 172,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1385.2,
+      "raw_output": "The size field contains an invalid enum value.analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"size\"}"
+    },
+    {
+      "idx": 173,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".length"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1710.0,
+      "raw_output": "analysis The 'length' field has a negative value, violating the BoundaryTrap fault type. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".length\"}"
+    },
+    {
+      "idx": 174,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2106.4,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"amount\" field, which is a negative number, violating the numeric type constraint. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".amount\"}"
+    },
+    {
+      "idx": 175,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1592.8,
+      "raw_output": "analysis The 'limit' field is of string type instead of integer.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".limit\"}"
+    },
+    {
+      "idx": 176,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "keywords"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1396.5,
+      "raw_output": "analysis The 'keywords' field is missing in the payload.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"keywords\"}"
+    },
+    {
+      "idx": 177,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".height"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1395.5,
+      "raw_output": "analysis The payload is missing the required 'height' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".height\"}"
+    },
+    {
+      "idx": 178,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1841.5,
+      "raw_output": "analysis: The 'amount' field contains a stringified number, which may cause a schema drift issue. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".amount\"}"
+    },
+    {
+      "idx": 179,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".title"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2054.2,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"title\" field, which is of type number but should be a string. analysis {\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".title\"}"
+    },
+    {
+      "idx": 180,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1391.5,
+      "raw_output": "analysis The candidate payload satisfies the required fields and their respective types.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 181,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1907.7,
+      "raw_output": "analysis: The payload is missing the required 'title' field, which violates the constraint of the 'search_song' API. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": null}"
+    },
+    {
+      "idx": 182,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".weight"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1861.4,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"weight\" field, which has a negative value. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".weight\"}"
+    },
+    {
+      "idx": 183,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1590.1,
+      "raw_output": "analysis> The candidate payload satisfies all the rules and does not contain any silent semantic defects.analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 184,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": ".time"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1870.6,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the \"time\" field, which has a negative value. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \".time\"}"
+    },
+    {
+      "idx": 185,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "recipe_id"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1515.7,
+      "raw_output": "analysis: The payload is missing the required 'recipe_id' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"recipe_id\"}"
+    },
+    {
+      "idx": 186,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".category"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1356.6,
+      "raw_output": "analysis The category field contains an invalid enum value.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".category\"}"
+    },
+    {
+      "idx": 187,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": ".limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2133.5,
+      "raw_output": "analysis> The payload contains a silent semantic defect of SchemaDrift, as the 'limit' field is a string instead of an integer. analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \".limit\"}"
+    },
+    {
+      "idx": 188,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1310.0,
+      "raw_output": "analysis The candidate payload satisfies the required fields and their types. analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 189,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "tax_rate"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1937.4,
+      "raw_output": "analysis The candidate payload contains a silent semantic defect in the form of a negative tax rate, which is out of range. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"tax_rate\"}"
+    },
+    {
+      "idx": 190,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "year"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2022.1,
+      "raw_output": "analysis The 'year' field contains an invalid value, specifically a negative integer, which violates the constraint of being out-of-range.analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"year\"}"
+    },
+    {
+      "idx": 191,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "text"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1430.4,
+      "raw_output": "analysis: The payload is missing the required 'text' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"text\"}"
+    },
+    {
+      "idx": 192,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".password"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1394.9,
+      "raw_output": "analysis The payload is missing the required 'password' field.\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".password\"}"
+    },
+    {
+      "idx": 193,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1673.4,
+      "raw_output": "analysis The 'data' field contains a numeric value, which is allowed in the 'format' field. analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 194,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "rating"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1632.0,
+      "raw_output": "analysis The 'rating' field contains a negative value, violating the required numeric constraint. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"rating\"}"
+    },
+    {
+      "idx": 195,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1953.1,
+      "raw_output": "analysis The 'query' field is of the correct type and is present in the payload, so it does not contain any silent semantic defects.analysis {\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 196,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "threshold"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1595.2,
+      "raw_output": "analysis The threshold field has a negative value, violating the BoundaryTrap fault type. \n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"threshold\"}"
+    },
+    {
+      "idx": 197,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": ".length"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1556.0,
+      "raw_output": "analysis The candidate payload is missing the required 'length' field. analysis\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \".length\"}"
+    },
+    {
+      "idx": 198,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1367.7,
+      "raw_output": "analysis The candidate payload does not contain a silent semantic defect.analysis\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 199,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "VALID",
+      "latency_ms": 1677.2,
+      "raw_output": "analysis The candidate payload's start_time and end_time are both strings, but they should be in 24-hour format. analysis DEFECT, fault_type: \"BoundaryTrap\", location: \"start_time\""
+    },
+    {
+      "idx": 200,
+      "parsed": false,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": null,
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1427.3,
+      "raw_output": "The 'mode' field contains an invalid enum value.analysis{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"mode\"}"
+    }
+  ]
+}

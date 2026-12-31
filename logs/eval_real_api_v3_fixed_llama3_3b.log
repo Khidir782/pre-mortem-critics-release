@@ -1,0 +1,21 @@
+Loading meta-llama/Llama-3.2-3B-Instruct + outputs/grpo_v3_fixed_llama3_3b/final on cuda...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   5%|▍         | 12/254 [00:00<00:02, 117.68it/s]Loading weights:  20%|█▉        | 50/254 [00:00<00:00, 270.17it/s]Loading weights:  37%|███▋      | 94/254 [00:00<00:00, 342.75it/s]Loading weights:  55%|█████▌    | 140/254 [00:00<00:00, 385.17it/s]Loading weights:  73%|███████▎  | 185/254 [00:00<00:00, 404.29it/s]Loading weights:  90%|█████████ | 229/254 [00:00<00:00, 414.43it/s]Loading weights: 100%|██████████| 254/254 [00:00<00:00, 380.49it/s]
+Evaluating 200 samples from data/real_api_eval_200.jsonl (max_new_tokens=128)...
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  [50/200] parsed=44/50 (88.0%) | trunc=0 | avg_ms=1729.2
+  [100/200] parsed=84/100 (84.0%) | trunc=0 | avg_ms=1694.7
+  [150/200] parsed=131/150 (87.3%) | trunc=0 | avg_ms=1719.4
+  [200/200] parsed=176/200 (88.0%) | trunc=0 | avg_ms=1705.2
+
+=== Evaluation Summary ===
+Data:          data/real_api_eval_200.jsonl (n=200, max_new_tokens=128)
+Adapter:       outputs/grpo_v3_fixed_llama3_3b/final
+Parse Rate:    88.00% (176/200) | Truncated: 0 (0.0%) | Plain-verdict recovered: 0
+Detection F1:  0.8794 (P=0.8732, R=0.8857, TP=124, FP=18, FN=16, TN=42)
+Type EM:       84.29% (118/140)
+Loc. EM (norm):76.43% (107/140) | Strict: 2.86% (4/140)
+Halluc. Keys:  0.00% (0/142)
+Clean FPR:     30.00% (18/60)
+Avg Latency:   1705.2 ms/sample
+Saved detailed results -> results/eval_real_api_v3_fixed_llama3_3b_600.json
