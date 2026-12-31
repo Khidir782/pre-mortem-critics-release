@@ -116,13 +116,39 @@ def train(args) -> None:
     base_model = model_cls.from_pretrained(
         args.model_id,
         torch_dtype=dtype,
+        attn_implementation="sdpa" if device == "cuda" else None,
         device_map="auto" if device == "cuda" else None,
     )
+
+    if "gemma-4" in args.model_id.lower():
+        # Gemma 4 wraps multimodal attention projections in Gemma4ClippableLinear,
+        # which PEFT cannot target directly; restrict LoRA to text nn.Linear layers.
+        attn_names = {"q_proj", "k_proj", "v_proj", "o_proj"}
+        target_modules = [
+            name
+            for name, mod in base_model.named_modules()
+            if isinstance(mod, torch.nn.Linear)
+            and name.rsplit(".", 1)[-1] in attn_names
+            and "vision" not in name
+            and "audio" not in name
+        ]
+        if not target_modules:
+            target_modules = [
+                name
+                for name, mod in base_model.named_modules()
+                if isinstance(mod, torch.nn.Linear)
+                and name.endswith((".q_proj.linear", ".k_proj.linear", ".v_proj.linear", ".o_proj.linear"))
+                and "vision" not in name
+                and "audio" not in name
+            ]
+        print(f"Gemma 4 LoRA targets: {len(target_modules)} linear layers")
+    else:
+        target_modules = ["q_proj", "k_proj", "v_proj", "o_proj"]
 
     lora_cfg = LoraConfig(
         r=args.lora_r,
         lora_alpha=args.lora_alpha,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+        target_modules=target_modules,
         lora_dropout=0.05,
         task_type="CAUSAL_LM",
     )

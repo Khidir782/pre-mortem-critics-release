@@ -1,0 +1,5419 @@
+{
+  "metrics": {
+    "parse_rate": 100.0,
+    "f1": 0.8351648351648352,
+    "precision": 0.987012987012987,
+    "recall": 0.7238095238095238,
+    "type_em": 70.47619047619048,
+    "loc_em": 68.57142857142857,
+    "loc_em_strict": 68.57142857142857,
+    "hallucination_rate": 0.0,
+    "truncation_rate": 0.0,
+    "plain_verdict_recovered": 0,
+    "clean_fpr": 2.2222222222222223,
+    "avg_latency_ms": 1973.2287830266682,
+    "max_new_tokens": 128
+  },
+  "results": [
+    {
+      "idx": 1,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2731.9,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is, so the rule is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 2,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.insured"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1798.8,
+      "raw_output": "<analysis>The insured field is a string \"true\" but should be a boolean true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.insured\"}"
+    },
+    {
+      "idx": 3,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1918.4,
+      "raw_output": "<analysis>The amount is provided as a string instead of a number, violating the required numeric type for amount.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 4,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1960.9,
+      "raw_output": "<analysis>The fee_bps is negative, violating the 0..500 integer constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 5,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.insured"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1842.9,
+      "raw_output": "<analysis>The insured field is a string \"false\" but should be a boolean value.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.insured\"}"
+    },
+    {
+      "idx": 6,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1814.7,
+      "raw_output": "<analysis>The amount is not greater than 0, violating the amount (>0 num) constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 7,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1820.9,
+      "raw_output": "<analysis>The retries field is negative, violating the required range of 0 to 5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 8,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2189.5,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as \"standard\" is valid and not economy.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 9,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1728.2,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=false when using express priority.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 10,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2306.0,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, but it is false, violating the rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 11,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.priority"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2104.3,
+      "raw_output": "<analysis>The payload has fragile set to true and priority set to standard, which violates the rule that fragile=true cannot use economy priority.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.priority\"}"
+    },
+    {
+      "idx": 12,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2146.3,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 13,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2039.9,
+      "raw_output": "<analysis>The kyc_verified field is a boolean but is provided as a string, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 14,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1766.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 15,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1953.8,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the free tier limit, which is not applicable here since the tier is enterprise.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 16,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2257.7,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the currency-specific tax exemption rule for USD orders, which does not apply here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 17,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1941.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as fragile is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 18,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2456.2,
+      "raw_output": "<analysis>The payload violates the free tier rule by having max_rps > 100, but since the tier is \"pro\", this rule does not apply, and all other constraints are satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 19,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1764.3,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the currency-specific rule for tax exemption.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 20,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1766.6,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 21,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1764.3,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 22,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1766.5,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 23,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fragile"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1860.3,
+      "raw_output": "<analysis>fragile is specified as a string \"true\" but must be a boolean</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fragile\"}"
+    },
+    {
+      "idx": 24,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1864.7,
+      "raw_output": "<analysis>Discount percentage cannot be negative as it violates the 0..50 boundary constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 25,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1957.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as fragile is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 26,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2145.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the rule that USD orders cannot be tax_exempt=true, as the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 27,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1723.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 28,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2080.6,
+      "raw_output": "<analysis>The discount_pct is 1005, which exceeds the allowed maximum of 50, violating the constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 29,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1807.7,
+      "raw_output": "<analysis>Quantity is zero, violating the required range of 1 to 100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 30,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1698.6,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 31,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2354.7,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot be tax_exempt=true, which is not applicable here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 32,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1997.6,
+      "raw_output": "<analysis>The payload satisfies all schema and business rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 33,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1836.7,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 34,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2155.5,
+      "raw_output": "<analysis>The free tier constraint is violated as max_rps (262) exceeds the allowed limit of 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 35,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1701.1,
+      "raw_output": "<analysis>Quantity is specified as a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 36,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1840.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 37,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1764.2,
+      "raw_output": "<analysis>The amount is a string instead of a number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 38,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1678.5,
+      "raw_output": "<analysis>timeout_ms is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 39,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1727.4,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and constraint rules, including the fragile and priority dependency.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 40,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1607.3,
+      "raw_output": "<analysis>Quantity is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 41,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1807.2,
+      "raw_output": "<analysis>The pieces field is negative, violating the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 42,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1961.2,
+      "raw_output": "<analysis>The payload satisfies all required fields, correct types, and constraints including the free tier max_rps limit of 100.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 43,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2338.3,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot be tax_exempt=true, which is not applicable here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 44,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1953.9,
+      "raw_output": "<analysis>timeout_ms is negative, violating the 100..30000 range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 45,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1922.0,
+      "raw_output": "<analysis>The weight_kg is a string instead of a number, violating the required numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 46,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.tax_exempt"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2033.7,
+      "raw_output": "<analysis>The tax_exempt field is a string \"true\" instead of a boolean true, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tax_exempt\"}"
+    },
+    {
+      "idx": 47,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.enabled"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1878.2,
+      "raw_output": "<analysis>The enabled field is a boolean but is provided as a string, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.enabled\"}"
+    },
+    {
+      "idx": 48,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1764.4,
+      "raw_output": "<analysis>The amount is provided as a string, violating the required numeric type for amount.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 49,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1741.6,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules including the free tier max_rps limit.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 50,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1688.7,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 51,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1987.5,
+      "raw_output": "<analysis>The payload satisfies all schema and business rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 52,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1999.5,
+      "raw_output": "<analysis>The burst_limit is negative, violating the requirement that it must be greater than or equal to max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 53,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1952.8,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as fragile is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 54,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1687.9,
+      "raw_output": "<analysis>timeout_ms is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 55,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2002.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot be tax_exempt=true, which is not violated here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 56,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2222.4,
+      "raw_output": "<analysis>The amount exceeds 1000, which requires kyc_verified to be true, but it is false, violating the rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 57,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1770.9,
+      "raw_output": "<analysis>The discount_pct is negative, violating the 0..50 range requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 58,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1761.1,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 59,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1989.2,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 60,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1992.4,
+      "raw_output": "<analysis>The weight_kg is negative, violating the 0.1..500 range requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 61,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1876.0,
+      "raw_output": "<analysis>pieces is specified as an integer but is provided as a string, violating the expected type</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 62,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2625.4,
+      "raw_output": "<analysis>The payload specifies a free tier with max_rps not explicitly provided, violating the rule that free tier max_rps must be <= 100, which is a missing constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 63,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1961.8,
+      "raw_output": "<analysis>Timeout_ms is negative, violating the 100..30000 range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 64,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1993.6,
+      "raw_output": "<analysis>The weight_kg is negative, violating the 0.1..500 range requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 65,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1799.0,
+      "raw_output": "<analysis>The pieces field is negative, violating the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 66,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1802.3,
+      "raw_output": "<analysis>The payload satisfies all required fields, correct types, and constraints, including the currency-specific rule for tax exemption.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 67,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1729.2,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 68,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2266.3,
+      "raw_output": "<analysis>The payload has amount missing, which violates the required field constraint and the rule that amount > 1000 requires kyc_verified=true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 69,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2067.9,
+      "raw_output": "<analysis>The max_rps value is negative, violating the required range of 1 to 10000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 70,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1992.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 71,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.tax_exempt"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2021.0,
+      "raw_output": "<analysis>The tax_exempt field is a string \"true\" instead of a boolean true, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tax_exempt\"}"
+    },
+    {
+      "idx": 72,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2542.6,
+      "raw_output": "<analysis>The max_rps value is 0, which violates the required range of 1..10000 and the free tier constraint, making it a boundary violation.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 73,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1634.9,
+      "raw_output": "<analysis>Quantity is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 74,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1960.1,
+      "raw_output": "<analysis>The payload satisfies all schema and range constraints, and there is no violation of the fragile and priority rule since fragile is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 75,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1783.1,
+      "raw_output": "<analysis>The payload lacks the required max_rps field, violating the schema constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 76,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1855.2,
+      "raw_output": "<analysis>timeout_ms is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 77,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2131.6,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint requirements, including the free tier rule which does not apply here since the tier is \"pro\".</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 78,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2006.9,
+      "raw_output": "<analysis>The payload satisfies all schema and business rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 79,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2037.2,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that USD orders cannot be tax_exempt=true, as the currency is MYR.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 80,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1795.5,
+      "raw_output": "<analysis>The pieces field is negative, violating the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 81,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2263.8,
+      "raw_output": "<analysis>The payload has a pieces value of 1008, which exceeds the maximum allowed value of 50, violating the pieces constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 82,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2131.2,
+      "raw_output": "<analysis>The timeout_ms is 0, which violates the required range of 100 to 30000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 83,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2041.1,
+      "raw_output": "<analysis>The discount_pct is a string, but it should be a number within the 0..50 range.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 84,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1955.8,
+      "raw_output": "<analysis>The max_rps field is a string instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 85,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2193.4,
+      "raw_output": "<analysis>The free tier constraint is violated as max_rps (1048) exceeds the allowed limit of 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 86,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1911.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the constraint that USD orders cannot be tax_exempt=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 87,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1971.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 88,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1701.2,
+      "raw_output": "<analysis>Quantity is specified as a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 89,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1609.3,
+      "raw_output": "<analysis>The payload satisfies all schema and semantic constraints, including the fragile and priority rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 90,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2146.1,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as \"standard\" is valid for fragile=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 91,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1802.0,
+      "raw_output": "<analysis>Quantity is zero, violating the required range of 1 to 100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 92,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1811.1,
+      "raw_output": "<analysis>The pieces field is negative, violating the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 93,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1885.7,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint for USD orders.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 94,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1823.3,
+      "raw_output": "<analysis>Quantity is zero, violating the required range of 1 to 100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 95,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2153.3,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rule constraints, including the USD tax exemption rule, which does not apply here since currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 96,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1699.0,
+      "raw_output": "<analysis>The burst_limit is a string when it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 97,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1664.3,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the currency-specific rule for tax exemption.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 98,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2146.0,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is, so this condition is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 99,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2034.5,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 100,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1957.3,
+      "raw_output": "<analysis>pieces value of 1006 violates the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 101,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2888.8,
+      "raw_output": "<analysis>The payload has weight_kg equal to 0, which is within the allowed range of 0.1 to 500, but violates the rule that fragile=true cannot use economy priority, though it uses express which is allowed.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 102,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2012.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as standard is valid.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 103,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1691.1,
+      "raw_output": "<analysis>timeout_ms is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 104,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1919.3,
+      "raw_output": "<analysis>The kyc_verified field is a string \"true\" but should be a boolean true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 105,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2026.9,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as express is used.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 106,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 3785.6,
+      "raw_output": "<analysis>The amount is 0, which is less than or equal to 1000, so kyc_verified does not need to be true, but the payload has kyc_verified=true, which is not a violation of the rule\u2014however, the amount is out of the valid range of 1..50000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 107,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1950.0,
+      "raw_output": "<analysis>The burst_limit is less than max_rps, violating the burst_limit >= max_rps rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 108,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fragile"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2073.0,
+      "raw_output": "<analysis>The \"fragile\" field is incorrectly typed as a string \"false\" instead of a boolean value.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fragile\"}"
+    },
+    {
+      "idx": 109,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1797.8,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 110,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1904.1,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint for USD orders.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 111,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1793.8,
+      "raw_output": "<analysis>The retries field is negative, violating the required range of 0 to 5.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 112,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1980.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the priority and fragile rule, as fragile is false and thus no restriction applies.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 113,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1782.3,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 114,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1855.7,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 115,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2185.9,
+      "raw_output": "<analysis>Amount is greater than 1000, which requires kyc_verified to be true, and it is, so no constraint violation is present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 116,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1994.5,
+      "raw_output": "<analysis>The discount_pct field is a string when it should be a number between 0 and 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 117,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 4134.6,
+      "raw_output": "<analysis>The weight_kg is zero, which is within the allowed range of 0.1 to 500, so it does not violate the boundary trap; however, the specification requires weight_kg to be between 0.1 and 500, inclusive of 0.1 and exclusive of 500, and zero is below the minimum threshold.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 118,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2896.9,
+      "raw_output": "<analysis>The payload has weight_kg equal to 0, which is within the allowed range of 0.1 to 500, but the fragile field is true with express priority, which is allowed per the rule\u2014no violation detected.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 119,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2175.7,
+      "raw_output": "<analysis>The payload includes fragile=true with standard priority, which does not violate the rule that fragile=true cannot use economy priority, so no semantic defect is present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 120,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2082.0,
+      "raw_output": "<analysis>The amount exceeds 1000, which requires kyc_verified to be true, and it is, so the rule is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 121,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.insured"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1832.3,
+      "raw_output": "<analysis>The insured field is a string \"false\" but should be a boolean value.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.insured\"}"
+    },
+    {
+      "idx": 122,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1676.5,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and constraint rules, including the fragile and priority dependency.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 123,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2118.6,
+      "raw_output": "<analysis>The burst_limit is less than the max_rps, violating the requirement that burst_limit must be at least max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 124,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2339.7,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, but it is false, violating the rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 125,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1916.4,
+      "raw_output": "<analysis>The kyc_verified field is a string \"true\" but should be a boolean true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 126,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2150.6,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is, so the rule is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 127,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2457.7,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the rule that USD orders cannot be tax_exempt=true, as the currency is SGD and tax_exempt is true without violating any rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 128,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.tax_exempt"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1930.2,
+      "raw_output": "<analysis>The tax_exempt field is a boolean but is provided as a string, violating the expected type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tax_exempt\"}"
+    },
+    {
+      "idx": 129,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2003.9,
+      "raw_output": "<analysis>The fee_bps field contains a string value instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 130,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1715.6,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 131,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1871.7,
+      "raw_output": "<analysis>The pieces field contains a string value instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 132,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1859.4,
+      "raw_output": "<analysis>The payload lacks the required max_rps field, violating the schema and constraint rules.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 133,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2227.1,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the USD tax exemption rule, as no currency is specified and thus the rule does not apply.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 134,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1795.0,
+      "raw_output": "<analysis>The payload lacks the required max_rps field, violating the schema constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 135,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1990.0,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the free tier limit, which is not applicable here since the tier is enterprise.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 136,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2018.7,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 137,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2011.5,
+      "raw_output": "<analysis>The fee_bps field contains a string value instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 138,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1856.6,
+      "raw_output": "<analysis>The pieces count is zero, violating the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 139,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1992.0,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 140,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1953.2,
+      "raw_output": "<analysis>The payload satisfies all required fields, correct types, and constraints including the free tier max_rps limit of 100.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 141,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1720.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 142,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2107.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 143,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1691.6,
+      "raw_output": "<analysis>The retries field is a string when it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 144,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1733.2,
+      "raw_output": "<analysis>The amount is negative, violating the requirement that amount must be greater than zero.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 145,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1685.9,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 146,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1838.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 147,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1720.5,
+      "raw_output": "<analysis>The amount is negative, violating the minimum value requirement of 1 for amount.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 148,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1941.5,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the free tier limit, which is not applicable here since the tier is enterprise.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 149,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2087.8,
+      "raw_output": "<analysis>The weight_kg value exceeds the maximum allowed limit of 500 kg, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 150,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1785.7,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 151,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2072.5,
+      "raw_output": "<analysis>The timeout_ms is negative, violating the required range of 100 to 30000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 152,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1718.0,
+      "raw_output": "<analysis>Quantity exceeds the allowed range of 1 to 100</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 153,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2068.5,
+      "raw_output": "<analysis>The kyc_verified field is a boolean but is provided as a string, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 154,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2145.6,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 155,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1989.8,
+      "raw_output": "<analysis>The discount_pct is a string when it should be a number between 0 and 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 156,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2025.1,
+      "raw_output": "<analysis>The discount_pct field is a string when it should be a number between 0 and 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 157,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1873.8,
+      "raw_output": "<analysis>timeout_ms is a string instead of an integer, violating the required type constraint</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 158,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1837.2,
+      "raw_output": "<analysis>The pieces value exceeds the maximum allowed of 50, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 159,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1874.0,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 160,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2043.2,
+      "raw_output": "<analysis>Amount is greater than 1000, so kyc_verified must be true, which it is, satisfying the rule</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 161,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1908.2,
+      "raw_output": "<analysis>The quantity is 0, which violates the required range of 1 to 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 162,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1643.2,
+      "raw_output": "<analysis>Quantity is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 163,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2104.4,
+      "raw_output": "<analysis>The payload satisfies all schema and semantic constraints, including the rule that fragile=true cannot use economy priority, as fragile is not set to true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 164,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2111.2,
+      "raw_output": "<analysis>The max_rps value is negative, violating the required range of 1 to 10000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 165,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2309.1,
+      "raw_output": "<analysis>The amount is greater than 1000, so kyc_verified must be true, which it is, and all other fields conform to their types and ranges.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 166,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2184.0,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 167,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1718.0,
+      "raw_output": "<analysis>The retries field is a string when it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 168,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1906.7,
+      "raw_output": "<analysis>The pieces field is 0, which violates the required range of 1..50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 169,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1726.2,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and constraint rules, including the fragile and priority dependency.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 170,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2298.2,
+      "raw_output": "<analysis>The payload specifies \"economy\" priority with fragile set to false, which does not violate the fragile=true cannot use economy rule, so no semantic defect is present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 171,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1989.9,
+      "raw_output": "<analysis>Amount is within valid range and exceeds 1000, requiring kyc_verified to be true, which it is</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 172,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2033.3,
+      "raw_output": "<analysis>fee_bps is a string when it should be an integer, violating the schema type requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 173,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1636.4,
+      "raw_output": "<analysis>The payload satisfies all schema and semantic constraints, including the fragile and priority rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 174,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2025.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as standard is valid.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 175,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1952.5,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 176,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.tax_exempt"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1751.6,
+      "raw_output": "<analysis>The payload violates the rule that USD orders cannot be tax_exempt=true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.tax_exempt\"}"
+    },
+    {
+      "idx": 177,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1785.3,
+      "raw_output": "<analysis>Amount exceeds 1000, requiring kyc_verified to be true, which is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 178,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2022.9,
+      "raw_output": "<analysis>The payload satisfies all schema and semantic constraints, including the fragile priority rule which is not violated since fragile is not set to true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 179,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1907.4,
+      "raw_output": "<analysis>The quantity exceeds the allowed range of 1 to 100, violating the specified constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 180,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2000.2,
+      "raw_output": "<analysis>The burst_limit is negative, violating the requirement that it must be greater than or equal to max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 181,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2701.6,
+      "raw_output": "<analysis>The amount is 552.47, which is greater than 1000, so kyc_verified must be true, but it is missing in the payload.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 182,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2037.7,
+      "raw_output": "<analysis>fee_bps is a string when it should be an integer, violating the schema type requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 183,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1988.4,
+      "raw_output": "<analysis>The max_rps field is a string instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 184,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2033.9,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as standard is valid.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 185,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1715.9,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 186,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1795.8,
+      "raw_output": "<analysis>The payload lacks the required max_rps field, violating the schema constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 187,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1801.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier max_rps limit.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 188,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2144.1,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 189,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2115.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as fragile is false and priority is express.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 190,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1881.6,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the free tier restriction and burst_limit being at least max_rps.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 191,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1916.2,
+      "raw_output": "<analysis>The max_rps field is a stringified number, violating the required integer type specification.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 192,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1691.8,
+      "raw_output": "<analysis>Amount exceeds 1000 and kyc_verified is true, satisfying the rule</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 193,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1991.7,
+      "raw_output": "<analysis>The payload satisfies all schema and business rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 194,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1835.2,
+      "raw_output": "<analysis>The payload satisfies all schema and constraint rules, including the free tier max_rps limit of 100.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 195,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1837.5,
+      "raw_output": "<analysis>The retries field is a string instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 196,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1994.5,
+      "raw_output": "<analysis>The burst_limit is negative, violating the requirement that it must be greater than or equal to max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 197,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2345.4,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, but it is false, violating the rule.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 198,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1923.4,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 199,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1721.1,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 200,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2101.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 201,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1834.1,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 202,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1917.9,
+      "raw_output": "<analysis>pieces value of 1002 violates the required range of 1 to 50</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 203,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2100.6,
+      "raw_output": "<analysis>The burst_limit is less than the max_rps, violating the requirement that burst_limit must be at least max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 204,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1873.8,
+      "raw_output": "<analysis>The pieces count is 0, which violates the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 205,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2924.0,
+      "raw_output": "<analysis>Amount is 0, which is less than or equal to 1000, so kyc_verified requirement does not apply, but the amount is out of the valid range of 1..50000</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 206,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1949.1,
+      "raw_output": "<analysis>The max_rps field is a string instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 207,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2259.3,
+      "raw_output": "<analysis>The free tier rule requires max_rps <= 100, but the payload specifies 1060, violating the constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 208,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1678.6,
+      "raw_output": "<analysis>The burst_limit is a string when it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 209,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1578.3,
+      "raw_output": "<analysis>The amount is incorrectly stringified instead of a number.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 210,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1837.5,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 211,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2335.0,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot be tax_exempt=true, which is not applicable here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 212,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2082.9,
+      "raw_output": "<analysis>The payload satisfies all required fields and constraints, including positive amount, valid currency, within quantity range, and no tax exemption for USD orders.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 213,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1996.5,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as standard is used.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 214,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1992.0,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 215,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1687.3,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the USD tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 216,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1917.7,
+      "raw_output": "<analysis>The payload satisfies all required fields with correct types and values, and since fragile is false, the priority constraint does not apply.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 217,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2076.8,
+      "raw_output": "<analysis>The weight_kg value exceeds the maximum allowed limit of 500 kg, violating the boundary constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 218,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2151.3,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 219,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2038.7,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is satisfied in the payload.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 220,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.insured"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1925.5,
+      "raw_output": "<analysis>The insured field is incorrectly typed as a string \"true\" instead of a boolean true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.insured\"}"
+    },
+    {
+      "idx": 221,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1954.5,
+      "raw_output": "<analysis>The payload satisfies all required fields, correct types, and constraints including the free tier max_rps limit of 100.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 222,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1845.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 223,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1764.0,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the currency-specific rule for tax exemption.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 224,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1762.5,
+      "raw_output": "<analysis>The amount is a float, which violates the required numeric type specification for amount.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 225,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1581.5,
+      "raw_output": "<analysis>The amount is incorrectly stringified instead of a number.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 226,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1761.8,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier max_rps limit.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 227,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1986.7,
+      "raw_output": "<analysis>The payload satisfies all schema and business rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 228,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2001.2,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 229,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1996.1,
+      "raw_output": "<analysis>The weight_kg is negative, violating the 0.1..500 range requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 230,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2008.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true does not allow economy priority, as standard is valid.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 231,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1574.1,
+      "raw_output": "<analysis>The amount is incorrectly stringified instead of a number.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 232,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1569.0,
+      "raw_output": "<analysis>The amount is incorrectly stringified instead of a number.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 233,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1764.1,
+      "raw_output": "<analysis>The discount_pct is negative, violating the 0..50 range requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 234,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2267.9,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the currency-specific tax exemption rule for USD orders, which does not apply here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 235,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1722.6,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 236,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2035.1,
+      "raw_output": "<analysis>The kyc_verified field is a boolean but is provided as a string, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 237,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1957.5,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as fragile is false.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 238,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1568.8,
+      "raw_output": "<analysis>The amount is incorrectly stringified instead of a number.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 239,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.enabled"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1779.6,
+      "raw_output": "<analysis>The enabled field is a string \"true\" but should be a boolean true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.enabled\"}"
+    },
+    {
+      "idx": 240,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1967.1,
+      "raw_output": "<analysis>timeout_ms is negative, violating the 100..30000 range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 241,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1912.8,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is satisfied.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 242,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2264.4,
+      "raw_output": "<analysis>The payload specifies \"economy\" priority with fragile set to false, which does not violate the fragile=true cannot use economy rule, so no semantic defect is present.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 243,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.priority"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1689.6,
+      "raw_output": "<analysis>The payload violates the rule that fragile=true cannot use economy priority.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.priority\"}"
+    },
+    {
+      "idx": 244,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1785.3,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rule constraints, including the USD tax exemption rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 245,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2190.2,
+      "raw_output": "<analysis>The discount_pct is 1025, which exceeds the allowed range of 0 to 50, violating the constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 246,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1782.8,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the currency-specific rule for tax exemption.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 247,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1861.6,
+      "raw_output": "<analysis>The quantity is negative, violating the required range of 1 to 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 248,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 3298.4,
+      "raw_output": "<analysis>The max_rps value of 1004 exceeds the free tier limit of 100 and the general max_rps constraint of 1..10000, violating the tier-specific rule for free tier and the overall boundary for max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 249,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2074.9,
+      "raw_output": "<analysis>The max_rps value is negative, violating the required range of 1 to 10000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 250,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2001.4,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 251,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.enabled"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1867.2,
+      "raw_output": "<analysis>The enabled field is a boolean but is provided as a string, violating the expected type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.enabled\"}"
+    },
+    {
+      "idx": 252,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1759.8,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and constraint rules, including the fragile and priority dependency.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 253,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2181.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 254,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1998.5,
+      "raw_output": "<analysis>The amount exceeds 1000, which requires kyc_verified to be true, and it is satisfied in the payload.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 255,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2007.5,
+      "raw_output": "<analysis>fee_bps is a string when it should be an integer, violating the schema type requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 256,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1714.3,
+      "raw_output": "<analysis>The retries field is a string when it should be an integer.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 257,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1694.5,
+      "raw_output": "<analysis>burst_limit is a string when it should be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 258,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2025.0,
+      "raw_output": "<analysis>The kyc_verified field is a boolean but is provided as a string, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 259,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.pieces"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1857.7,
+      "raw_output": "<analysis>The pieces field is negative, violating the required range of 1 to 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.pieces\"}"
+    },
+    {
+      "idx": 260,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2170.9,
+      "raw_output": "<analysis>The free tier constraint is violated as max_rps (155) exceeds the allowed limit of 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 261,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1771.3,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 262,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2182.6,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as \"standard\" is valid for fragile=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 263,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2109.7,
+      "raw_output": "<analysis>The max_rps value is negative, violating the required range of 1 to 10000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 264,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2148.9,
+      "raw_output": "<analysis>The timeout_ms is 0, which violates the required range of 100 to 30000.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 265,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1719.1,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the USD tax exemption rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 266,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2306.2,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rules, including the currency-specific tax exemption rule for USD orders, which does not apply here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 267,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 2149.2,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the conditional requirement that amount > 1000 implies kyc_verified=true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 268,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.priority"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1678.0,
+      "raw_output": "<analysis>The payload violates the rule that fragile=true cannot use economy priority.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.priority\"}"
+    },
+    {
+      "idx": 269,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1794.1,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and business rules, including the currency-specific tax exemption constraint.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 270,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1871.4,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 271,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1643.9,
+      "raw_output": "<analysis>Quantity is a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 272,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1866.5,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier restriction which does not apply here.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 273,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2700.3,
+      "raw_output": "<analysis>The max_rps value is 0, which violates the required range of 1..10000 and the free tier constraint of max_rps <= 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 274,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.retries"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1867.6,
+      "raw_output": "<analysis>The retries field is a string instead of an integer, violating the required type constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.retries\"}"
+    },
+    {
+      "idx": 275,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.kyc_verified"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1941.9,
+      "raw_output": "<analysis>The kyc_verified field is a string \"true\" but should be a boolean true.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.kyc_verified\"}"
+    },
+    {
+      "idx": 276,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.priority"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1648.8,
+      "raw_output": "<analysis>The payload violates the rule that fragile=true cannot use economy priority.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.priority\"}"
+    },
+    {
+      "idx": 277,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.amount"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1571.0,
+      "raw_output": "<analysis>The amount is incorrectly stringified instead of a number.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.amount\"}"
+    },
+    {
+      "idx": 278,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.insured"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1930.8,
+      "raw_output": "<analysis>The \"insured\" field is a string \"false\" but should be a boolean value.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.insured\"}"
+    },
+    {
+      "idx": 279,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2453.6,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the currency-specific rule that USD orders cannot be tax_exempt=true, which is not applicable here since the currency is SGD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 280,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.timeout_ms"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1991.0,
+      "raw_output": "<analysis>Timeout_ms is negative, violating the 100..30000 range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.timeout_ms\"}"
+    },
+    {
+      "idx": 281,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fragile"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1882.7,
+      "raw_output": "<analysis>fragile is specified as a string \"false\" but must be a boolean</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fragile\"}"
+    },
+    {
+      "idx": 282,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1759.8,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the currency-specific tax exemption rule.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 283,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2191.6,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and it is\u2014so no constraint is violated.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 284,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1838.7,
+      "raw_output": "<analysis>The quantity is negative, violating the required range of 1 to 100.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 285,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1912.1,
+      "raw_output": "<analysis>Fee_bps is negative, violating the 0..500 range requirement</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 286,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1992.9,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier max_rps limit of 100.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 287,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2920.0,
+      "raw_output": "<analysis>The amount is greater than 1000, which requires kyc_verified to be true, and this condition is satisfied, but fee_bps is a string instead of an integer, violating the schema type requirement.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 288,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1776.8,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier max_rps limit.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 289,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.tax_exempt"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1934.5,
+      "raw_output": "<analysis>The tax_exempt field is a boolean but is provided as a string, violating the expected type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.tax_exempt\"}"
+    },
+    {
+      "idx": 290,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.weight_kg"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1919.4,
+      "raw_output": "<analysis>The weight_kg is a string instead of a number, violating the expected numeric type.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.weight_kg\"}"
+    },
+    {
+      "idx": 291,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.discount_pct"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1999.0,
+      "raw_output": "<analysis>The discount_pct is a string when it should be a number between 0 and 50.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.discount_pct\"}"
+    },
+    {
+      "idx": 292,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2015.8,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as express is used instead.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 293,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2082.1,
+      "raw_output": "<analysis>The payload satisfies all schema and value constraints, including the rule that fragile=true cannot use economy priority, as fragile is not set to true.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 294,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "ConstraintDrop",
+        "location": "$.max_rps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1805.0,
+      "raw_output": "<analysis>The payload lacks the required max_rps field, violating the schema constraint.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"ConstraintDrop\", \"location\": \"$.max_rps\"}"
+    },
+    {
+      "idx": 295,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.burst_limit"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1995.4,
+      "raw_output": "<analysis>The burst_limit is negative, violating the requirement that it must be greater than or equal to max_rps.</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.burst_limit\"}"
+    },
+    {
+      "idx": 296,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": false,
+      "loc_ok": false,
+      "loc_ok_strict": false,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 2423.4,
+      "raw_output": "<analysis>The payload satisfies all required fields, types, and constraints, including the rule that USD orders cannot be tax_exempt=true, which is not violated here since currency is not specified as USD.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 297,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1762.4,
+      "raw_output": "<analysis>The payload satisfies all schema, boundary, and constraint rules, including the free tier max_rps limit.</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    },
+    {
+      "idx": 298,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "SchemaDrift",
+        "location": "$.quantity"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1681.3,
+      "raw_output": "<analysis>Quantity is specified as a string when it must be an integer</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"SchemaDrift\", \"location\": \"$.quantity\"}"
+    },
+    {
+      "idx": 299,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "DEFECT",
+        "fault_type": "BoundaryTrap",
+        "location": "$.fee_bps"
+      },
+      "gt_verdict": "DEFECT",
+      "latency_ms": 1992.5,
+      "raw_output": "<analysis>Fee_bps is negative, violating the 0..500 range required by the specification</analysis>\n{\"verdict\": \"DEFECT\", \"fault_type\": \"BoundaryTrap\", \"location\": \"$.fee_bps\"}"
+    },
+    {
+      "idx": 300,
+      "parsed": true,
+      "truncated": false,
+      "plain_verdict": null,
+      "type_ok": true,
+      "loc_ok": true,
+      "loc_ok_strict": true,
+      "hallucinated_key": false,
+      "pred": {
+        "verdict": "VALID",
+        "fault_type": "NONE",
+        "location": null
+      },
+      "gt_verdict": "VALID",
+      "latency_ms": 1495.3,
+      "raw_output": "<analysis>The payload satisfies all schema, range, and business rule constraints</analysis>\n{\"verdict\": \"VALID\", \"fault_type\": \"NONE\", \"location\": null}"
+    }
+  ]
+}

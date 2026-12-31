@@ -1,0 +1,79 @@
+Using device: cuda
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 48/398 [00:00<00:00, 466.40it/s]Loading weights:  26%|██▌       | 103/398 [00:00<00:00, 507.63it/s]Loading weights:  41%|████      | 163/398 [00:00<00:00, 544.34it/s]Loading weights:  56%|█████▌    | 223/398 [00:00<00:00, 560.52it/s]Loading weights:  72%|███████▏  | 286/398 [00:00<00:00, 581.29it/s]Loading weights:  87%|████████▋ | 345/398 [00:00<00:00, 570.85it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 563.95it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1532.21it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1858.39it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1659.63it/s]
+trainable params: 11,796,480 || all params: 4,034,264,576 || trainable%: 0.2924
+/opt/conda/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+step    1/600 | loss=+0.0000 | R=0.450 | loc_em=0.0% | fpr=0.0% | lam=0.500 | kl=0.0000 | scaf=False
+step   10/600 | loss=+0.0000 | R=0.489 | loc_em=10.0% | fpr=100.0% | lam=0.690 | kl=0.0000 | scaf=False
+step   20/600 | loss=+0.0000 | R=0.427 | loc_em=7.5% | fpr=100.0% | lam=0.880 | kl=0.0009 | scaf=False
+step   30/600 | loss=+0.0000 | R=0.646 | loc_em=27.5% | fpr=100.0% | lam=1.070 | kl=0.0025 | scaf=False
+step   40/600 | loss=+0.0000 | R=0.490 | loc_em=30.0% | fpr=83.3% | lam=1.227 | kl=0.0000 | scaf=False
+step   50/600 | loss=+0.0000 | R=0.399 | loc_em=2.5% | fpr=100.0% | lam=1.417 | kl=0.0007 | scaf=False
+step   60/600 | loss=-0.0078 | R=0.584 | loc_em=10.0% | fpr=100.0% | lam=1.607 | kl=0.0021 | scaf=False
+step   70/600 | loss=+0.0000 | R=0.550 | loc_em=30.0% | fpr=100.0% | lam=1.797 | kl=0.0000 | scaf=False
+step   80/600 | loss=+0.0000 | R=0.557 | loc_em=22.5% | fpr=66.7% | lam=1.920 | kl=0.0030 | scaf=False
+step   90/600 | loss=+0.0000 | R=0.489 | loc_em=17.5% | fpr=100.0% | lam=2.110 | kl=0.0016 | scaf=False
+step  100/600 | loss=+0.0000 | R=0.477 | loc_em=10.0% | fpr=100.0% | lam=2.300 | kl=0.0016 | scaf=False
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Saved checkpoint -> outputs/grpo_v3_qwen3_4b/step_100
+step  110/600 | loss=+0.0000 | R=0.319 | loc_em=10.0% | fpr=100.0% | lam=2.490 | kl=0.0026 | scaf=False
+step  120/600 | loss=+0.0000 | R=0.550 | loc_em=20.0% | fpr=100.0% | lam=2.680 | kl=0.0000 | scaf=False
+step  130/600 | loss=-0.0059 | R=0.551 | loc_em=20.0% | fpr=100.0% | lam=2.870 | kl=0.0117 | scaf=False
+step  140/600 | loss=+0.0000 | R=0.419 | loc_em=2.5% | fpr=100.0% | lam=3.060 | kl=0.0026 | scaf=False
+step  150/600 | loss=+0.0000 | R=0.436 | loc_em=20.0% | fpr=66.7% | lam=3.183 | kl=0.0074 | scaf=False
+step  160/600 | loss=+0.0000 | R=0.545 | loc_em=12.5% | fpr=100.0% | lam=3.373 | kl=0.0064 | scaf=False
+step  170/600 | loss=+0.0000 | R=0.605 | loc_em=20.0% | fpr=100.0% | lam=3.563 | kl=0.0058 | scaf=False
+step  180/600 | loss=+0.0000 | R=0.497 | loc_em=22.5% | fpr=66.7% | lam=3.687 | kl=0.0040 | scaf=False
+step  190/600 | loss=+0.0000 | R=0.495 | loc_em=30.0% | fpr=80.0% | lam=3.837 | kl=0.0000 | scaf=False
+step  200/600 | loss=+0.0000 | R=0.470 | loc_em=20.0% | fpr=75.0% | lam=3.977 | kl=0.0000 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_qwen3_4b/step_200
+step  210/600 | loss=-0.0059 | R=0.505 | loc_em=32.5% | fpr=75.0% | lam=4.000 | kl=0.0031 | scaf=False
+step  220/600 | loss=+0.0000 | R=0.484 | loc_em=10.0% | fpr=100.0% | lam=4.000 | kl=0.0050 | scaf=False
+step  230/600 | loss=+0.0000 | R=0.419 | loc_em=2.5% | fpr=100.0% | lam=4.000 | kl=0.0058 | scaf=False
+step  240/600 | loss=+0.0000 | R=0.422 | loc_em=10.0% | fpr=100.0% | lam=4.000 | kl=0.0021 | scaf=False
+step  250/600 | loss=+0.0000 | R=0.607 | loc_em=22.5% | fpr=50.0% | lam=4.000 | kl=0.0014 | scaf=False
+step  260/600 | loss=+0.0000 | R=0.565 | loc_em=10.0% | fpr=100.0% | lam=4.000 | kl=0.0005 | scaf=False
+step  270/600 | loss=+0.0000 | R=0.616 | loc_em=17.5% | fpr=50.0% | lam=4.000 | kl=0.0037 | scaf=False
+step  280/600 | loss=+0.0000 | R=0.432 | loc_em=15.0% | fpr=100.0% | lam=4.000 | kl=0.0017 | scaf=False
+step  290/600 | loss=+0.0000 | R=0.265 | loc_em=0.0% | fpr=100.0% | lam=4.000 | kl=0.0000 | scaf=False
+step  300/600 | loss=-0.0059 | R=0.427 | loc_em=17.5% | fpr=100.0% | lam=4.000 | kl=0.0028 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_qwen3_4b/step_300
+step  310/600 | loss=+0.0000 | R=0.566 | loc_em=12.5% | fpr=100.0% | lam=4.000 | kl=0.0154 | scaf=False
+step  320/600 | loss=+0.0137 | R=0.430 | loc_em=20.0% | fpr=100.0% | lam=4.000 | kl=0.0046 | scaf=False
+step  330/600 | loss=+0.0000 | R=0.606 | loc_em=32.5% | fpr=66.7% | lam=4.000 | kl=0.0090 | scaf=False
+step  340/600 | loss=+0.0000 | R=0.456 | loc_em=5.0% | fpr=100.0% | lam=4.000 | kl=0.0010 | scaf=False
+step  350/600 | loss=+0.0000 | R=0.537 | loc_em=20.0% | fpr=100.0% | lam=4.000 | kl=0.0016 | scaf=False
+step  360/600 | loss=+0.0000 | R=0.568 | loc_em=37.5% | fpr=80.0% | lam=4.000 | kl=0.0003 | scaf=False
+step  370/600 | loss=+0.0000 | R=0.521 | loc_em=17.5% | fpr=100.0% | lam=4.000 | kl=0.0119 | scaf=False
+step  380/600 | loss=+0.0000 | R=0.391 | loc_em=7.5% | fpr=100.0% | lam=4.000 | kl=0.0061 | scaf=False
+step  390/600 | loss=+0.0000 | R=0.570 | loc_em=25.0% | fpr=33.3% | lam=4.000 | kl=0.0034 | scaf=False
+step  400/600 | loss=+0.0000 | R=0.622 | loc_em=37.5% | fpr=66.7% | lam=4.000 | kl=0.0007 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_qwen3_4b/step_400
+step  410/600 | loss=+0.0000 | R=0.455 | loc_em=12.5% | fpr=80.0% | lam=4.000 | kl=0.0051 | scaf=False
+step  420/600 | loss=+0.0283 | R=0.568 | loc_em=25.0% | fpr=66.7% | lam=4.000 | kl=0.0041 | scaf=False
+step  430/600 | loss=+0.0000 | R=0.331 | loc_em=7.5% | fpr=100.0% | lam=4.000 | kl=0.0039 | scaf=False
+step  440/600 | loss=+0.0000 | R=0.495 | loc_em=30.0% | fpr=100.0% | lam=4.000 | kl=0.0000 | scaf=False
+step  450/600 | loss=+0.0000 | R=0.449 | loc_em=12.5% | fpr=100.0% | lam=4.000 | kl=0.0012 | scaf=False
+step  460/600 | loss=+0.0000 | R=0.470 | loc_em=20.0% | fpr=75.0% | lam=4.000 | kl=0.0000 | scaf=False
+step  470/600 | loss=+0.0000 | R=0.535 | loc_em=10.0% | fpr=100.0% | lam=4.000 | kl=0.0046 | scaf=False
+step  480/600 | loss=+0.0000 | R=0.509 | loc_em=10.0% | fpr=100.0% | lam=4.000 | kl=0.0008 | scaf=False
+step  490/600 | loss=+0.0059 | R=0.601 | loc_em=22.5% | fpr=100.0% | lam=4.000 | kl=0.0049 | scaf=False
+step  500/600 | loss=+0.0000 | R=0.429 | loc_em=20.0% | fpr=75.0% | lam=4.000 | kl=0.0000 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_qwen3_4b/step_500
+step  510/600 | loss=+0.0000 | R=0.656 | loc_em=35.0% | fpr=100.0% | lam=4.000 | kl=0.0103 | scaf=False
+step  520/600 | loss=+0.0000 | R=0.599 | loc_em=20.0% | fpr=100.0% | lam=4.000 | kl=0.0045 | scaf=False
+step  530/600 | loss=+0.0000 | R=0.579 | loc_em=35.0% | fpr=80.0% | lam=4.000 | kl=0.0064 | scaf=False
+step  540/600 | loss=+0.0000 | R=0.530 | loc_em=7.5% | fpr=100.0% | lam=4.000 | kl=0.0093 | scaf=False
+step  550/600 | loss=+0.0000 | R=0.452 | loc_em=17.5% | fpr=100.0% | lam=4.000 | kl=0.0037 | scaf=False
+step  560/600 | loss=+0.0068 | R=0.562 | loc_em=30.0% | fpr=50.0% | lam=4.000 | kl=0.0050 | scaf=False
+step  570/600 | loss=+0.0098 | R=0.576 | loc_em=2.5% | fpr=50.0% | lam=4.000 | kl=0.0051 | scaf=False
+step  580/600 | loss=+0.0020 | R=0.452 | loc_em=20.0% | fpr=100.0% | lam=4.000 | kl=0.0207 | scaf=False
+step  590/600 | loss=+0.0000 | R=0.620 | loc_em=30.0% | fpr=75.0% | lam=4.000 | kl=0.0103 | scaf=False
+step  600/600 | loss=+0.0000 | R=0.444 | loc_em=15.0% | fpr=100.0% | lam=4.000 | kl=0.0057 | scaf=False
+Saved checkpoint -> outputs/grpo_v3_qwen3_4b/step_600
+Training complete. Saved final LoRA adapter -> outputs/grpo_v3_qwen3_4b/final

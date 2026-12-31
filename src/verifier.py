@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 
-THINK_PATTERN = re.compile(r"<think>(.*?)</think>", re.DOTALL)
+THINK_PATTERN = re.compile(r"<(?:think|analysis)>(.*?)</(?:think|analysis)>", re.DOTALL)
 VALID_VERDICTS = {"VALID", "DEFECT"}
 VALID_FAULT_TYPES = {"NONE", "SchemaDrift", "BoundaryTrap", "ConstraintDrop"}
 

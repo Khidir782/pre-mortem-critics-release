@@ -1,0 +1,21 @@
+Loading Qwen/Qwen3-4B-Instruct-2507 + none on cuda...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<04:24,  1.50it/s]Loading weights:  12%|█▏        | 49/398 [00:00<00:04, 85.32it/s]Loading weights:  26%|██▌       | 103/398 [00:00<00:01, 175.69it/s]Loading weights:  40%|███▉      | 159/398 [00:00<00:00, 259.95it/s]Loading weights:  54%|█████▍    | 214/398 [00:01<00:00, 325.25it/s]Loading weights:  66%|██████▌   | 262/398 [00:01<00:00, 286.21it/s]Loading weights:  76%|███████▌  | 302/398 [00:01<00:00, 209.92it/s]Loading weights:  84%|████████▍ | 335/398 [00:01<00:00, 230.81it/s]Loading weights:  92%|█████████▏| 367/398 [00:02<00:00, 174.22it/s]Loading weights:  98%|█████████▊| 392/398 [00:02<00:00, 183.24it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 186.31it/s]
+Evaluating 200 samples from data/real_api_eval_200.jsonl (max_new_tokens=128)...
+  [50/200] parsed=48/50 (96.0%) | trunc=0 | avg_ms=1790.5
+  [100/200] parsed=94/100 (94.0%) | trunc=0 | avg_ms=1790.9
+  [150/200] parsed=140/150 (93.3%) | trunc=0 | avg_ms=1794.2
+  [200/200] parsed=186/200 (93.0%) | trunc=0 | avg_ms=1795.1
+
+=== Evaluation Summary ===
+Data:          data/real_api_eval_200.jsonl (n=200, max_new_tokens=128)
+Adapter:       none
+Parse Rate:    93.00% (186/200) | Truncated: 0 (0.0%) | Plain-verdict recovered: 0
+Detection F1:  0.9112 (P=0.9916, R=0.8429, TP=118, FP=1, FN=22, TN=59)
+Type EM:       80.00% (112/140)
+Loc. EM (norm):80.00% (112/140) | Strict: 80.00% (112/140)
+Halluc. Keys:  0.00% (0/119)
+Clean FPR:     1.67% (1/60)
+Avg Latency:   1795.1 ms/sample
+Saved detailed results -> results/eval_real_api_base_qwen3_4b.json

@@ -8,6 +8,7 @@ probabilistic key renaming (rename_prob=0.35).
 import copy
 import json
 import random
+import re
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -121,14 +122,31 @@ MUTATORS = {
 # 3. Alpha-Renaming for OOD Evaluation & v2 Training Regularization (H2)
 # ---------------------------------------------------------------------------
 
+def rename_spec_description(spec_description: str, key_map: Dict[str, str]) -> str:
+    """Apply key_map consistently to field names mentioned in spec_description."""
+    if not key_map:
+        return spec_description
+    # Replace longest keys first with word boundaries to avoid partial matches.
+    pattern = re.compile(
+        r"\b(" + "|".join(re.escape(k) for k in sorted(key_map.keys(), key=len, reverse=True)) + r")\b"
+    )
+    return pattern.sub(lambda m: key_map[m.group(0)], spec_description)
+
+
 def alpha_rename_payload(
     payload: Dict[str, Any],
     location: Optional[str],
     prefix: str = "field_",
+    full_keys: Optional[List[str]] = None,
 ) -> Tuple[Dict[str, Any], Optional[str], Dict[str, str]]:
-    """Deterministically rename JSON keys to block identifier memorization."""
-    key_map = {k: f"{prefix}{i}" for i, k in enumerate(sorted(payload.keys()))}
-    renamed = {key_map[k]: v for k, v in payload.items()}
+    """Deterministically rename JSON keys to block identifier memorization.
+
+    Pass full_keys (e.g., sorted(clean_payload.keys())) so dropped required keys
+    in ConstraintDrop still receive a consistent mapping and non-null location.
+    """
+    all_keys = sorted(full_keys) if full_keys is not None else sorted(payload.keys())
+    key_map = {k: f"{prefix}{i}" for i, k in enumerate(all_keys)}
+    renamed = {key_map[k]: v for k, v in payload.items() if k in key_map}
 
     new_loc = None
     if location and location.startswith("$."):
@@ -324,10 +342,12 @@ def generate_dataset(
     seed: int = 42,
     alpha_rename: bool = False,
     rename_prob: float = 0.0,
+    prefix_pool: Optional[List[str]] = None,
 ) -> List[PreMortemSample]:
     rng = random.Random(seed)
     n_clean = round(n_total * clean_ratio)
     n_defect = n_total - n_clean
+    prefixes = prefix_pool or ["field_"]
 
     samples: List[PreMortemSample] = []
 
@@ -337,13 +357,18 @@ def generate_dataset(
         payload = gen_fn(i, rng)
         if syntactic_gate(payload) and oracle(payload):
             do_rename = alpha_rename or (rng.random() < rename_prob)
-            final_payload, _, _ = (
-                alpha_rename_payload(payload, None) if do_rename else (payload, None, {})
-            )
+            if do_rename:
+                pfx = rng.choice(prefixes)
+                final_payload, _, key_map = alpha_rename_payload(
+                    payload, None, prefix=pfx, full_keys=sorted(payload.keys())
+                )
+                final_spec = rename_spec_description(spec_desc, key_map)
+            else:
+                final_payload, final_spec = payload, spec_desc
             samples.append(PreMortemSample(
                 sample_id=f"clean_{i:05d}",
                 spec_name=spec_name,
-                spec_description=spec_desc,
+                spec_description=final_spec,
                 payload=final_payload,
                 label={"verdict": "VALID", "fault_type": "NONE", "location": None},
                 split_tag="ood_renamed" if alpha_rename else ("id_renamed" if do_rename else "id"),
@@ -367,16 +392,20 @@ def generate_dataset(
         if syntactic_gate(mutated) and semantic_oracle_gate(oracle, clean, mutated):
             do_rename = alpha_rename or (rng.random() < rename_prob)
             if do_rename:
-                final_payload, final_loc, _ = alpha_rename_payload(mutated, loc)
+                pfx = rng.choice(prefixes)
+                final_payload, final_loc, key_map = alpha_rename_payload(
+                    mutated, loc, prefix=pfx, full_keys=sorted(clean.keys())
+                )
+                final_spec = rename_spec_description(spec_desc, key_map)
                 split_tag = "ood_renamed" if alpha_rename else "id_renamed"
             else:
-                final_payload, final_loc = mutated, loc
+                final_payload, final_loc, final_spec = mutated, loc, spec_desc
                 split_tag = "id"
 
             samples.append(PreMortemSample(
                 sample_id=f"defect_{len(samples):05d}",
                 spec_name=spec_name,
-                spec_description=spec_desc,
+                spec_description=final_spec,
                 payload=final_payload,
                 label={"verdict": "DEFECT", "fault_type": fault_type, "location": final_loc},
                 split_tag=split_tag,
