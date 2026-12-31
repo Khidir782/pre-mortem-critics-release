@@ -65,7 +65,11 @@ def main():
         torch_dtype=torch.bfloat16 if device == "cuda" else torch.float32,
         device_map="auto" if device == "cuda" else None,
     )
-    model = PeftModel.from_pretrained(base, args.adapter_dir)
+    model = (
+        base
+        if args.adapter_dir.lower() == "none"
+        else PeftModel.from_pretrained(base, args.adapter_dir)
+    )
     model.eval()
 
     samples = load_jsonl(args.eval_data, args.limit)
