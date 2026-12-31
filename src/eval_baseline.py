@@ -30,6 +30,7 @@ Fault taxonomy:
 You MUST respond with EXACTLY:
 <analysis>1 short sentence check (no numbered list, no markdown)</analysis>
 {"verdict": "VALID" or "DEFECT", "fault_type": "NONE" or "SchemaDrift" or "BoundaryTrap" or "ConstraintDrop", "location": "$.field_name" or null}
+Consistency rule: if fault_type is not "NONE", "verdict" MUST be "DEFECT". If "verdict" is "VALID", "fault_type" MUST be "NONE" and "location" MUST be null.
 """
 
 
