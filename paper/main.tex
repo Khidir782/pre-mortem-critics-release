@@ -25,12 +25,15 @@
 
 \author{
   \textbf{Muhammad Khidir Bin Mansor}\\
-  Independent AI Researcher\\
   \texttt{muhammadkhidir.m17@gmail.com}\\
   ORCID: \href{https://orcid.org/0009-0009-5825-7718}{0009-0009-5825-7718}
 }
 
 \date{December 2026}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \begin{document}
 
@@ -86,7 +89,7 @@ Standard reward shaping mixes task accuracy and safety or abstention penalties i
 Let $x$ denote an input structured JSON payload paired with its schema specification. A pre-mortem critic policy $\pi_\theta$ generates a structured JSON verdict $\hat{y} = (\hat{v}, \hat{t}, \hat{l})$, where:
 \begin{itemize}
     \item $\hat{v} \in \{\texttt{VALID}, \texttt{DEFECT}\}$ is the overall binary verdict;
-    \item $\hat{t} \in \{\texttt{NONE}, \texttt{SchemaDrift}, \texttt{BoundaryTrap}, \texttt{ConstraintDrop}\}$ is the predicted fault category;
+    \item $\hat{t} \in \{\texttt{NONE}, \texttt{SchemaDrift}, \texttt{BoundaryTrap},$ \texttt{ConstraintDrop}$\}$ is the predicted fault category;
     \item $\hat{l}$ is the predicted defective field location expressed as a JSONPath string (or \texttt{null}/\texttt{None} when valid).
 \end{itemize}
 
@@ -208,14 +211,14 @@ Figure~\ref{fig:training_curves_1200} isolates the extended 1,200-step v2 A10G r
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{training_curves_400.pdf}
+\includegraphics[width=0.95\textwidth]{training_curves_400.pdf}
 \caption{400-step training dynamics of Constrained Scaf-GRPO on \texttt{Llama-3.2-3B-Instruct}, comparing v1 (T4) and v2 (A10G). From left to right: mean task reward $R$, training localization exact match (\%), batch clean FPR (\%) relative to the $\tau = 5\%$ target ceiling, and dual multiplier $\lambda$ (dotted vertical lines mark on-demand scaffolding events).}
 \label{fig:training_curves_400}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{training_curves_1200.pdf}
+\includegraphics[width=0.95\textwidth]{training_curves_1200.pdf}
 \caption{Extended 1,200-step training dynamics for Constrained Scaf-GRPO v2 (A10G). The dual multiplier $\lambda$ stabilizes near $1.27$ after peaking at $1.33$, driving batch clean FPR down toward the $\tau = 5\%$ budget while maintaining bounded KL divergence ($\mathrm{KL} = 0.0212$ at step 1,200).}
 \label{fig:training_curves_1200}
 \end{figure*}
@@ -311,13 +314,13 @@ Before updating \texttt{src/fault\_injector.py}, our initial 600-step v3 run on 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{training_curves_v3_qwen3_4b.pdf}
+\includegraphics[width=0.95\textwidth]{training_curves_v3_qwen3_4b.pdf}
 \caption{600-step v3 training dynamics on \texttt{Qwen/Qwen3-4B-Instruct-2507} comparing the legacy broken-spec split (purple, $\lambda$ saturated at $4.000$) against the fixed consistent alpha-renaming split (green, FPR dropping from $11.1\%$ in steps 1--300 to $6.3\%$ in steps 301--600 with $\lambda$ stabilizing near $0.96$).}
 \label{fig:training_curves_v3}
 \end{figure*}
 
 \paragraph{Real-World API Evaluation Split.}
-To test generalization beyond synthetic domains, we constructed \texttt{data/real\_api\_eval\_200.jsonl} via \texttt{src/build\_real\_eval.py}, streaming schema-valid OpenAI-style function-calling pairs from \texttt{Archangel-system/glaive-function-calling-v2-openai-native} across 111 distinct API schemas ($n=200$: 60 \texttt{NONE}, 46 \texttt{SchemaDrift}, 48 \texttt{ConstraintDrop}, 46 \texttt{BoundaryTrap}).
+To test generalization beyond synthetic domains, we constructed \texttt{data/real\_api\_eval\_200.jsonl} via \texttt{src/build\_real\_eval.py}, streaming schema-valid OpenAI-style function-calling pairs from \path{Archangel-system/glaive-function-calling-v2-openai-native} across 111 distinct API schemas ($n=200$: 60 \texttt{NONE}, 46 \texttt{SchemaDrift}, 48 \texttt{ConstraintDrop}, 46 \texttt{BoundaryTrap}).
 
 \paragraph{Base vs.\ Constrained Scaf-GRPO v3-fixed.}
 Figure~\ref{fig:training_curves_v3} contrasts the broken and fixed v3 runs. On the fixed split (\texttt{lr}=$1\times10^{-5}$, $\beta=0.01$, 600 steps), training reward improves from 0.788 (steps 1--300) to 0.815 (steps 301--600), training localization EM climbs from 72.90\% to 76.67\%, and batch clean FPR drops nearly in half from 11.11\% to 6.30\% while $\lambda$ settles cleanly around 0.958 (range $[0.430, 1.005]$). Table~\ref{tab:v3_results} reports held-out results comparing untuned base \texttt{Qwen3-4B-Instruct-2507}, the legacy broken v3 run, and clean v3-fixed. Because base \texttt{Qwen3-4B} is already much stronger than \texttt{Llama-3.2-3B-Instruct}, we attribute the large jump over v2 primarily to the backbone upgrade and isolate the incremental contribution of Constrained Scaf-GRPO relative to the untuned \texttt{Qwen3-4B} baseline.

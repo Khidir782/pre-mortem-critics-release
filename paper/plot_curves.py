@@ -85,12 +85,18 @@ def plot_panel(runs, out_path: Path):
     ax.set_ylabel(r"$\lambda$")
     ax.grid(alpha=0.25)
 
-    # Single shared legend below the figure (never covers the curves!)
-    handles, labels = axes[2].get_legend_handles_labels()
+    # Single shared legend below the figure (includes all runs + target line)
+    h0, l0 = axes[0].get_legend_handles_labels()
+    h2, l2 = axes[2].get_legend_handles_labels()
+    handles, labels = list(h0), list(l0)
+    for h, l in zip(h2, l2):
+        if l not in labels:
+            handles.append(h)
+            labels.append(l)
     fig.legend(handles, labels, loc="lower center", ncol=len(labels),
-               frameon=False, bbox_to_anchor=(0.5, -0.06))
+               frameon=False, bbox_to_anchor=(0.5, -0.03))
 
-    plt.tight_layout(rect=[0, 0.04, 1, 1])
+    plt.tight_layout(rect=[0, 0.08, 1, 1])
     plt.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved -> {out_path}")
